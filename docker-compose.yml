@@ -1,0 +1,17 @@
+services:
+  app-fraud-detector:
+    build:
+      context: ./serving
+      dockerfile: Dockerfile
+    image: boi-app-fraud-service:v1
+    container_name: boi-fraud-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      - MODEL_DIR=/app/model
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8000/health\")'"]
+      interval: 20s
+      timeout: 5s
+      retries: 3

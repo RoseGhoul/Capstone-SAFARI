@@ -1,0 +1,9 @@
+archive.zip
+archive/
+dataset_paysim/original/
+dataset_paysim/processed/*.csv
+venv/
+.venv/
+.git/
+__pycache__/
+*.pyc

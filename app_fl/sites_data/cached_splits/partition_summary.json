@@ -1,0 +1,33 @@
+{
+  "partition_strategy": "Non-IID Demographic & Institutional Skew (Retail vs Affluent/Senior vs Commercial/Self-Employed)",
+  "sites": {
+    "client_1": {
+      "train_rows": 43220,
+      "train_positives": 1294,
+      "train_fraud_rate": 0.02994,
+      "mean_customer_age": 37.01,
+      "val_rows": 32922,
+      "val_positives": 225
+    },
+    "client_2": {
+      "train_rows": 69583,
+      "train_positives": 3640,
+      "train_fraud_rate": 0.052312,
+      "mean_customer_age": 42.1,
+      "val_rows": 50484,
+      "val_positives": 625
+    },
+    "client_3": {
+      "train_rows": 43876,
+      "train_positives": 1745,
+      "train_fraud_rate": 0.039771,
+      "mean_customer_age": 40.82,
+      "val_rows": 32359,
+      "val_positives": 288
+    }
+  },
+  "global_val_rows": 115765,
+  "global_val_positives": 1138,
+  "global_test_rows": 80826,
+  "global_test_positives": 1028
+}

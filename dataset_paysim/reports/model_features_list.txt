@@ -1,0 +1,52 @@
+==================================================================
+           MODEL B (ABLATED) FEATURE SCHEMA - 39 COLUMNS
+==================================================================
+
+This list contains the exact feature names expected by the trained LightGBM
+Model B (Ablated APP Fraud Detection Model) in their specific order of inference.
+
+------------------------------------------------------------------
+NUMERICAL LIST
+------------------------------------------------------------------
+1. type
+2. amount
+3. isFlaggedFraud
+4. transaction_hour
+5. transaction_day
+6. is_weekend
+7. customer_transaction_count
+8. customer_avg_transaction
+9. customer_std_transaction
+10. customer_max_transaction
+11. customer_amount_zscore
+12. amount_vs_average_ratio
+13. days_since_first_transaction
+14. beneficiary_transaction_count
+15. beneficiary_total_received
+16. beneficiary_avg_received
+17. beneficiary_unique_senders
+18. is_new_beneficiary
+19. balance_change_ratio
+20. transfer_percentage_of_balance
+21. large_transfer_flag
+22. round_amount_flag
+23. high_risk_amount_flag
+24. transaction_velocity_1h
+25. transaction_velocity_24h
+26. customer_age
+27. account_age_days
+28. salary_band
+29. employment_status
+30. beneficiary_age_days
+31. beneficiary_risk_score
+32. cop_result
+33. cop_override
+34. call_before_transaction
+35. sms_before_transaction
+36. victim_previous_fraud_count
+37. victim_risk_score
+38. beneficiary_known
+39. first_time_payee
+------------------------------------------------------------------
+TOTAL FEATURES: 39
+------------------------------------------------------------------

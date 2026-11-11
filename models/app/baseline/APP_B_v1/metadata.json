@@ -1,0 +1,29 @@
+{
+  "model_version": "APP_B_v1",
+  "model_type": "LightGBM_GBDT_39F",
+  "training_method": "centralized_temporal_baseline",
+  "training_round": 0,
+  "training_timestamp": "2026-08-14T12:23:41Z",
+  "client_count": 1,
+  "training_sample_count": 6166013,
+  "positive_sample_count": 6674,
+  "evaluation_metrics": {
+    "roc_auc": 0.996663,
+    "pr_auc": 0.85668,
+    "recall_at_01_fpr": 0.93,
+    "precision_at_01_fpr": 0.9113,
+    "fpr_at_01": 0.001165,
+    "f1_at_01_fpr": 0.9206,
+    "recall_at_10_fpr": 0.9961,
+    "precision_at_10_fpr": 0.847,
+    "fpr_at_10": 0.002318,
+    "f1_at_10_fpr": 0.9155
+  },
+  "parent_model_version": null,
+  "promotion_status": "deployed",
+  "num_trees": 4,
+  "thresholds": {
+    "strict_01_fpr": 0.998786,
+    "standard_10_fpr": 0.001162
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "baseline_version": "APP_B_v1",
+  "active_fl_version": "APP_FL_v1",
+  "deployed_inference_version": "APP_B_v1",
+  "versions": [
+    "APP_B_v1",
+    "APP_FL_v1",
+    "APP_FL_v2",
+    "APP_FL_SAMP_v1",
+    "APP_FL_v3",
+    "APP_FL_v4",
+    "APP_FL_v5",
+    "APP_FL_v6",
+    "APP_FL_v7",
+    "APP_FL_v8",
+    "APP_FL_v9",
+    "APP_FL_v10",
+    "APP_FL_v11",
+    "APP_FL_v12"
+  ]
+}

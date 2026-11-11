@@ -1,0 +1,42 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Large raw datasets and archives (> 100MB; exceeds GitHub limit)
+archive.zip
+*.zip
+archive/
+dataset_paysim/original/
+dataset_paysim/processed/app_fraud_dataset.csv
+fodder/DataSet.csv
+
+# Temporary scratch and experiment scripts
+scratch/
+
+# Logs
+*.log
+app_fl/logs/*.log
+dataset_paysim/reports/pipeline.log
+
+# Environment variables, credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+*.token
+credentials.json
+
+# Operating System files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini

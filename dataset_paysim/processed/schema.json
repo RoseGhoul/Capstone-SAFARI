@@ -1,0 +1,268 @@
+{
+    "dataset_shape": [
+        6362604,
+        53
+    ],
+    "columns": {
+        "step": {
+            "dtype": "int32",
+            "description": "Time step in hours from start of simulation.",
+            "source": "original"
+        },
+        "type": {
+            "dtype": "category",
+            "description": "Transaction type (CASH_IN, CASH_OUT, DEBIT, PAYMENT, TRANSFER).",
+            "source": "original"
+        },
+        "amount": {
+            "dtype": "float32",
+            "description": "Transaction amount in local currency.",
+            "source": "original"
+        },
+        "nameOrig": {
+            "dtype": "string",
+            "description": "Unique ID of the originating customer.",
+            "source": "original"
+        },
+        "oldbalanceOrg": {
+            "dtype": "float32",
+            "description": "Initial balance of originator before transaction.",
+            "source": "original"
+        },
+        "newbalanceOrig": {
+            "dtype": "float32",
+            "description": "Post-transaction balance of originator.",
+            "source": "original"
+        },
+        "nameDest": {
+            "dtype": "string",
+            "description": "Unique ID of the beneficiary customer.",
+            "source": "original"
+        },
+        "oldbalanceDest": {
+            "dtype": "float32",
+            "description": "Initial balance of beneficiary before transaction (0 for merchants).",
+            "source": "original"
+        },
+        "newbalanceDest": {
+            "dtype": "float32",
+            "description": "Post-transaction balance of beneficiary (0 for merchants).",
+            "source": "original"
+        },
+        "isFraud": {
+            "dtype": "int8",
+            "description": "Ground truth flag for simulation-defined Account Takeover fraud.",
+            "source": "original"
+        },
+        "isFlaggedFraud": {
+            "dtype": "int8",
+            "description": "Original system-flagged fraud for transfers > 200,000.",
+            "source": "original"
+        },
+        "transaction_hour": {
+            "dtype": "int8",
+            "description": "Hour of the day of the transaction (0-23).",
+            "source": "engineered_behavioral"
+        },
+        "transaction_day": {
+            "dtype": "int16",
+            "description": "Day of the simulation (1-31).",
+            "source": "engineered_behavioral"
+        },
+        "is_weekend": {
+            "dtype": "int8",
+            "description": "Flag indicating if the transaction occurred on a weekend (Day 6 or 7).",
+            "source": "engineered_behavioral"
+        },
+        "customer_transaction_count": {
+            "dtype": "int64",
+            "description": "Cumulative number of prior transactions by this originator.",
+            "source": "engineered_behavioral"
+        },
+        "customer_avg_transaction": {
+            "dtype": "float32",
+            "description": "Expanding average transaction amount for this originator.",
+            "source": "engineered_behavioral"
+        },
+        "customer_std_transaction": {
+            "dtype": "float64",
+            "description": "Expanding standard deviation of transaction amounts for this originator.",
+            "source": "engineered_behavioral"
+        },
+        "customer_max_transaction": {
+            "dtype": "float32",
+            "description": "Expanding maximum transaction amount for this originator.",
+            "source": "engineered_behavioral"
+        },
+        "customer_amount_zscore": {
+            "dtype": "float32",
+            "description": "Transaction amount Z-score relative to originator's historical average and std.",
+            "source": "engineered_behavioral"
+        },
+        "amount_vs_average_ratio": {
+            "dtype": "float32",
+            "description": "Ratio of current transaction amount to originator's expanding average.",
+            "source": "engineered_behavioral"
+        },
+        "days_since_first_transaction": {
+            "dtype": "float64",
+            "description": "Days elapsed since the originator's first observed transaction.",
+            "source": "engineered_behavioral"
+        },
+        "beneficiary_transaction_count": {
+            "dtype": "int32",
+            "description": "Cumulative number of prior transactions received by this beneficiary.",
+            "source": "engineered_behavioral"
+        },
+        "beneficiary_total_received": {
+            "dtype": "float32",
+            "description": "Expanding sum of all amounts received by this beneficiary.",
+            "source": "engineered_behavioral"
+        },
+        "beneficiary_avg_received": {
+            "dtype": "float32",
+            "description": "Expanding average amount received by this beneficiary.",
+            "source": "engineered_behavioral"
+        },
+        "beneficiary_unique_senders": {
+            "dtype": "int32",
+            "description": "Expanding count of unique originators who have sent to this beneficiary.",
+            "source": "engineered_behavioral"
+        },
+        "is_new_beneficiary": {
+            "dtype": "int8",
+            "description": "Flag indicating if this is the beneficiary's first received transaction.",
+            "source": "engineered_behavioral"
+        },
+        "balance_change_ratio": {
+            "dtype": "float32",
+            "description": "Ratio of originator balance change relative to the transaction amount.",
+            "source": "engineered_behavioral"
+        },
+        "transfer_percentage_of_balance": {
+            "dtype": "float32",
+            "description": "Transaction amount as a fraction of originator's starting balance.",
+            "source": "engineered_behavioral"
+        },
+        "large_transfer_flag": {
+            "dtype": "int8",
+            "description": "Flag indicating a TRANSFER transaction exceeding 200,000.",
+            "source": "engineered_behavioral"
+        },
+        "round_amount_flag": {
+            "dtype": "int8",
+            "description": "Flag indicating if the transaction amount is a multiple of 100 or 1000.",
+            "source": "engineered_behavioral"
+        },
+        "high_risk_amount_flag": {
+            "dtype": "int8",
+            "description": "Flag indicating if the transaction amount exceeds 50,000.",
+            "source": "engineered_behavioral"
+        },
+        "transaction_velocity_1h": {
+            "dtype": "int64",
+            "description": "Count of originator's transactions in the trailing 1-hour window.",
+            "source": "engineered_behavioral"
+        },
+        "transaction_velocity_24h": {
+            "dtype": "int64",
+            "description": "Count of originator's transactions in the trailing 24-hour window.",
+            "source": "engineered_behavioral"
+        },
+        "scam_type": {
+            "dtype": "category",
+            "description": "Descriptive category of the APP fraud (None, Purchase, Romance, Investment, etc.).",
+            "source": "synthetic_app_scenario"
+        },
+        "customer_age": {
+            "dtype": "int8",
+            "description": "Customer age in years, mapped with scam-type targeting profiles.",
+            "source": "synthetic_app_scenario"
+        },
+        "account_age_days": {
+            "dtype": "int16",
+            "description": "Customer account age in days.",
+            "source": "synthetic_app_scenario"
+        },
+        "salary_band": {
+            "dtype": "category",
+            "description": "Categorical salary band (Low, Medium, High, Very High) derived from typical transaction size.",
+            "source": "synthetic_app_scenario"
+        },
+        "employment_status": {
+            "dtype": "category",
+            "description": "Categorical employment status (Employed, Student, Retired, etc.) conditioned on age.",
+            "source": "synthetic_app_scenario"
+        },
+        "beneficiary_age_days": {
+            "dtype": "float32",
+            "description": "Synthetically generated beneficiary account age in days (mules are younger).",
+            "source": "synthetic_app_scenario"
+        },
+        "beneficiary_risk_score": {
+            "dtype": "float32",
+            "description": "Composite risk score of beneficiary based on age, transaction count, and label.",
+            "source": "synthetic_app_scenario"
+        },
+        "cop_result": {
+            "dtype": "category",
+            "description": "Confirmation of Payee result (PASS or FAIL). FAIL is highly correlated with fraud.",
+            "source": "synthetic_app_scenario"
+        },
+        "cop_override": {
+            "dtype": "bool",
+            "description": "Flag indicating if customer overrode CoP warning (FAIL). Common in coached APP scams.",
+            "source": "synthetic_app_scenario"
+        },
+        "call_before_transaction": {
+            "dtype": "bool",
+            "description": "Flag indicating if customer was called immediately before transaction.",
+            "source": "synthetic_app_scenario"
+        },
+        "sms_before_transaction": {
+            "dtype": "bool",
+            "description": "Flag indicating if customer received SMS immediately before transaction.",
+            "source": "synthetic_app_scenario"
+        },
+        "victim_previous_fraud_count": {
+            "dtype": "int16",
+            "description": "Poisson-distributed count of customer's previous fraud victimizations.",
+            "source": "synthetic_app_scenario"
+        },
+        "victim_risk_score": {
+            "dtype": "float32",
+            "description": "Derived score of customer vulnerability based on age, previous frauds, and label.",
+            "source": "synthetic_app_scenario"
+        },
+        "beneficiary_known": {
+            "dtype": "bool",
+            "description": "Flag indicating if originator has transacted with this beneficiary before.",
+            "source": "synthetic_app_scenario"
+        },
+        "first_time_payee": {
+            "dtype": "bool",
+            "description": "Flag indicating if this is the first transaction between this originator and beneficiary.",
+            "source": "synthetic_app_scenario"
+        },
+        "app_fraud_risk_score": {
+            "dtype": "float32",
+            "description": "Composite probability score representing potential APP fraud risk.",
+            "source": "refined_labels"
+        },
+        "app_fraud_suspected": {
+            "dtype": "bool",
+            "description": "Flag indicating if transaction is suspected of APP fraud based on risk score.",
+            "source": "refined_labels"
+        },
+        "app_fraud_label": {
+            "dtype": "int8",
+            "description": "Refined target variable (1 if isFraud == 1 or app_fraud_suspected == True).",
+            "source": "refined_labels"
+        },
+        "fraud_category": {
+            "dtype": "category",
+            "description": "Refined category mapping scam type or Normal.",
+            "source": "refined_labels"
+        }
+    }
+}
