@@ -1,0 +1,1965 @@
+{
+  "manifest_version": "1.0",
+  "phase": "SAFARI_RECOVERY_R0",
+  "generated_at_utc": "2026-11-21T14:12:49.904712+00:00",
+  "workspace_root": "c:\\Users\\Harsh\\OneDrive\\Desktop\\BOI_Hackathon",
+  "git_state": {
+    "branch": "main",
+    "head_commit": "c51508e6ab91d863a6eb10a2f4bb8cdfa94d36e2",
+    "working_tree_entries_count": 79,
+    "working_tree_status_short": [
+      " M .gitignore",
+      " M docker-compose.yml",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/improved_xgboost_confusion_matrix.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/improved_xgboost_feature_importance.csv",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/improved_xgboost_feature_importance.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/improved_xgboost_final_report.json",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/improved_xgboost_precision_recall_curve.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/improved_xgboost_roc_curve.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/improved_xgboost_test_metrics.csv",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/operating_points.csv",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/shap_dependence_sender_prev_transaction_count.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/shap_dependence_sender_transaction_gap_seconds.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/shap_dependence_time_since_last_transaction.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/shap_feature_importance.csv",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/shap_global_feature_importance.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/shap_single_transaction_waterfall.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/shap_summary_plot.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/threshold_analysis_v2.png",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/threshold_search_results.csv",
+      " D model_results_v2-20261111T171645Z-1-001/model_results_v2/validation_ranking_metrics.csv",
+      " M serving/.dockerignore",
+      " M serving/Dockerfile",
+      " M serving/README.md",
+      " M serving/main.py",
+      " M serving/requirements.txt",
+      " M serving/schema.py",
+      " D trained_models_v2-20261111T171648Z-1-001/trained_models_v2/xgboost_improved_fraud_model.json",
+      "?? New_ATO_Dataset/",
+      "?? New_NPA_Dataset/",
+      "?? docs/SAFARI_END_TO_END_DEMO_GUIDE.md",
+      "?? docs/SAFARI_PHASE_2_BIDIRECTIONAL_ROUTING_REPORT.md",
+      "?? docs/SAFARI_PHASE_3_AGENTDS_INFERENCE_REPORT.md",
+      "?? docs/SAFARI_PHASE_4_BANK_SIMULATION_AND_FEEDBACK_REPORT.md",
+      "?? docs/SAFARI_PHASE_5_FEDERATED_LEARNING_REPORT.md",
+      "?? docs/SAFARI_PHASE_6_MODEL_VALIDATION_AND_PROMOTION_REPORT.md",
+      "?? docs/SAFARI_PHASE_7_SOC_DASHBOARD_INTEGRATION_REPORT.md",
+      "?? docs/SAFARI_PHASE_R2_1_FEATURE_DEPENDENCY_AUDIT.md",
+      "?? docs/SAFARI_SOC_DASHBOARD_CLEANUP_REPORT.md",
+      "?? docs/SAFARI_STAGE_D1_SOC_DASHBOARD_MVP_REPORT.md",
+      "?? docs/SAFARI_STAGE_R1_AGENTDS_ROUTING_REPORT.md",
+      "?? docs/SAFARI_SYNSEPA_EXISTING_MODEL_FL_ADAPTATION_REPORT.md",
+      "?? docs/audits/",
+      "?? docs/phase7_screenshots/",
+      "?? docs/r1/",
+      "?? docs/r2_1/",
+      "?? docs/r2_2/",
+      "?? frontend/",
+      "?? models/research/",
+      "?? npa_fl/",
+      "?? scripts/cleanup_soc_demo_data.py",
+      "?? scripts/phase2_evaluate_policies.py",
+      "?? scripts/phase3_train_agentds_models.py",
+      "?? scripts/phase4_run_bank_simulation.py",
+      "?? scripts/phase5_run_weekly_fl.py",
+      "?? scripts/phase6_cli.py",
+      "?? scripts/r1_download_agentds.py",
+      "?? scripts/r1_inspect_agentds.py",
+      "?? scripts/r1_run_routing_verification.py",
+      "?? scripts/synsepa_compatibility_audit.py",
+      "?? scripts/synsepa_download.py",
+      "?? serving/Dockerfile.soc-demo",
+      "?? serving/npa_adapter.py",
+      "?? serving/npa_model/",
+      "?? serving/npa_router.py",
+      "?? serving/npa_schema.py",
+      "?? serving/research_data/",
+      "?? serving/routing/",
+      "?? serving/soc/",
+      "?? tests/npa/",
+      "?? tests/test_d1_soc_mvp.py",
+      "?? tests/test_phase2_bidirectional_routing.py",
+      "?? tests/test_phase3_agentds_inference.py",
+      "?? tests/test_phase4_bank_simulation.py",
+      "?? tests/test_phase5_weekly_fl.py",
+      "?? tests/test_phase6_validation_and_promotion.py",
+      "?? tests/test_phase7_dashboard_api.py",
+      "?? tests/test_r1_agentds_routing.py",
+      "?? tests/test_soc_cleanup_dedup_and_grouping.py",
+      "?? tests/test_synsepa_compatibility_gate.py"
+    ]
+  },
+  "critical_models_and_registries_sha256": [
+    {
+      "path": "models/app/registry_index.json",
+      "size_bytes": 401,
+      "mtime_utc": "2026-11-11T15:49:47.021280+00:00",
+      "sha256": "fab6a0712795c4c01302f8b633773bac83fd6a0dfee943f4ffafbe29135ca0c9"
+    },
+    {
+      "path": "models/app/dp_accountant_state.json",
+      "size_bytes": 13098,
+      "mtime_utc": "2026-11-11T15:49:46.998291+00:00",
+      "sha256": "dc05f4345a7c6589bb82b8277233a29a7498bcf9f08ffa85b9fec21f4908ff14"
+    },
+    {
+      "path": "models/app/baseline/APP_B_v1/metadata.json",
+      "size_bytes": 802,
+      "mtime_utc": "2026-10-06T11:00:41.169703+00:00",
+      "sha256": "45a6055fef38532d35ba87b69bd98a89dcdb665e4c7e08ddf35c9710bc594470"
+    },
+    {
+      "path": "models/app/baseline/APP_B_v1/model.pkl",
+      "size_bytes": 21253,
+      "mtime_utc": "2026-08-14T12:23:41.109789+00:00",
+      "sha256": "9a514adacd2584c439118734beebe2f8b36e20c2a3a5b938b70bb3153e2c3cde"
+    },
+    {
+      "path": "models/app/baseline/APP_B_v1/model.txt",
+      "size_bytes": 18668,
+      "mtime_utc": "2026-08-14T12:23:41.105443+00:00",
+      "sha256": "7c822b8abeb4db717cd49698e71c0fdf1f7d48cabd28f3868448cdbd8053aa07"
+    },
+    {
+      "path": "models/app/federated/APP_FL_SAMP_v1/metadata.json",
+      "size_bytes": 5299,
+      "mtime_utc": "2026-10-06T12:41:07.840790+00:00",
+      "sha256": "414624db47b57d593e548923273d4424e19b6b984045cb635648e60118ce9060"
+    },
+    {
+      "path": "models/app/federated/APP_FL_SAMP_v1/model.pkl",
+      "size_bytes": 29099,
+      "mtime_utc": "2026-10-06T12:41:06.793751+00:00",
+      "sha256": "ee8d14833562f9bb9bf2b47ec6fd04f30709b82808ceed5629bc320962545351"
+    },
+    {
+      "path": "models/app/federated/APP_FL_SAMP_v1/model.txt",
+      "size_bytes": 28973,
+      "mtime_utc": "2026-10-06T12:41:06.792713+00:00",
+      "sha256": "82fdfd17eeae77fbd3247e3f13d15e0928deae1d4fbdd0a78df2482260ebd944"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v1/metadata.json",
+      "size_bytes": 5291,
+      "mtime_utc": "2026-10-09T14:09:30.807802+00:00",
+      "sha256": "0ede8b37a6a7cc57e711803db70e87eafe0bdc0afef5ef40743785a589a64455"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v1/model.pkl",
+      "size_bytes": 29123,
+      "mtime_utc": "2026-10-09T14:09:29.778724+00:00",
+      "sha256": "95896a363cbaf24b2315d31050c87d026363c873c29a6fb2002a3d79ff0624fb"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v1/model.txt",
+      "size_bytes": 28997,
+      "mtime_utc": "2026-10-09T14:09:29.749450+00:00",
+      "sha256": "67e1c9f7e87b51b42d3283519be43a25d1675a08dc2ea59e52cb1d4ff70459db"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v10/metadata.json",
+      "size_bytes": 5297,
+      "mtime_utc": "2026-10-06T12:42:35.353294+00:00",
+      "sha256": "41f87d31c136924578dd6ed3862574a2aac5369979f521de981b82bdc99b1a6c"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v10/model.pkl",
+      "size_bytes": 124798,
+      "mtime_utc": "2026-10-06T12:42:30.193963+00:00",
+      "sha256": "890ab8ab6adb882d7e6c7805d09a6f682b7e4f349d5a52540c287a0ac1def41c"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v10/model.txt",
+      "size_bytes": 124663,
+      "mtime_utc": "2026-10-06T12:42:30.192926+00:00",
+      "sha256": "e8a609f236f328b28dd8f11e22bdd8778ee7582b63b82d1e325d579ac4d115fa"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v11/metadata.json",
+      "size_bytes": 12715,
+      "mtime_utc": "2026-11-11T15:49:42.272411+00:00",
+      "sha256": "ceec49b7d68b0eed2008bddd5207fb2ab84714ab42a44e2d8d1672f112e23829"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v11/model.pkl",
+      "size_bytes": 18173,
+      "mtime_utc": "2026-11-11T15:49:42.269886+00:00",
+      "sha256": "dc88dddca98435f81dbd985de304bf99fa1d58c06721622705b35c743704dfef"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v11/model.txt",
+      "size_bytes": 18047,
+      "mtime_utc": "2026-11-11T15:49:42.267873+00:00",
+      "sha256": "ac0629d2e7bf599adc19814d587bbc21caa622f6bf6394c61d3ca2a2b20ccac0"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v12/metadata.json",
+      "size_bytes": 12711,
+      "mtime_utc": "2026-11-11T15:49:47.014215+00:00",
+      "sha256": "7fbe45b6bca00b4c22853eceff14736057ee0ee60d4080d0d01765e84f2a10b5"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v12/model.pkl",
+      "size_bytes": 18159,
+      "mtime_utc": "2026-11-11T15:49:47.012080+00:00",
+      "sha256": "32040c531aaf4a0d5ea8ece2a7b1bf8a4cc9e7f77faada3d82dc773869c57c66"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v12/model.txt",
+      "size_bytes": 18033,
+      "mtime_utc": "2026-11-11T15:49:47.010667+00:00",
+      "sha256": "8c1b637fc98b73adaeed08f6104e2480895bdd6f9d7c4c3b666b06d90e174b19"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v2/metadata.json",
+      "size_bytes": 5298,
+      "mtime_utc": "2026-10-06T12:42:31.750421+00:00",
+      "sha256": "2e708e276e72c875572993b872f378ddd8c09a70707ce4ca9c7d66980bc1d2bc"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v2/model.pkl",
+      "size_bytes": 39873,
+      "mtime_utc": "2026-10-06T12:41:22.822371+00:00",
+      "sha256": "9311693d7ff60f454ec78f450438c2739287138f49a432a1194c3f390fab18aa"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v2/model.txt",
+      "size_bytes": 39747,
+      "mtime_utc": "2026-10-06T12:41:22.821290+00:00",
+      "sha256": "3ec1a1a77ea4c8d54b4e572d4c003e2113bce1b514eda17c72bb389019389468"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v3/metadata.json",
+      "size_bytes": 5288,
+      "mtime_utc": "2026-10-06T12:42:32.240632+00:00",
+      "sha256": "ad7e12125940ac61d1590a269bf311d361e2e377392f5d60f6dd217dde8fdaf2"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v3/model.pkl",
+      "size_bytes": 50496,
+      "mtime_utc": "2026-10-06T12:41:30.395941+00:00",
+      "sha256": "f9310c86072fdd7c236e1a910b380bc7d29315a79b02762c4a1951dc9f6ffdaf"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v3/model.txt",
+      "size_bytes": 50370,
+      "mtime_utc": "2026-10-06T12:41:30.395415+00:00",
+      "sha256": "828e0835809878ca92799edf84f48a22cbfd2dd6259dd7e27935f0c89549eae6"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v4/metadata.json",
+      "size_bytes": 5303,
+      "mtime_utc": "2026-10-06T12:42:32.681882+00:00",
+      "sha256": "9c0816e514220432117405204a5c61f77ebccdace803e21b153a9c57e47e051c"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v4/model.pkl",
+      "size_bytes": 61089,
+      "mtime_utc": "2026-10-06T12:41:38.218267+00:00",
+      "sha256": "b6b7cc41015680b00ebf3fb07cfbc546445e54b74da7592e582f94b70cfc8b26"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v4/model.txt",
+      "size_bytes": 60963,
+      "mtime_utc": "2026-10-06T12:41:38.217256+00:00",
+      "sha256": "5a672b0d422cb953ffb46c6116e5109f7d1bd2bb2bfd13ff1bc11c1cd4c85e4e"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v5/metadata.json",
+      "size_bytes": 5277,
+      "mtime_utc": "2026-10-06T12:42:33.100369+00:00",
+      "sha256": "e49c4d3ff7564db4c9c4a0c705c6ba93daf17246b727c1eb3f229ce146e09c17"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v5/model.pkl",
+      "size_bytes": 71742,
+      "mtime_utc": "2026-10-06T12:41:46.089271+00:00",
+      "sha256": "593254f45ef47631e73fa31d1da9f24b8a228e291d3790374cf4fd55e913a2b8"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v5/model.txt",
+      "size_bytes": 71607,
+      "mtime_utc": "2026-10-06T12:41:46.088212+00:00",
+      "sha256": "7f917a3d5f28bd8a83151c96547ab73e192942b674d1b0f2a8ac1be741ef7a43"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v6/metadata.json",
+      "size_bytes": 5301,
+      "mtime_utc": "2026-10-06T12:42:33.539861+00:00",
+      "sha256": "2f7f93cd28784b1a9bd99ec744cdef7e90f2ced558cd708e99ac07486577ce1b"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v6/model.pkl",
+      "size_bytes": 82419,
+      "mtime_utc": "2026-10-06T12:41:54.969702+00:00",
+      "sha256": "70f7c14bb4bdf000cbcb4a0e28d7e918fd3d7e4ef68fcc62af9ef68550e40efa"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v6/model.txt",
+      "size_bytes": 82284,
+      "mtime_utc": "2026-10-06T12:41:54.968651+00:00",
+      "sha256": "3e553151a9c5f1104ed78c38145c9702a0f4a47ac144f23e06d8d7f133902be9"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v7/metadata.json",
+      "size_bytes": 5291,
+      "mtime_utc": "2026-10-06T12:42:33.987765+00:00",
+      "sha256": "0e983e1498c05c4931287f9e859cde774c21c40d35901b8b6f206e65ff59544e"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v7/model.pkl",
+      "size_bytes": 93072,
+      "mtime_utc": "2026-10-06T12:42:02.987802+00:00",
+      "sha256": "37330fa4d3f65ec2e426f6fce29ed979998af2fa8987ef2c115bd5a39d1fbab3"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v7/model.txt",
+      "size_bytes": 92937,
+      "mtime_utc": "2026-10-06T12:42:02.986748+00:00",
+      "sha256": "ed90386f08c9d65a66c8ce5cae0dc0bc24f8d12379393b9f9fc4894b201bb170"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v8/metadata.json",
+      "size_bytes": 5292,
+      "mtime_utc": "2026-10-06T12:42:34.424353+00:00",
+      "sha256": "5f8149f0a3eb2ca20e2d5ee6a7d6cfc9ada24a40b96952d53b5b0734c9a9bd9b"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v8/model.pkl",
+      "size_bytes": 103660,
+      "mtime_utc": "2026-10-06T12:42:12.045815+00:00",
+      "sha256": "fdce71638bd7d56b65792df221c6e688bc77487f3e836cdd900349a495cbfd44"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v8/model.txt",
+      "size_bytes": 103525,
+      "mtime_utc": "2026-10-06T12:42:12.044243+00:00",
+      "sha256": "912b06546f2f745370fdf06781be964a5c2530bddef2003882b0c8237c77f632"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v9/metadata.json",
+      "size_bytes": 5309,
+      "mtime_utc": "2026-10-06T12:42:34.888863+00:00",
+      "sha256": "e76c1df2f3077a7541ecb61d99a955fa026d2bc947b2676b6b2c0d50e82477e2"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v9/model.pkl",
+      "size_bytes": 114261,
+      "mtime_utc": "2026-10-06T12:42:20.409471+00:00",
+      "sha256": "62ee662e89f7f71f460408154b5732015a65a21e0643eaf1e2484707c7a53314"
+    },
+    {
+      "path": "models/app/federated/APP_FL_v9/model.txt",
+      "size_bytes": 114126,
+      "mtime_utc": "2026-10-06T12:42:20.408262+00:00",
+      "sha256": "5fc11e3b20faa5b5ee80af6a8593a22fd151e4370d2c9dd5c99a1de9ef091f4b"
+    },
+    {
+      "path": "serving/model/feature_schema.json",
+      "size_bytes": 4182,
+      "mtime_utc": "2026-10-05T11:19:04.920598+00:00",
+      "sha256": "14bfdd8d3a1e5ac691aba885232a25d4c34757621a175e704f7d09309afe5dfa"
+    },
+    {
+      "path": "serving/model/model_ablated.pkl",
+      "size_bytes": 21253,
+      "mtime_utc": "2026-08-14T12:23:41.109789+00:00",
+      "sha256": "9a514adacd2584c439118734beebe2f8b36e20c2a3a5b938b70bb3153e2c3cde"
+    },
+    {
+      "path": "serving/model/model_ablated.txt",
+      "size_bytes": 18668,
+      "mtime_utc": "2026-08-14T12:23:41.105443+00:00",
+      "sha256": "7c822b8abeb4db717cd49698e71c0fdf1f7d48cabd28f3868448cdbd8053aa07"
+    },
+    {
+      "path": "serving/npa_model/npa_model_manifest.json",
+      "size_bytes": 3222,
+      "mtime_utc": "2026-11-19T20:37:48.289071+00:00",
+      "sha256": "58ed40ad393a931cd3b579908229d8ed7503b62fcfc4cab7fb88b8a114e0e68b"
+    },
+    {
+      "path": "serving/npa_model/NPA_REF_LGBM_50.joblib",
+      "size_bytes": 146260,
+      "mtime_utc": "2026-11-13T12:28:14.733683+00:00",
+      "sha256": "c3fd45c4ec08a59ec9c165aa335ed67a453efa542ed2c9d103f35bb83c27240f"
+    },
+    {
+      "path": "serving/npa_model/NPA_REF_LGBM_50.txt",
+      "size_bytes": 144253,
+      "mtime_utc": "2026-11-13T12:28:14.741802+00:00",
+      "sha256": "629801708f451c677c0d24daf1c33be2d515feb7520772f790777577ec7b82b0"
+    },
+    {
+      "path": "serving/npa_model/reference_preprocessor.joblib",
+      "size_bytes": 4316,
+      "mtime_utc": "2026-11-13T15:37:04.057358+00:00",
+      "sha256": "7486796ccf038557e3a027fe320d03038d6f0fdd61db6db4a4ebd85f1d8c6709"
+    },
+    {
+      "path": "serving/npa_model/reference_preprocessor.json",
+      "size_bytes": 5116,
+      "mtime_utc": "2026-11-19T20:35:07.688360+00:00",
+      "sha256": "c05396da8dabe35de8e53cff41ce826f251b85ac66d4506d6e1d60ac59a6c23f"
+    },
+    {
+      "path": "scratch/npa_phase_b/split_manifests/split_manifest.json",
+      "size_bytes": 597,
+      "mtime_utc": "2026-11-12T17:28:37.928909+00:00",
+      "sha256": "a47b0c4348893f23d6ec113e15fca5c69312007631ba7e0e82d75fe5a4827c5a"
+    },
+    {
+      "path": "scratch/npa_phase_c2_1/split_manifests/c2_1_split_manifest.json",
+      "size_bytes": 2126,
+      "mtime_utc": "2026-11-13T15:37:03.827216+00:00",
+      "sha256": "5778bf0bbb95c3ffe32a10df3d4d198b55fcf28f9f9d921552c1c597d920f9d6"
+    },
+    {
+      "path": "scratch/npa_phase_c2_1/models/NPA_REF_LGBM_100.joblib",
+      "size_bytes": 278516,
+      "mtime_utc": "2026-11-13T12:28:16.455837+00:00",
+      "sha256": "1b697ba8167280e209703bc133ac8d02c95173120150581267325c2369e6a969"
+    },
+    {
+      "path": "scratch/npa_phase_c2_1/models/NPA_REF_LGBM_100.txt",
+      "size_bytes": 276517,
+      "mtime_utc": "2026-11-13T12:28:16.466260+00:00",
+      "sha256": "b91cbac8764bbc2f37833e0948bf5c75b99199d946caf2da7036ca4c91b73863"
+    },
+    {
+      "path": "scratch/npa_phase_c2_1/models/NPA_REF_LGBM_50.joblib",
+      "size_bytes": 146260,
+      "mtime_utc": "2026-11-13T12:28:14.733683+00:00",
+      "sha256": "c3fd45c4ec08a59ec9c165aa335ed67a453efa542ed2c9d103f35bb83c27240f"
+    },
+    {
+      "path": "scratch/npa_phase_c2_1/models/NPA_REF_LGBM_50.txt",
+      "size_bytes": 144253,
+      "mtime_utc": "2026-11-13T12:28:14.741802+00:00",
+      "sha256": "629801708f451c677c0d24daf1c33be2d515feb7520772f790777577ec7b82b0"
+    },
+    {
+      "path": "scratch/npa_phase_c2_1/models/reference_preprocessor.joblib",
+      "size_bytes": 4316,
+      "mtime_utc": "2026-11-13T15:37:04.057358+00:00",
+      "sha256": "7486796ccf038557e3a027fe320d03038d6f0fdd61db6db4a4ebd85f1d8c6709"
+    },
+    {
+      "path": "scratch/npa_phase_c2_3/checkpoints/stage_b_primary_lgbm50_r3/round_03_accepted/checkpoint_meta.json",
+      "size_bytes": 3067,
+      "mtime_utc": "2026-11-14T12:00:43.247848+00:00",
+      "sha256": "5da7b1446a60d9d18c007819a3e0ed16c6d830df883c9acfc1b844894c913ec0"
+    },
+    {
+      "path": "scratch/npa_phase_c2_3/checkpoints/stage_b_primary_lgbm50_r3/round_03_accepted/model.txt",
+      "size_bytes": 144229,
+      "mtime_utc": "2026-11-14T12:00:43.242554+00:00",
+      "sha256": "d8f19f922570f043065e48fa64b65427bd49afd92bc032fc46f2054b34b7331e"
+    },
+    {
+      "path": "models/research/agentds/registry.json",
+      "size_bytes": 8957,
+      "mtime_utc": "2026-11-20T16:51:01.540411+00:00",
+      "sha256": "5214ecffde37a184f144f89325089c90b22e2b2b5f95149edcf92adbea20f3c4"
+    },
+    {
+      "path": "models/research/agentds/research_serving_registry.json",
+      "size_bytes": 12061,
+      "mtime_utc": "2026-11-20T20:01:07.380076+00:00",
+      "sha256": "8f9ed0e59c8da9f66a3c5c6917a6ac0bb1d6eb44773c6cfbf8e94d13ae9d477b"
+    },
+    {
+      "path": "models/research/synsepa/registry.json",
+      "size_bytes": 494,
+      "mtime_utc": "2026-11-20T18:57:20.844105+00:00",
+      "sha256": "2f941793a772db7d4c38c16afd153064730b145d8a2f3473c31f9d3b9b55f889"
+    },
+    {
+      "path": "app_fl/sites_data/cached_splits/partition_summary.json",
+      "size_bytes": 911,
+      "mtime_utc": "2026-10-06T11:01:17.252741+00:00",
+      "sha256": "0a96d2801e0bfa161f3de7fb6ff0778d326538e61834d0bbb1d8e851e393fc7e"
+    }
+  ],
+  "sqlite_databases_sha256": [
+    {
+      "path": "app_fl/sites_data/client_1/feedback.db",
+      "size_bytes": 286720,
+      "mtime_utc": "2026-11-11T15:49:44.569442+00:00",
+      "sha256": "d6c176c17a282fc5d6926673fa4633bc51d2a34e5a153d832f8d579f3b5eb5ba"
+    },
+    {
+      "path": "app_fl/sites_data/client_2/feedback.db",
+      "size_bytes": 286720,
+      "mtime_utc": "2026-11-11T15:49:44.655802+00:00",
+      "sha256": "4f4eb77aefe71132925a15a007efc42f3b4b22db06dea66027a2284bfd2a43ba"
+    },
+    {
+      "path": "app_fl/sites_data/client_3/feedback.db",
+      "size_bytes": 286720,
+      "mtime_utc": "2026-11-11T15:49:44.596605+00:00",
+      "sha256": "f57633551aaa7610663dad584dfe112c8d022b509ca306434d0246fcc5dd84af"
+    },
+    {
+      "path": "serving/research_data/agentds/banks/client_1/feedback.db",
+      "size_bytes": 2465792,
+      "mtime_utc": "2026-11-20T17:30:17.797801+00:00",
+      "sha256": "1de53829633dc787d26cef18b33c105c03b52ad6878cd496d7429580d9b61c05"
+    },
+    {
+      "path": "serving/research_data/agentds/banks/client_2/feedback.db",
+      "size_bytes": 2445312,
+      "mtime_utc": "2026-11-20T17:30:19.954313+00:00",
+      "sha256": "93dbc08a460c9a13571563463eadcae79430abf445089ed3221bbcd4d7b32fed"
+    },
+    {
+      "path": "serving/research_data/agentds/banks/client_3/feedback.db",
+      "size_bytes": 2236416,
+      "mtime_utc": "2026-11-20T17:30:21.447569+00:00",
+      "sha256": "edc4669b4a27b954bd7e0a7265db39893bec8b932b24850b390aa1a76cc341b1"
+    },
+    {
+      "path": "serving/research_data/agentds/orchestrator_state.db",
+      "size_bytes": 491520,
+      "mtime_utc": "2026-11-20T17:30:21.463870+00:00",
+      "sha256": "3ea5f5f269d9166b94aa1be7ac775e9a2cdb0f19e8684808ecce82eb935b94af"
+    },
+    {
+      "path": "serving/research_data/agentds_phase5/banks/client_1/feedback.db",
+      "size_bytes": 61054976,
+      "mtime_utc": "2026-11-20T18:04:26.023301+00:00",
+      "sha256": "d7ec083837ab3cc2c918508b6faaa161e672dd1b682f8830d96d8d82c810952b"
+    },
+    {
+      "path": "serving/research_data/agentds_phase5/banks/client_2/feedback.db",
+      "size_bytes": 64237568,
+      "mtime_utc": "2026-11-20T18:04:26.143991+00:00",
+      "sha256": "5f4a5e9a5d9db426ea01073e68c295b42b5a3c37a8da96bbb64e89010bccb608"
+    },
+    {
+      "path": "serving/research_data/agentds_phase5/banks/client_3/feedback.db",
+      "size_bytes": 61026304,
+      "mtime_utc": "2026-11-20T18:04:26.296276+00:00",
+      "sha256": "a8f6fefa89619a31067b7e7109cf7062254d15d94f9960e244ed0b38afe72945"
+    },
+    {
+      "path": "serving/research_data/agentds_phase5/orchestrator_state.db",
+      "size_bytes": 15613952,
+      "mtime_utc": "2026-11-20T18:04:14.590154+00:00",
+      "sha256": "f27b04814e2ea044028fc315479ff317154a69f8f3ef1e8c3f7390cbfdf79441"
+    },
+    {
+      "path": "serving/research_data/agentds_phase7_demo/banks/client_1/feedback.db",
+      "size_bytes": 106496,
+      "mtime_utc": "2026-11-21T13:40:44.631863+00:00",
+      "sha256": "14ddb9b129d0614c364fc2bb9f639b7c38f378d96aef1c945828236e6cf277a5"
+    },
+    {
+      "path": "serving/research_data/agentds_phase7_demo/banks/client_2/feedback.db",
+      "size_bytes": 98304,
+      "mtime_utc": "2026-11-21T13:40:44.653758+00:00",
+      "sha256": "19b3e4117992c826da1195687e786d414916e75fa5b433c342d908603feb872f"
+    },
+    {
+      "path": "serving/research_data/agentds_phase7_demo/banks/client_3/feedback.db",
+      "size_bytes": 106496,
+      "mtime_utc": "2026-11-21T13:40:24.306271+00:00",
+      "sha256": "cbba01661dbd54edeabb673e20e677ff09f2c51bfc8ff11c6ff837007374f50d"
+    },
+    {
+      "path": "serving/research_data/agentds_phase7_demo/orchestrator_state.db",
+      "size_bytes": 32768,
+      "mtime_utc": "2026-11-21T13:40:44.840748+00:00",
+      "sha256": "009ca2944c1055d8be4ddd49dc7a66280639f3aa797713b18502a9ba7ed86bb8"
+    },
+    {
+      "path": "serving/soc_data/backups/safari_soc_demo_backup_20261121T130059Z.db",
+      "size_bytes": 180224,
+      "mtime_utc": "2026-11-20T22:05:51.525347+00:00",
+      "sha256": "6b895d296b811d5beaa07e3278efb9dafaf85280a716d2d31d24de18f46b5129"
+    },
+    {
+      "path": "serving/soc_data/safari_soc_demo.db",
+      "size_bytes": 192512,
+      "mtime_utc": "2026-11-21T13:24:59.331294+00:00",
+      "sha256": "180e799798ab2f2d3d6c935f4de319db36953d6c02eb0c5477957facc841064a"
+    }
+  ],
+  "root_archives_and_samples": [
+    {
+      "path": "archive.zip",
+      "size_bytes": 186385561,
+      "mtime_utc": "2026-07-12T07:57:49.822118+00:00",
+      "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+    },
+    {
+      "path": "NPA COMPILED.zip",
+      "size_bytes": 120415618,
+      "mtime_utc": "2026-11-12T16:53:12.723542+00:00",
+      "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+    },
+    {
+      "path": "New_ATO_Dataset-20261111T183117Z-1-001.zip",
+      "size_bytes": 449637316,
+      "mtime_utc": "2026-11-11T18:32:39.261516+00:00",
+      "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+    },
+    {
+      "path": "sampled_dataset.pkl",
+      "size_bytes": 8135,
+      "mtime_utc": "2026-08-20T11:27:20.970785+00:00",
+      "sha256": "f5caf21b93ab4fe321c8a919c1ed694bec863dc8de844896911221d9b5ad3813"
+    },
+    {
+      "path": "sampled_dataset_details.json",
+      "size_bytes": 27186,
+      "mtime_utc": "2026-08-20T11:32:55.417328+00:00",
+      "sha256": "7a97d47073815481c76d14b23a9cbbaa76195b8ef9bbcea7581f66752c788dc7"
+    }
+  ],
+  "untracked_and_gitignored_assets": {
+    "dataset_paysim_original": {
+      "path": "dataset_paysim/original",
+      "exists": true,
+      "file_count": 1,
+      "total_bytes": 493534783,
+      "files": [
+        {
+          "path": "dataset_paysim/original/dataset_paysim.csv",
+          "size_bytes": 493534783,
+          "mtime_utc": "2019-09-20T06:56:28+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        }
+      ]
+    },
+    "dataset_paysim_processed_csv": {
+      "path": "dataset_paysim/processed/app_fraud_dataset.csv",
+      "size_bytes": 1884405712,
+      "mtime_utc": "2026-07-18T14:37:02.133340+00:00",
+      "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+    },
+    "app_fl_sites_data": {
+      "path": "app_fl/sites_data",
+      "exists": true,
+      "file_count": 72,
+      "total_bytes": 145619834,
+      "files": [
+        {
+          "path": "app_fl/sites_data/cached_splits/global_test.pkl",
+          "size_bytes": 24009898,
+          "mtime_utc": "2026-10-06T11:01:17.249723+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "app_fl/sites_data/cached_splits/global_val.pkl",
+          "size_bytes": 34271735,
+          "mtime_utc": "2026-10-06T11:01:17.223595+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "app_fl/sites_data/cached_splits/partition_summary.json",
+          "size_bytes": 911,
+          "mtime_utc": "2026-10-06T11:01:17.252741+00:00",
+          "sha256": "0a96d2801e0bfa161f3de7fb6ff0778d326538e61834d0bbb1d8e851e393fc7e"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/feedback.db",
+          "size_bytes": 286720,
+          "mtime_utc": "2026-11-11T15:49:44.569442+00:00",
+          "sha256": "d6c176c17a282fc5d6926673fa4633bc51d2a34e5a153d832f8d579f3b5eb5ba"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/local_train.pkl",
+          "size_bytes": 13285012,
+          "mtime_utc": "2026-10-06T11:01:17.013566+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/local_val.pkl",
+          "size_bytes": 9749071,
+          "mtime_utc": "2026-10-06T11:01:17.024569+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_1/model.pkl",
+          "size_bytes": 17616,
+          "mtime_utc": "2026-11-11T15:49:40.033202+00:00",
+          "sha256": "1389a954ab0148d0b7b54ac601c503ef6b806a6c8050e94536f12959896d30af"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_1/model.txt",
+          "size_bytes": 17490,
+          "mtime_utc": "2026-11-11T15:49:40.026095+00:00",
+          "sha256": "96e8a784b93d50669d08273b610bed1443f20f9eb17c34cebef451394f8dff5d"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_10/model.pkl",
+          "size_bytes": 117172,
+          "mtime_utc": "2026-10-06T12:42:22.614960+00:00",
+          "sha256": "7e38dc5a7494cda8b7b7a8516a518423c0172563822abeee80b300460f9f5f5f"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_10/model.txt",
+          "size_bytes": 117037,
+          "mtime_utc": "2026-10-06T12:42:22.613434+00:00",
+          "sha256": "be23255f83143579452611c5c7b7ba90ce0acf5bfcef7377b9d95cf228f32da3"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_2/model.pkl",
+          "size_bytes": 17415,
+          "mtime_utc": "2026-11-11T15:49:44.550054+00:00",
+          "sha256": "8a41e1fd5ea92febb728431d70da7601514ab4be3b4174460f61fd1a9e85b5e9"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_2/model.txt",
+          "size_bytes": 17289,
+          "mtime_utc": "2026-11-11T15:49:44.534955+00:00",
+          "sha256": "acb09dbd0bf28eb4b2cd4593d223a3ddfca42d8c1ed4f43f570d39ec97027b9d"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_3/model.pkl",
+          "size_bytes": 42941,
+          "mtime_utc": "2026-10-06T12:41:24.581291+00:00",
+          "sha256": "87879cd4d65848c5594184c598e235b80d2b25e31bd0c33d6ce7a4f8ff3dfe03"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_3/model.txt",
+          "size_bytes": 42815,
+          "mtime_utc": "2026-10-06T12:41:24.580144+00:00",
+          "sha256": "e2ab642dccf1e5c3f08286d3ff4b159569ff849becdc177956927ee21e9de07a"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_4/model.pkl",
+          "size_bytes": 53514,
+          "mtime_utc": "2026-10-06T12:41:32.415148+00:00",
+          "sha256": "91bd01ee8e8dbd027f98580ed9b592041ff8cb0177ce1c70ce55b5abb47a8fe1"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_4/model.txt",
+          "size_bytes": 53388,
+          "mtime_utc": "2026-10-06T12:41:32.412458+00:00",
+          "sha256": "9da307213c4de8fdfb6e6c0087533bc7d332e4e14dac8e1a0ad51361b656f96a"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_5/model.pkl",
+          "size_bytes": 64133,
+          "mtime_utc": "2026-10-06T12:41:40.167327+00:00",
+          "sha256": "42688484dc6ee9160639f25197b7156a7aed09eac2e4ca3ca42e2a6d30609cdb"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_5/model.txt",
+          "size_bytes": 64007,
+          "mtime_utc": "2026-10-06T12:41:40.166263+00:00",
+          "sha256": "cd84165e500e06f5e051827b9c14b2a7da1f81959e6c1b8b7e9010bb3c7ea10f"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_6/model.pkl",
+          "size_bytes": 74709,
+          "mtime_utc": "2026-10-06T12:41:48.446286+00:00",
+          "sha256": "c2c2a8cba900412b42fec2c6ca5867385dce95a15f17826b1570b956c2d09310"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_6/model.txt",
+          "size_bytes": 74574,
+          "mtime_utc": "2026-10-06T12:41:48.437589+00:00",
+          "sha256": "e2078159b846e017767a85c76f85edd02cacaa5dddd8afff049101ef8e508eea"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_7/model.pkl",
+          "size_bytes": 85362,
+          "mtime_utc": "2026-10-06T12:41:56.833594+00:00",
+          "sha256": "519f76054617a24a6c8f88342007f14a49d1199f0344365a1395ef3897403634"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_7/model.txt",
+          "size_bytes": 85227,
+          "mtime_utc": "2026-10-06T12:41:56.831756+00:00",
+          "sha256": "55662c15d9bd5f38d2935f14d3216e78ac69424e21647d4a843213fcea33152d"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_8/model.pkl",
+          "size_bytes": 96031,
+          "mtime_utc": "2026-10-06T12:42:05.119057+00:00",
+          "sha256": "3ab6adff53512016905640f1efa7bb102d0d0c55b7c576bc9fccda6db1b44227"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_8/model.txt",
+          "size_bytes": 95896,
+          "mtime_utc": "2026-10-06T12:42:05.117450+00:00",
+          "sha256": "ea5fb593b73026b51675ac6949bf565dc8469b0f7ebf66e1bb28953d457480f6"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_9/model.pkl",
+          "size_bytes": 106671,
+          "mtime_utc": "2026-10-06T12:42:13.923015+00:00",
+          "sha256": "8bc244ceab9b32da397ab1aaf908776cb79cb3d7d30de7a642650ef8893ca086"
+        },
+        {
+          "path": "app_fl/sites_data/client_1/models/round_9/model.txt",
+          "size_bytes": 106536,
+          "mtime_utc": "2026-10-06T12:42:13.921416+00:00",
+          "sha256": "309ae172353324ddbb32abaa0a627b0eda1439f241732c9d66d61347c6f4d099"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/feedback.db",
+          "size_bytes": 286720,
+          "mtime_utc": "2026-11-11T15:49:44.655802+00:00",
+          "sha256": "4f4eb77aefe71132925a15a007efc42f3b4b22db06dea66027a2284bfd2a43ba"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/local_train.pkl",
+          "size_bytes": 21369904,
+          "mtime_utc": "2026-10-06T11:01:17.099275+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/local_val.pkl",
+          "size_bytes": 14947657,
+          "mtime_utc": "2026-10-06T11:01:17.114835+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_1/model.pkl",
+          "size_bytes": 17661,
+          "mtime_utc": "2026-11-11T15:49:40.175472+00:00",
+          "sha256": "377b09f59fdd2e03ca81d81b8837880655a3072a06663431f207a775aa4a0c26"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_1/model.txt",
+          "size_bytes": 17535,
+          "mtime_utc": "2026-11-11T15:49:40.171916+00:00",
+          "sha256": "ba31121e2f68068beb59bebca573359d777ad13f37d91db6a3c0546a113f5b5c"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_10/model.pkl",
+          "size_bytes": 117624,
+          "mtime_utc": "2026-10-06T12:42:22.999401+00:00",
+          "sha256": "1b6e74440d6b6b9f0b7ccb1fabe9f1a108eaf1a1daf3fe72cd8729dbcda4cfe7"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_10/model.txt",
+          "size_bytes": 117489,
+          "mtime_utc": "2026-10-06T12:42:22.997814+00:00",
+          "sha256": "7ec6854d354d18fc49063583a35a27e1da4e39491dab59e577abf59527092237"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_2/model.pkl",
+          "size_bytes": 17503,
+          "mtime_utc": "2026-11-11T15:49:44.644161+00:00",
+          "sha256": "475a95d5c070e360887de73237f9dc1e00b696647dd4cf739a5dcb18a9801460"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_2/model.txt",
+          "size_bytes": 17377,
+          "mtime_utc": "2026-11-11T15:49:44.642291+00:00",
+          "sha256": "7118beb705bd2a3a99bdf181b3c54f9a1355e5d2f2b22fef516b0f4a423f4606"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_3/model.pkl",
+          "size_bytes": 43247,
+          "mtime_utc": "2026-10-06T12:41:24.838929+00:00",
+          "sha256": "5b9955d932fb2aa714dffcb3cf631cc3e17f9f5577b2ba68abadc28158213dcb"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_3/model.txt",
+          "size_bytes": 43121,
+          "mtime_utc": "2026-10-06T12:41:24.837886+00:00",
+          "sha256": "f5c4759c2d9279ce4001241b6cb66a07192735fd6565847e460dd7d46a62ffda"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_4/model.pkl",
+          "size_bytes": 53805,
+          "mtime_utc": "2026-10-06T12:41:32.440385+00:00",
+          "sha256": "72609fe85568e0fc76e4a584701889272796c103a0dec6ef24d0b7a6008bde8d"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_4/model.txt",
+          "size_bytes": 53679,
+          "mtime_utc": "2026-10-06T12:41:32.439857+00:00",
+          "sha256": "139753104f9050c145675fea80ac4895fbaa0bf7a125ccfca6a36fb8fcdc515a"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_5/model.pkl",
+          "size_bytes": 64470,
+          "mtime_utc": "2026-10-06T12:41:40.219235+00:00",
+          "sha256": "adb88c40ea37b1c188671cd70500f78ea730034418a6bded58476a2bfa3cc47f"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_5/model.txt",
+          "size_bytes": 64344,
+          "mtime_utc": "2026-10-06T12:41:40.218168+00:00",
+          "sha256": "070c61aa4d837101ab442a639cccb497c9925c8df6520889ed39081b45191071"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_6/model.pkl",
+          "size_bytes": 75068,
+          "mtime_utc": "2026-10-06T12:41:48.571513+00:00",
+          "sha256": "07d5e9063b4ab7478a1b946aaf51049eb43e58a9d79f0fa13d5151232a68fb57"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_6/model.txt",
+          "size_bytes": 74933,
+          "mtime_utc": "2026-10-06T12:41:48.570395+00:00",
+          "sha256": "dda37e3bb118554c5366be3b26f477a9b937f5259231206e8125a1833f1623f6"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_7/model.pkl",
+          "size_bytes": 85781,
+          "mtime_utc": "2026-10-06T12:41:57.071655+00:00",
+          "sha256": "d80b0be8a85ae546bf5cbfd26ef9848b2e7e31bee5f280588771833e8d45804d"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_7/model.txt",
+          "size_bytes": 85646,
+          "mtime_utc": "2026-10-06T12:41:57.070610+00:00",
+          "sha256": "22ba35108bcef9dc69ea4a9695641677a5af02aa2e6fbb41f8f9d0a9658924b5"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_8/model.pkl",
+          "size_bytes": 96401,
+          "mtime_utc": "2026-10-06T12:42:05.519863+00:00",
+          "sha256": "55ef270fb45d87d98aa94ccdadb5b78c758a5c1b0812ffae187cb267a76f2394"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_8/model.txt",
+          "size_bytes": 96266,
+          "mtime_utc": "2026-10-06T12:42:05.517261+00:00",
+          "sha256": "79f3850b0e50a06c799f8d6dea97af1071116bc15067857e8e79a995fddb003e"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_9/model.pkl",
+          "size_bytes": 107046,
+          "mtime_utc": "2026-10-06T12:42:14.104396+00:00",
+          "sha256": "a43b4f8fef9ccafc5d4093a04704e6cf5b42d1b62ca54fbaf774d84d49854ccf"
+        },
+        {
+          "path": "app_fl/sites_data/client_2/models/round_9/model.txt",
+          "size_bytes": 106911,
+          "mtime_utc": "2026-10-06T12:42:14.102340+00:00",
+          "sha256": "c4fc1add97d2566db0aa34f5723fc8d92e633630e673ad3ce86cb7123d6a0e07"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/feedback.db",
+          "size_bytes": 286720,
+          "mtime_utc": "2026-11-11T15:49:44.596605+00:00",
+          "sha256": "f57633551aaa7610663dad584dfe112c8d022b509ca306434d0246fcc5dd84af"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/local_train.pkl",
+          "size_bytes": 13486042,
+          "mtime_utc": "2026-10-06T11:01:17.175422+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/local_val.pkl",
+          "size_bytes": 9582405,
+          "mtime_utc": "2026-10-06T11:01:17.188435+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_1/model.pkl",
+          "size_bytes": 17399,
+          "mtime_utc": "2026-11-11T15:49:40.038154+00:00",
+          "sha256": "42ba6de03d14b708aabeeb409e38fb4eb52719e50b62fd46980f23afc8980f10"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_1/model.txt",
+          "size_bytes": 17273,
+          "mtime_utc": "2026-11-11T15:49:40.026095+00:00",
+          "sha256": "3e63e49b27181b90040ecda0646d94d561e8f57380aee82d4c1ec095e6b2fd77"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_10/model.pkl",
+          "size_bytes": 117449,
+          "mtime_utc": "2026-10-06T12:42:22.608707+00:00",
+          "sha256": "5aa83d38d07ddc8e9e223c3f2b843a9a6920770068295360f4c757db5b5e0f89"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_10/model.txt",
+          "size_bytes": 117314,
+          "mtime_utc": "2026-10-06T12:42:22.607241+00:00",
+          "sha256": "8ebd45857fe7367cb06544141f16c8566196525ca6f00ea0a8398689644d101d"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_2/model.pkl",
+          "size_bytes": 17525,
+          "mtime_utc": "2026-11-11T15:49:44.558233+00:00",
+          "sha256": "02190476477fb36823d8cc2cfa54fc894fd2a23f3bb809ec30949c4cb9a56ecf"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_2/model.txt",
+          "size_bytes": 17399,
+          "mtime_utc": "2026-11-11T15:49:44.556122+00:00",
+          "sha256": "9c00d30937a920e09fcaa79aa7c521dfc8fbf1c8cdc5244937e166d2017c826f"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_3/model.pkl",
+          "size_bytes": 42973,
+          "mtime_utc": "2026-10-06T12:41:24.572557+00:00",
+          "sha256": "a805b8fc4bd04a24b6e6cfeab7127035c495bb70776f7400198b0d903be019b9"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_3/model.txt",
+          "size_bytes": 42847,
+          "mtime_utc": "2026-10-06T12:41:24.570971+00:00",
+          "sha256": "512eb8db84b27914a453a41acada39c4b5103dfaa8e38343be6a31fccaca9b9e"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_4/model.pkl",
+          "size_bytes": 53583,
+          "mtime_utc": "2026-10-06T12:41:32.391515+00:00",
+          "sha256": "e524e5bbe55e08a031a5b0160c599dd93305af12af311467112a6909ca54e1ef"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_4/model.txt",
+          "size_bytes": 53457,
+          "mtime_utc": "2026-10-06T12:41:32.389563+00:00",
+          "sha256": "b2d65bcdd0e10e2d68c7c76312eb448c20e41cb45072445a66526976d1c70c56"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_5/model.pkl",
+          "size_bytes": 64252,
+          "mtime_utc": "2026-10-06T12:41:40.067052+00:00",
+          "sha256": "f86afddc5c12ff510668cbe1bcbf9007aae83f7c85c572ecc3e8f3bbb23d353a"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_5/model.txt",
+          "size_bytes": 64126,
+          "mtime_utc": "2026-10-06T12:41:40.065439+00:00",
+          "sha256": "2939b7d11adc77b3c54e5bda3f2f537257fdd86bccde42f4909086a2649af7bf"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_6/model.pkl",
+          "size_bytes": 74796,
+          "mtime_utc": "2026-10-06T12:41:48.513439+00:00",
+          "sha256": "97ee23e11184b736061e460f8fd6353245368cb945ac95f610a8d87a2cc711da"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_6/model.txt",
+          "size_bytes": 74661,
+          "mtime_utc": "2026-10-06T12:41:48.511824+00:00",
+          "sha256": "8cde043f707c39afd3fb2c29d8c9206347f89b6ba90aac48688f65fe61ba2a1e"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_7/model.pkl",
+          "size_bytes": 85470,
+          "mtime_utc": "2026-10-06T12:41:56.829037+00:00",
+          "sha256": "92f332a0b5ee8f806f581eaf7b1625b8c7cf61854da6de75518875b4867208cc"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_7/model.txt",
+          "size_bytes": 85335,
+          "mtime_utc": "2026-10-06T12:41:56.815493+00:00",
+          "sha256": "b889123861f36cfe495e83096ccda7145bc451d0a64a7ab79d2d3e640f5ab630"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_8/model.pkl",
+          "size_bytes": 96092,
+          "mtime_utc": "2026-10-06T12:42:05.087531+00:00",
+          "sha256": "819482755592322846aac5bca94312a430a5520c21957cfb5a1165f6f410d762"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_8/model.txt",
+          "size_bytes": 95957,
+          "mtime_utc": "2026-10-06T12:42:05.084369+00:00",
+          "sha256": "f55f82507e9c07e7dd96ae015c78566f916ee06838eb148542daa223c423e4c2"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_9/model.pkl",
+          "size_bytes": 106768,
+          "mtime_utc": "2026-10-06T12:42:13.870808+00:00",
+          "sha256": "02bf8e2cc5ca89902776e26cf895b82d65d4568d8fd1641aa579b3467fcb9ff4"
+        },
+        {
+          "path": "app_fl/sites_data/client_3/models/round_9/model.txt",
+          "size_bytes": 106633,
+          "mtime_utc": "2026-10-06T12:42:13.868700+00:00",
+          "sha256": "c0a35279bcddf7a7615148aef905ec33f1ad396bfc0eaf142636659fe0b2dd7a"
+        }
+      ]
+    },
+    "New_NPA_Dataset": {
+      "path": "New_NPA_Dataset",
+      "exists": true,
+      "file_count": 16,
+      "total_bytes": 511014388,
+      "files": [
+        {
+          "path": "New_NPA_Dataset/NPA/01_Data_Preprocessing_EDA_NPA (2).ipynb",
+          "size_bytes": 1138362,
+          "mtime_utc": "2026-11-12T16:40:14+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/application_train.csv",
+          "size_bytes": 166133370,
+          "mtime_utc": "2026-07-20T11:50:35+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/bureau.csv",
+          "size_bytes": 170016717,
+          "mtime_utc": "2026-07-20T11:50:36+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/final_preprocessed dataset (1).pkl",
+          "size_bytes": 72856523,
+          "mtime_utc": "2026-11-12T16:41:09+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/npa 3.ipynb",
+          "size_bytes": 103490,
+          "mtime_utc": "2026-11-12T16:40:12+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/npa 4.ipynb",
+          "size_bytes": 17863,
+          "mtime_utc": "2026-11-12T16:40:04+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/npa_dataset-2 (3).ipynb",
+          "size_bytes": 178751,
+          "mtime_utc": "2026-11-12T16:40:06+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/safari_npa_35_features (1).pkl",
+          "size_bytes": 760,
+          "mtime_utc": "2026-11-12T16:40:21+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/safari_npa_xgboost_35_features (1).pkl",
+          "size_bytes": 426280,
+          "mtime_utc": "2026-11-12T16:40:37+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/safari_npa_xgboost_model (1).pkl",
+          "size_bytes": 1303338,
+          "mtime_utc": "2026-11-12T16:40:46+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/X_test_35.pkl",
+          "size_bytes": 14693555,
+          "mtime_utc": "2026-11-12T16:40:24+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/X_train_35.pkl",
+          "size_bytes": 58765171,
+          "mtime_utc": "2026-11-12T16:40:33+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/X_val_35.pkl",
+          "size_bytes": 14693555,
+          "mtime_utc": "2026-11-12T16:40:31+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/y_test_35.pkl",
+          "size_bytes": 1781545,
+          "mtime_utc": "2026-11-12T16:40:19+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/y_train_35.pkl",
+          "size_bytes": 7123563,
+          "mtime_utc": "2026-11-12T16:40:29+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_NPA_Dataset/NPA/y_val_35.pkl",
+          "size_bytes": 1781545,
+          "mtime_utc": "2026-11-12T16:40:26+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        }
+      ]
+    },
+    "New_ATO_Dataset": {
+      "path": "New_ATO_Dataset",
+      "exists": true,
+      "file_count": 40,
+      "total_bytes": 1176962990,
+      "files": [
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/categorical_encoder.joblib",
+          "size_bytes": 110050035,
+          "mtime_utc": "2026-08-16T04:51:58+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/feature_names.json",
+          "size_bytes": 782,
+          "mtime_utc": "2026-08-16T04:51:58+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/financial_fraud_detection_dataset.csv",
+          "size_bytes": 796050204,
+          "mtime_utc": "2026-08-15T09:27:32+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/metadata.json",
+          "size_bytes": 1554,
+          "mtime_utc": "2026-08-16T04:52:04+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results/final_evaluation_summary.json",
+          "size_bytes": 509,
+          "mtime_utc": "2026-08-16T05:12:04+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results/validation_model_comparison.csv",
+          "size_bytes": 486,
+          "mtime_utc": "2026-08-16T05:12:00+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results/validation_threshold_analysis.png",
+          "size_bytes": 95646,
+          "mtime_utc": "2026-08-16T05:11:52+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results/xgboost_confusion_matrix.png",
+          "size_bytes": 70858,
+          "mtime_utc": "2026-08-16T05:12:02+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results/xgboost_feature_importance.csv",
+          "size_bytes": 996,
+          "mtime_utc": "2026-08-16T05:12:04+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results/xgboost_feature_importance.png",
+          "size_bytes": 156472,
+          "mtime_utc": "2026-08-16T05:12:04+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results/xgboost_precision_recall_curve.png",
+          "size_bytes": 59176,
+          "mtime_utc": "2026-08-16T05:12:02+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results/xgboost_roc_curve.png",
+          "size_bytes": 101634,
+          "mtime_utc": "2026-08-16T05:12:02+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results/xgboost_test_metrics.csv",
+          "size_bytes": 218,
+          "mtime_utc": "2026-08-16T05:12:00+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/improved_xgboost_confusion_matrix.png",
+          "size_bytes": 75783,
+          "mtime_utc": "2026-08-16T05:52:34+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/improved_xgboost_feature_importance.csv",
+          "size_bytes": 1020,
+          "mtime_utc": "2026-08-16T05:52:38+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/improved_xgboost_feature_importance.png",
+          "size_bytes": 176723,
+          "mtime_utc": "2026-08-16T05:52:38+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/improved_xgboost_final_report.json",
+          "size_bytes": 775,
+          "mtime_utc": "2026-08-16T05:52:38+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/improved_xgboost_precision_recall_curve.png",
+          "size_bytes": 69449,
+          "mtime_utc": "2026-08-16T05:52:36+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/improved_xgboost_roc_curve.png",
+          "size_bytes": 106272,
+          "mtime_utc": "2026-08-16T05:52:36+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/improved_xgboost_test_metrics.csv",
+          "size_bytes": 189,
+          "mtime_utc": "2026-08-16T05:52:38+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/operating_points.csv",
+          "size_bytes": 498,
+          "mtime_utc": "2026-08-16T05:52:38+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/shap_dependence_sender_prev_transaction_count.png",
+          "size_bytes": 199315,
+          "mtime_utc": "2026-08-16T06:05:54+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/shap_dependence_sender_transaction_gap_seconds.png",
+          "size_bytes": 257153,
+          "mtime_utc": "2026-08-16T06:05:56+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/shap_dependence_time_since_last_transaction.png",
+          "size_bytes": 145083,
+          "mtime_utc": "2026-08-16T06:05:54+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/shap_feature_importance.csv",
+          "size_bytes": 1035,
+          "mtime_utc": "2026-08-16T06:05:52+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/shap_global_feature_importance.png",
+          "size_bytes": 183798,
+          "mtime_utc": "2026-08-16T06:05:44+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/shap_single_transaction_waterfall.png",
+          "size_bytes": 213195,
+          "mtime_utc": "2026-08-16T06:05:52+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/shap_summary_plot.png",
+          "size_bytes": 242487,
+          "mtime_utc": "2026-08-16T06:05:48+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/threshold_analysis_v2.png",
+          "size_bytes": 70585,
+          "mtime_utc": "2026-08-16T05:52:32+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/threshold_search_results.csv",
+          "size_bytes": 53790,
+          "mtime_utc": "2026-08-16T05:52:38+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/model_results_v2/validation_ranking_metrics.csv",
+          "size_bytes": 158,
+          "mtime_utc": "2026-08-16T05:48:00+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/numeric_imputer.joblib",
+          "size_bytes": 1471,
+          "mtime_utc": "2026-08-16T04:51:58+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/trained_models/xgboost_fraud_model.json",
+          "size_bytes": 10942240,
+          "mtime_utc": "2026-08-16T05:11:26+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/trained_models_v2/xgboost_improved_fraud_model.json",
+          "size_bytes": 571450,
+          "mtime_utc": "2026-08-16T05:47:56+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/X_test.npy",
+          "size_bytes": 102000128,
+          "mtime_utc": "2026-08-16T04:51:58+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/X_train_balanced.npy",
+          "size_bytes": 51184952,
+          "mtime_utc": "2026-08-16T04:51:56+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/X_val.npy",
+          "size_bytes": 102000128,
+          "mtime_utc": "2026-08-16T04:51:56+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/y_test.npy",
+          "size_bytes": 750128,
+          "mtime_utc": "2026-08-16T04:51:58+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/y_train_balanced.npy",
+          "size_bytes": 376487,
+          "mtime_utc": "2026-08-16T04:51:56+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "New_ATO_Dataset/New_ATO_Dataset/y_val.npy",
+          "size_bytes": 750128,
+          "mtime_utc": "2026-08-16T04:51:58+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        }
+      ]
+    },
+    "fodder": {
+      "path": "fodder",
+      "exists": true,
+      "file_count": 4,
+      "total_bytes": 119880565,
+      "files": [
+        {
+          "path": "fodder/DataSet.csv",
+          "size_bytes": 116537521,
+          "mtime_utc": "2026-06-17T14:01:06.960104+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "fodder/graph_derived_features.csv",
+          "size_bytes": 622581,
+          "mtime_utc": "2026-06-18T07:29:53.591064+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "fodder/graph_ring_detection.py",
+          "size_bytes": 10488,
+          "mtime_utc": "2026-06-18T06:36:30.576725+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "fodder/similarity_graph.gpickle",
+          "size_bytes": 2709975,
+          "mtime_utc": "2026-06-18T07:29:49.359917+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        }
+      ]
+    },
+    "datasets_external": {
+      "path": "datasets/external",
+      "exists": true,
+      "file_count": 45,
+      "total_bytes": 395094399,
+      "files": [
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/.gitignore",
+          "size_bytes": 1,
+          "mtime_utc": "2026-11-20T13:08:09.301817+00:00",
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/CACHEDIR.TAG",
+          "size_bytes": 195,
+          "mtime_utc": "2026-11-20T13:08:09.196463+00:00",
+          "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/.gitattributes.metadata",
+          "size_bytes": 104,
+          "mtime_utc": "2026-11-20T13:08:10.842545+00:00",
+          "sha256": "1bdc3e03d7447675894a7c013becb042b8d8c49bf3cf182e1525e4b9966cd065"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/README.md.metadata",
+          "size_bytes": 104,
+          "mtime_utc": "2026-11-20T13:08:11.353918+00:00",
+          "sha256": "874b0a65777a17d34e82c4e1b42f7094aede100dccbcaae113dfaf6a85ae6790"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/RetailBanking/accounts_all.csv.metadata",
+          "size_bytes": 104,
+          "mtime_utc": "2026-11-20T13:08:10.349692+00:00",
+          "sha256": "61def1e7a3e6363959bbaa3175db87b27361dd9b87a6d023a55ab52970de2632"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/RetailBanking/customer_panel_test.csv.metadata",
+          "size_bytes": 104,
+          "mtime_utc": "2026-11-20T13:08:10.827510+00:00",
+          "sha256": "581357b419d994bada9dbc4c03b5aeff57d32cfa590c0399c2ca87c5c667c50e"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/RetailBanking/customer_panel_train.csv.metadata",
+          "size_bytes": 104,
+          "mtime_utc": "2026-11-20T13:08:11.357443+00:00",
+          "sha256": "30877c721e0f6649da2d7dc9e50ab83e74355ff25588295f858d6ae2fa7a4eca"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/RetailBanking/customers_all.csv.metadata",
+          "size_bytes": 104,
+          "mtime_utc": "2026-11-20T13:08:10.120134+00:00",
+          "sha256": "f71cb8cf0c9ecb675908e721bb5d60fb330288bf25e491ca3d987eb7f9b98f67"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/RetailBanking/description.md.metadata",
+          "size_bytes": 102,
+          "mtime_utc": "2026-11-20T13:08:11.249620+00:00",
+          "sha256": "74ba0fcf47ba92d0e8da8be3f43dff78794d76572732ab47883ee254d76eeb63"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/RetailBanking/device_sessions_all.json.metadata",
+          "size_bytes": 128,
+          "mtime_utc": "2026-11-20T13:08:29.526073+00:00",
+          "sha256": "740c3b2603c2110bb21894a2017fdf31614eb3cef7588e8ccfd166bee5c11fed"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/RetailBanking/devices_all.csv.metadata",
+          "size_bytes": 104,
+          "mtime_utc": "2026-11-20T13:08:10.973201+00:00",
+          "sha256": "613e2327a606d2fc26b722498c76ed86e0920dfd439dddc9656a427a2a96f474"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/RetailBanking/transactions_test.csv.metadata",
+          "size_bytes": 128,
+          "mtime_utc": "2026-11-20T13:08:37.164769+00:00",
+          "sha256": "33fb43997bb8cfc5375ec555c6247ef0a60dcfe364d111d01824bed145024c19"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/download/RetailBanking/transactions_train.csv.metadata",
+          "size_bytes": 128,
+          "mtime_utc": "2026-11-20T13:08:31.162604+00:00",
+          "sha256": "5f2bf0cf340dfaa05327adc30393d2a6f69b4b1de32d72e51396d71669731fba"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.cache/huggingface/trees/a709a39c77241ded4583dbcb870ebaaa54a331ae.json",
+          "size_bytes": 1977,
+          "mtime_utc": "2026-11-20T13:08:09.190484+00:00",
+          "sha256": "421b6312ccb193ce614a48acd11a31af27dbc6a13c54a6a1627af489ea6f0f94"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/.gitattributes",
+          "size_bytes": 2681,
+          "mtime_utc": "2026-11-20T13:08:10.838978+00:00",
+          "sha256": "0966d19b09c3dcab22629c39f2f5ceb2d12b250ed5783500d79252cae122f564"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/README.md",
+          "size_bytes": 1867,
+          "mtime_utc": "2026-11-20T13:08:11.351633+00:00",
+          "sha256": "0beca0d224dbd04edbf74423edc91ba5fe127f4f35c333e5b1ab85a26d849982"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/RetailBanking/accounts_all.csv",
+          "size_bytes": 105202,
+          "mtime_utc": "2026-11-20T13:08:10.347732+00:00",
+          "sha256": "70d1aa6e6a2b915b718e4c976b5d4e57c7cc6e099ac0dc206033dff3047ec2b9"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/RetailBanking/customer_panel_test.csv",
+          "size_bytes": 452756,
+          "mtime_utc": "2026-11-20T13:08:10.823478+00:00",
+          "sha256": "afa2c54b83f33bcea01d462b8015d1d5c557ff32b4111903c938425b78323014"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/RetailBanking/customer_panel_train.csv",
+          "size_bytes": 372106,
+          "mtime_utc": "2026-11-20T13:08:11.351633+00:00",
+          "sha256": "5a8f9d5c775d2480beb4946c2413e2e7614e8f1f152a414f642d5d8a1bd4c172"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/RetailBanking/customers_all.csv",
+          "size_bytes": 89765,
+          "mtime_utc": "2026-11-20T13:08:10.117128+00:00",
+          "sha256": "86557e66d8acb19e1bfee1e6715f24c08298604326f97074b399c5fb5fd2d3ba"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/RetailBanking/description.md",
+          "size_bytes": 4683,
+          "mtime_utc": "2026-11-20T13:08:11.246541+00:00",
+          "sha256": "b32bf54d7bbc6468e4ce527cc881e747b1660690060ce9948470b5b95a98fd94"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/RetailBanking/device_sessions_all.json",
+          "size_bytes": 39256586,
+          "mtime_utc": "2026-11-20T13:08:29.042854+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/RetailBanking/devices_all.csv",
+          "size_bytes": 35541,
+          "mtime_utc": "2026-11-20T13:08:10.967710+00:00",
+          "sha256": "39f9f0c1705981b69478324b62fbd29f61b6e8f2ef234ca7d9ff8980f6ed793b"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/RetailBanking/transactions_test.csv",
+          "size_bytes": 18827637,
+          "mtime_utc": "2026-11-20T13:08:36.919093+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "datasets/external/agentds_retail_banking/RetailBanking/transactions_train.csv",
+          "size_bytes": 19210371,
+          "mtime_utc": "2026-11-20T13:08:30.918265+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "datasets/external/synsepa/.cache/huggingface/.gitignore",
+          "size_bytes": 1,
+          "mtime_utc": "2026-11-20T18:47:11.108676+00:00",
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "path": "datasets/external/synsepa/.cache/huggingface/CACHEDIR.TAG",
+          "size_bytes": 195,
+          "mtime_utc": "2026-11-20T18:47:11.105409+00:00",
+          "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+        },
+        {
+          "path": "datasets/external/synsepa/.cache/huggingface/download/.gitattributes.metadata",
+          "size_bytes": 104,
+          "mtime_utc": "2026-11-20T18:47:11.996833+00:00",
+          "sha256": "58ef0db2d73a186199b00b9deba1799095e0ac3f93d057dfef06b657743ed5cb"
+        },
+        {
+          "path": "datasets/external/synsepa/.cache/huggingface/download/data/accounts.csv.metadata",
+          "size_bytes": 104,
+          "mtime_utc": "2026-11-20T18:47:14.939121+00:00",
+          "sha256": "7fdbdc0a4f9ae62d3baec3a8b0344f7817a03089b19d2c4c5addd49c13112a62"
+        },
+        {
+          "path": "datasets/external/synsepa/.cache/huggingface/download/data/synsep_full_dataset.csv.metadata",
+          "size_bytes": 127,
+          "mtime_utc": "2026-11-20T18:48:23.016101+00:00",
+          "sha256": "a1659efd3b0e72ad8194451daf2c1fbb2915589131abe36d94cc4e4ebe9ce900"
+        },
+        {
+          "path": "datasets/external/synsepa/.cache/huggingface/download/README.md.metadata",
+          "size_bytes": 103,
+          "mtime_utc": "2026-11-20T18:47:12.983367+00:00",
+          "sha256": "c5c1ea32089e44e8b0360917b19c1626e9405a8f0cb97450867985c1a7381cce"
+        },
+        {
+          "path": "datasets/external/synsepa/.cache/huggingface/trees/bf1496693743159874b53e051c657b3e5dd20393.json",
+          "size_bytes": 681,
+          "mtime_utc": "2026-11-20T19:11:16.325225+00:00",
+          "sha256": "d4f3ec35d47ca31701fc180442006aead6b8a022c881bfc5f5a7e03f342c8283"
+        },
+        {
+          "path": "datasets/external/synsepa/.gitattributes",
+          "size_bytes": 2569,
+          "mtime_utc": "2026-11-20T18:47:11.982785+00:00",
+          "sha256": "3b0e109c2fe36d63edbf395825d7fbf3e0dbcce43868618372ab278f237e45db"
+        },
+        {
+          "path": "datasets/external/synsepa/data/accounts.csv",
+          "size_bytes": 4077207,
+          "mtime_utc": "2026-11-20T18:47:14.930126+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "datasets/external/synsepa/data/synsep_full_dataset.csv",
+          "size_bytes": 312511786,
+          "mtime_utc": "2026-11-20T18:48:22.008877+00:00",
+          "sha256": "SKIPPED_LARGE_OR_PROTECTED_RAW_DATA"
+        },
+        {
+          "path": "datasets/external/synsepa/download_manifest.json",
+          "size_bytes": 7959,
+          "mtime_utc": "2026-11-20T19:19:21.879636+00:00",
+          "sha256": "c5a4f46060e10812d3c121074b6f5fa7608f930f770b2ae885cd54a9347d7fc2"
+        },
+        {
+          "path": "datasets/external/synsepa/PROVENANCE.json",
+          "size_bytes": 10249,
+          "mtime_utc": "2026-11-20T18:48:32.119490+00:00",
+          "sha256": "11dc0c5023e27d8d9bf9d796df910441078ec7f8f6b5c5890f5ffcaf03651caf"
+        },
+        {
+          "path": "datasets/external/synsepa/README.md",
+          "size_bytes": 17210,
+          "mtime_utc": "2026-11-20T18:47:12.966345+00:00",
+          "sha256": "d614ad95f49c03c4e8dd737cd689143626b2c76e6cb859cd8312504a8aa5b144"
+        },
+        {
+          "path": "datasets/external/synsepa/source_repo_audit/code/examples/sample_baseline.py",
+          "size_bytes": 7324,
+          "mtime_utc": "2026-11-20T18:48:27.964283+00:00",
+          "sha256": "ec36623f0ed7909ee220ce5713c946c5edb16d03cde5e0a7df5791d2a2bb06e2"
+        },
+        {
+          "path": "datasets/external/synsepa/source_repo_audit/code/generate/step1_generate_accounts.py",
+          "size_bytes": 14394,
+          "mtime_utc": "2026-11-20T18:48:28.933344+00:00",
+          "sha256": "733202a12b353b7cd885f887b90cb66e55629e190b1234655ff14dcfdd47548d"
+        },
+        {
+          "path": "datasets/external/synsepa/source_repo_audit/code/generate/step2_generate_normal_transactions.py",
+          "size_bytes": 18859,
+          "mtime_utc": "2026-11-20T18:48:29.731630+00:00",
+          "sha256": "def53df5c5f94822d2071a4bb739923670fb1edebe6d5df7c6b4452b253375de"
+        },
+        {
+          "path": "datasets/external/synsepa/source_repo_audit/code/generate/step3_inject_fraud.py",
+          "size_bytes": 24591,
+          "mtime_utc": "2026-11-20T18:48:30.552244+00:00",
+          "sha256": "8722d22a438e28dd8525faddd24d205de9cbdd940792d6db6a62ecf6bc9b9284"
+        },
+        {
+          "path": "datasets/external/synsepa/source_repo_audit/code/generate/step4_validate_dataset.py",
+          "size_bytes": 20513,
+          "mtime_utc": "2026-11-20T18:48:31.288559+00:00",
+          "sha256": "421a4b0c9d866f29da7c145f76b986df9a5d106f82cb05de0e00569366cb4820"
+        },
+        {
+          "path": "datasets/external/synsepa/source_repo_audit/dataset-metadata.json",
+          "size_bytes": 631,
+          "mtime_utc": "2026-11-20T18:48:32.099494+00:00",
+          "sha256": "3cd7a6e3177730194c3d310fb1a5c2f9c398d1737fd96e6da1c56a1246dd28b5"
+        },
+        {
+          "path": "datasets/external/synsepa/source_repo_audit/README.md",
+          "size_bytes": 17210,
+          "mtime_utc": "2026-11-20T18:48:27.096661+00:00",
+          "sha256": "d614ad95f49c03c4e8dd737cd689143626b2c76e6cb859cd8312504a8aa5b144"
+        }
+      ]
+    },
+    "serving_soc_data": {
+      "path": "serving/soc_data",
+      "exists": true,
+      "file_count": 4,
+      "total_bytes": 405504,
+      "files": [
+        {
+          "path": "serving/soc_data/backups/safari_soc_demo_backup_20261121T130059Z.db",
+          "size_bytes": 180224,
+          "mtime_utc": "2026-11-20T22:05:51.525347+00:00",
+          "sha256": "6b895d296b811d5beaa07e3278efb9dafaf85280a716d2d31d24de18f46b5129"
+        },
+        {
+          "path": "serving/soc_data/backups/safari_soc_demo_backup_20261121T130059Z.db-shm",
+          "size_bytes": 32768,
+          "mtime_utc": "2026-11-21T14:06:43.704084+00:00",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "path": "serving/soc_data/backups/safari_soc_demo_backup_20261121T130059Z.db-wal",
+          "size_bytes": 0,
+          "mtime_utc": "2026-11-21T14:06:43.694462+00:00",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "serving/soc_data/safari_soc_demo.db",
+          "size_bytes": 192512,
+          "mtime_utc": "2026-11-21T13:24:59.331294+00:00",
+          "sha256": "180e799798ab2f2d3d6c935f4de319db36953d6c02eb0c5477957facc841064a"
+        }
+      ]
+    },
+    "serving_research_data": {
+      "path": "serving/research_data",
+      "exists": true,
+      "file_count": 29,
+      "total_bytes": 210206985,
+      "files": [
+        {
+          "path": "serving/research_data/agentds/banks/client_1/feedback.db",
+          "size_bytes": 2465792,
+          "mtime_utc": "2026-11-20T17:30:17.797801+00:00",
+          "sha256": "1de53829633dc787d26cef18b33c105c03b52ad6878cd496d7429580d9b61c05"
+        },
+        {
+          "path": "serving/research_data/agentds/banks/client_2/feedback.db",
+          "size_bytes": 2445312,
+          "mtime_utc": "2026-11-20T17:30:19.954313+00:00",
+          "sha256": "93dbc08a460c9a13571563463eadcae79430abf445089ed3221bbcd4d7b32fed"
+        },
+        {
+          "path": "serving/research_data/agentds/banks/client_3/feedback.db",
+          "size_bytes": 2236416,
+          "mtime_utc": "2026-11-20T17:30:21.447569+00:00",
+          "sha256": "edc4669b4a27b954bd7e0a7265db39893bec8b932b24850b390aa1a76cc341b1"
+        },
+        {
+          "path": "serving/research_data/agentds/orchestrator_state.db",
+          "size_bytes": 491520,
+          "mtime_utc": "2026-11-20T17:30:21.463870+00:00",
+          "sha256": "3ea5f5f269d9166b94aa1be7ac775e9a2cdb0f19e8684808ecce82eb935b94af"
+        },
+        {
+          "path": "serving/research_data/agentds/phase4_demo_evidence.json",
+          "size_bytes": 28937,
+          "mtime_utc": "2026-11-20T17:30:29.098009+00:00",
+          "sha256": "ee18f42164c3ba35beaff427d1f4ef4cc99a310777f9de044b657114fa667b66"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/banks/client_1/feedback.db",
+          "size_bytes": 61054976,
+          "mtime_utc": "2026-11-20T18:04:26.023301+00:00",
+          "sha256": "d7ec083837ab3cc2c918508b6faaa161e672dd1b682f8830d96d8d82c810952b"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/banks/client_1/feedback.db-shm",
+          "size_bytes": 32768,
+          "mtime_utc": "2026-11-21T14:06:43.439075+00:00",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/banks/client_1/feedback.db-wal",
+          "size_bytes": 0,
+          "mtime_utc": "2026-11-21T14:06:43.439075+00:00",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/banks/client_2/feedback.db",
+          "size_bytes": 64237568,
+          "mtime_utc": "2026-11-20T18:04:26.143991+00:00",
+          "sha256": "5f4a5e9a5d9db426ea01073e68c295b42b5a3c37a8da96bbb64e89010bccb608"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/banks/client_2/feedback.db-shm",
+          "size_bytes": 32768,
+          "mtime_utc": "2026-11-21T14:06:43.523064+00:00",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/banks/client_2/feedback.db-wal",
+          "size_bytes": 0,
+          "mtime_utc": "2026-11-21T14:06:43.522051+00:00",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/banks/client_3/feedback.db",
+          "size_bytes": 61026304,
+          "mtime_utc": "2026-11-20T18:04:26.296276+00:00",
+          "sha256": "a8f6fefa89619a31067b7e7109cf7062254d15d94f9960e244ed0b38afe72945"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/banks/client_3/feedback.db-shm",
+          "size_bytes": 32768,
+          "mtime_utc": "2026-11-21T14:06:43.600422+00:00",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/banks/client_3/feedback.db-wal",
+          "size_bytes": 0,
+          "mtime_utc": "2026-11-21T14:06:43.599422+00:00",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/orchestrator_state.db",
+          "size_bytes": 15613952,
+          "mtime_utc": "2026-11-20T18:04:14.590154+00:00",
+          "sha256": "f27b04814e2ea044028fc315479ff317154a69f8f3ef1e8c3f7390cbfdf79441"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/orchestrator_state.db-shm",
+          "size_bytes": 32768,
+          "mtime_utc": "2026-11-21T14:06:43.672597+00:00",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "path": "serving/research_data/agentds_phase5/orchestrator_state.db-wal",
+          "size_bytes": 0,
+          "mtime_utc": "2026-11-21T14:06:43.671595+00:00",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/banks/client_1/feedback.db",
+          "size_bytes": 106496,
+          "mtime_utc": "2026-11-21T13:40:44.631863+00:00",
+          "sha256": "14ddb9b129d0614c364fc2bb9f639b7c38f378d96aef1c945828236e6cf277a5"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/banks/client_1/feedback.db-shm",
+          "size_bytes": 32768,
+          "mtime_utc": "2026-11-21T14:06:43.680118+00:00",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/banks/client_1/feedback.db-wal",
+          "size_bytes": 0,
+          "mtime_utc": "2026-11-21T14:06:43.679127+00:00",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/banks/client_2/feedback.db",
+          "size_bytes": 98304,
+          "mtime_utc": "2026-11-21T13:40:44.653758+00:00",
+          "sha256": "19b3e4117992c826da1195687e786d414916e75fa5b433c342d908603feb872f"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/banks/client_2/feedback.db-shm",
+          "size_bytes": 32768,
+          "mtime_utc": "2026-11-21T14:06:43.683233+00:00",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/banks/client_2/feedback.db-wal",
+          "size_bytes": 0,
+          "mtime_utc": "2026-11-21T14:06:43.682121+00:00",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/banks/client_3/feedback.db",
+          "size_bytes": 106496,
+          "mtime_utc": "2026-11-21T13:40:24.306271+00:00",
+          "sha256": "cbba01661dbd54edeabb673e20e677ff09f2c51bfc8ff11c6ff837007374f50d"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/banks/client_3/feedback.db-shm",
+          "size_bytes": 32768,
+          "mtime_utc": "2026-11-21T14:06:43.685243+00:00",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/banks/client_3/feedback.db-wal",
+          "size_bytes": 0,
+          "mtime_utc": "2026-11-21T14:06:43.685243+00:00",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/orchestrator_state.db",
+          "size_bytes": 32768,
+          "mtime_utc": "2026-11-21T13:40:44.840748+00:00",
+          "sha256": "009ca2944c1055d8be4ddd49dc7a66280639f3aa797713b18502a9ba7ed86bb8"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/orchestrator_state.db-shm",
+          "size_bytes": 32768,
+          "mtime_utc": "2026-11-21T14:06:43.689893+00:00",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "path": "serving/research_data/agentds_phase7_demo/orchestrator_state.db-wal",
+          "size_bytes": 0,
+          "mtime_utc": "2026-11-21T14:06:43.688882+00:00",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "scratch_npa_manifests_and_models_summary": {
+      "path": "scratch",
+      "exists": true,
+      "file_count": 388,
+      "total_bytes": 267882212,
+      "note": "Gitignored workspace directory containing Phase B, C2.1, C2.2, C2.3, C2.4A, C2.4B-1, and C2.4B-2 NPA artifacts, splits, checkpoints, and reports. MUST be backed up outside Git before any cleanup."
+    }
+  }
+}

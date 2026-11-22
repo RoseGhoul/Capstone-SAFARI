@@ -1,0 +1,2443 @@
+{
+  "agentds_220_five_policy_comparison": {
+    "Policy_A": {
+      "total_events": 220,
+      "shortlisted_events": 0,
+      "fallback_best_candidate_events": 0,
+      "valid_inference_eligible_events": 0,
+      "abstention_events": 220,
+      "missing_input_rejections": 240,
+      "domain_mismatch_rejections": 200,
+      "shortlist_changed_vs_policy_a": 0,
+      "selected_but_cannot_validly_predict": 0,
+      "candidate_shortlist_rate_pct": 0.0,
+      "valid_inference_eligible_rate_pct": 0.0,
+      "abstention_rate_pct": 100.0
+    },
+    "Policy_B": {
+      "total_events": 220,
+      "shortlisted_events": 220,
+      "fallback_best_candidate_events": 0,
+      "valid_inference_eligible_events": 0,
+      "abstention_events": 220,
+      "missing_input_rejections": 240,
+      "domain_mismatch_rejections": 200,
+      "shortlist_changed_vs_policy_a": 220,
+      "selected_but_cannot_validly_predict": 220,
+      "candidate_shortlist_rate_pct": 100.0,
+      "valid_inference_eligible_rate_pct": 0.0,
+      "abstention_rate_pct": 100.0
+    },
+    "Policy_C": {
+      "total_events": 220,
+      "shortlisted_events": 0,
+      "fallback_best_candidate_events": 0,
+      "valid_inference_eligible_events": 0,
+      "abstention_events": 220,
+      "missing_input_rejections": 240,
+      "domain_mismatch_rejections": 200,
+      "shortlist_changed_vs_policy_a": 0,
+      "selected_but_cannot_validly_predict": 0,
+      "candidate_shortlist_rate_pct": 0.0,
+      "valid_inference_eligible_rate_pct": 0.0,
+      "abstention_rate_pct": 100.0
+    },
+    "Policy_D": {
+      "total_events": 220,
+      "shortlisted_events": 220,
+      "fallback_best_candidate_events": 0,
+      "valid_inference_eligible_events": 0,
+      "abstention_events": 220,
+      "missing_input_rejections": 240,
+      "domain_mismatch_rejections": 200,
+      "shortlist_changed_vs_policy_a": 220,
+      "selected_but_cannot_validly_predict": 220,
+      "candidate_shortlist_rate_pct": 100.0,
+      "valid_inference_eligible_rate_pct": 0.0,
+      "abstention_rate_pct": 100.0
+    },
+    "Policy_E": {
+      "total_events": 220,
+      "shortlisted_events": 220,
+      "fallback_best_candidate_events": 220,
+      "valid_inference_eligible_events": 0,
+      "abstention_events": 220,
+      "missing_input_rejections": 240,
+      "domain_mismatch_rejections": 200,
+      "shortlist_changed_vs_policy_a": 220,
+      "selected_but_cannot_validly_predict": 220,
+      "candidate_shortlist_rate_pct": 100.0,
+      "valid_inference_eligible_rate_pct": 0.0,
+      "abstention_rate_pct": 100.0
+    }
+  },
+  "agentds_220_by_group_bidirectional": {
+    "payment_transactions": {
+      "count": 100,
+      "routing_assessments": {
+        "NEEDS_ENRICHMENT": 100
+      },
+      "app_shortlist_statuses": {
+        "BEST_AVAILABLE_CANDIDATE": 100
+      },
+      "npa_shortlist_statuses": {
+        "NOT_APPLICABLE": 100
+      },
+      "app_entry_coverage_min_max": [
+        0.5455,
+        0.6154
+      ],
+      "app_sufficiency_min_max": [
+        0.3846,
+        0.5897
+      ],
+      "app_gain_weighted_min_max": [
+        0.0987,
+        0.6035
+      ],
+      "npa_entry_coverage_min_max": null,
+      "npa_sufficiency_min_max": [
+        0.0,
+        0.0
+      ],
+      "npa_gain_weighted_min_max": [
+        0.0,
+        0.0
+      ]
+    },
+    "credit_risk_observations": {
+      "count": 100,
+      "routing_assessments": {
+        "NEEDS_ENRICHMENT": 100
+      },
+      "app_shortlist_statuses": {
+        "NOT_APPLICABLE": 100
+      },
+      "npa_shortlist_statuses": {
+        "BEST_AVAILABLE_CANDIDATE": 100
+      },
+      "app_entry_coverage_min_max": null,
+      "app_sufficiency_min_max": [
+        0.0,
+        0.0
+      ],
+      "app_gain_weighted_min_max": [
+        0.0,
+        0.0
+      ],
+      "npa_entry_coverage_min_max": [
+        0.2222,
+        0.2222
+      ],
+      "npa_sufficiency_min_max": [
+        0.0571,
+        0.0571
+      ],
+      "npa_gain_weighted_min_max": [
+        0.0655,
+        0.0655
+      ]
+    },
+    "composite_customer_contexts": {
+      "count": 20,
+      "routing_assessments": {
+        "NEEDS_ENRICHMENT": 20
+      },
+      "app_shortlist_statuses": {
+        "BEST_AVAILABLE_CANDIDATE": 20
+      },
+      "npa_shortlist_statuses": {
+        "BEST_AVAILABLE_CANDIDATE": 20
+      },
+      "app_entry_coverage_min_max": [
+        0.5455,
+        0.5455
+      ],
+      "app_sufficiency_min_max": [
+        0.3846,
+        0.3846
+      ],
+      "app_gain_weighted_min_max": [
+        0.0987,
+        0.0987
+      ],
+      "npa_entry_coverage_min_max": [
+        0.2222,
+        0.2222
+      ],
+      "npa_sufficiency_min_max": [
+        0.0571,
+        0.0571
+      ],
+      "npa_gain_weighted_min_max": [
+        0.0655,
+        0.0655
+      ]
+    }
+  },
+  "api_response_examples": {
+    "agentds_payment_transfer_preview": {
+      "event_id": "AGT_TXN_65bafab4-0fce-49cb-bf87-d59e7b6cc1ab",
+      "source_record_id": "65bafab4-0fce-49cb-bf87-d59e7b6cc1ab",
+      "event_domain": "PAYMENT_TRANSACTION",
+      "simulated_bank_id": "client_1",
+      "event_timestamp": "2025-01-14T18:53:30",
+      "source_dataset": "lainmn/AgentDS-RetailBanking",
+      "available_feature_count": 27,
+      "routing_outcome": "NEITHER",
+      "selected_models": [],
+      "authorized_inference_models": [],
+      "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+      "coverage_threshold": 0.8,
+      "per_model_decisions": {
+        "APP": {
+          "event_id": "AGT_TXN_65bafab4-0fce-49cb-bf87-d59e7b6cc1ab",
+          "event_domain": "PAYMENT_TRANSACTION",
+          "model_id": "APP",
+          "deployed_model_version": "APP_B_v1",
+          "domain_eligible": true,
+          "model_eligible": false,
+          "feature_coverage": 0.5641,
+          "compatible_feature_count": 22,
+          "required_feature_count": 39,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [
+            "amount",
+            "type",
+            "cop_result"
+          ],
+          "mandatory_features_present": [
+            "amount"
+          ],
+          "mandatory_features_missing": [
+            "type",
+            "cop_result"
+          ],
+          "mandatory_feature_status": "FAILED",
+          "missing_or_incompatible_features": [
+            "type",
+            "isFlaggedFraud",
+            "beneficiary_avg_received",
+            "balance_change_ratio",
+            "transfer_percentage_of_balance",
+            "large_transfer_flag",
+            "round_amount_flag",
+            "high_risk_amount_flag",
+            "salary_band",
+            "employment_status",
+            "beneficiary_risk_score",
+            "cop_result",
+            "cop_override",
+            "call_before_transaction",
+            "sms_before_transaction",
+            "victim_previous_fraud_count",
+            "victim_risk_score"
+          ],
+          "incompatible_categorical_values": {
+            "type": "Bank Channel='online' has no lossless mapping to PaySim type vocabulary ['CASH_IN', 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER']"
+          },
+          "semantic_warnings": [
+            "Target domain semantic distinction: source FraudLabel (general retail fraud) is not semantically identical to APP social-engineering scam fraud."
+          ],
+          "routing_reason": "Mandatory APP features failed (type, cop_result); bank_entry_coverage=61.5% (8/13), model_sufficiency=56.4% (22/39, threshold=80%).",
+          "selected": false,
+          "model_availability": "INSUFFICIENT_FEATURES",
+          "inference_authorized": false,
+          "inference_status_label": "ABSTAIN \u2014 INSUFFICIENT_FEATURES",
+          "feedback_destination": {
+            "model_id": "APP",
+            "simulated_bank_id": "client_1",
+            "bank_local_feedback_queue": "client_1.app_feedback_ledger",
+            "target_label_domain": "APP_CONFIRMED_SCAM_OR_LEGITIMATE",
+            "verification_cadence": "weekly_analyst_investigation_and_chargeback_confirmation",
+            "verification_delay_days": 7,
+            "eligible_for_future_fl": true,
+            "fl_readiness_note": "Future weekly analyst-confirmed outcomes for client_1 would route to client_1.app_feedback_ledger (read-only; AgentDS-adapted model required before live AgentDS FL updates)."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "PAYMENT_FRAUD",
+          "recognized_canonical_concepts": [
+            "BENEFICIARY_ACCOUNT_AGE",
+            "BENEFICIARY_HISTORY_AND_FAMILIARITY",
+            "CUSTOMER_AGE",
+            "CUSTOMER_INCOME",
+            "CUSTOMER_LOCATION",
+            "CUSTOMER_TRANSACTION_HISTORY",
+            "MERCHANT_CATEGORY",
+            "PAYMENT_RAIL_TYPE",
+            "SOURCE_ACCOUNT_AGE",
+            "SOURCE_ACCOUNT_TYPE",
+            "TRANSACTION_AMOUNT",
+            "TRANSACTION_TIMESTAMP",
+            "TRANSACTION_VELOCITY"
+          ],
+          "total_relevant_supplied_concepts": 13,
+          "usable_bank_concepts": [
+            "BENEFICIARY_ACCOUNT_AGE",
+            "BENEFICIARY_HISTORY_AND_FAMILIARITY",
+            "CUSTOMER_AGE",
+            "CUSTOMER_TRANSACTION_HISTORY",
+            "SOURCE_ACCOUNT_AGE",
+            "TRANSACTION_AMOUNT",
+            "TRANSACTION_TIMESTAMP",
+            "TRANSACTION_VELOCITY"
+          ],
+          "unusable_bank_concepts": [
+            "CUSTOMER_INCOME",
+            "CUSTOMER_LOCATION",
+            "MERCHANT_CATEGORY",
+            "PAYMENT_RAIL_TYPE",
+            "SOURCE_ACCOUNT_TYPE"
+          ],
+          "unusable_concept_reasons": {
+            "PAYMENT_RAIL_TYPE": "SEMANTICALLY_INCOMPATIBLE: Bank Channel='online' has no lossless mapping to PaySim type vocabulary ['CASH_IN', 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER']",
+            "MERCHANT_CATEGORY": "Concept 'MERCHANT_CATEGORY' (mcc_group, MCC_Group) is not consumed by frozen APP schema.",
+            "CUSTOMER_INCOME": "SEMANTICALLY_INCOMPATIBLE: Supplied field(s) ['AnnualSalary_USD'] cannot validly map to APP feature(s) ['salary_band'].",
+            "CUSTOMER_LOCATION": "Concept 'CUSTOMER_LOCATION' (HomeCity) is not consumed by frozen APP schema.",
+            "SOURCE_ACCOUNT_TYPE": "Concept 'SOURCE_ACCOUNT_TYPE' (SrcAccountType) is not consumed by frozen APP schema."
+          },
+          "banking_entry_coverage": 0.6154,
+          "banking_entry_coverage_status": "COMPUTED",
+          "model_feature_sufficiency": 0.5641,
+          "gain_weighted_coverage": 0.6035,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": true,
+          "shortlist_status": "BEST_AVAILABLE_CANDIDATE",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": {
+            "gate_a_domain": {
+              "passed": false,
+              "reason": "Target domain mismatch: general transaction fraud is not equivalent to APP social-engineering scam fraud."
+            },
+            "gate_b_feature_semantics": {
+              "passed": false,
+              "reason": "Semantic/vocabulary mismatch detected: type."
+            },
+            "gate_c_mandatory_inputs": {
+              "passed": false,
+              "reason": "Mandatory APP features missing or invalid: type, cop_result."
+            },
+            "gate_d_feature_engineering": {
+              "passed": true,
+              "reason": "Valid strictly past-only / leakage-free feature engineering verified."
+            },
+            "gate_e_missing_value_support": {
+              "passed": false,
+              "reason": "Model sufficiency 56.4% (22/39) is below 80%; APP_B_v1 trained on 0 missing values and silent TransactionInput defaults are unvalidated."
+            },
+            "gate_f_model_readiness": {
+              "passed": true,
+              "reason": "Live authorized APP predictor (APP_B_v1) is loaded and ready."
+            },
+            "gate_g_validated_reliability": {
+              "passed": false,
+              "reason": "Not reliability-validated for live APP inference under current feature availability / semantics."
+            },
+            "all_gates_passed": false
+          },
+          "inference_eligible": false,
+          "inference_execution_status": "INSUFFICIENT_VALID_INPUT",
+          "recommended_enrichment_fields": [
+            "type",
+            "cop_result",
+            "balance_change_ratio",
+            "transfer_percentage_of_balance",
+            "cop_override",
+            "beneficiary_avg_received",
+            "round_amount_flag",
+            "beneficiary_risk_score"
+          ]
+        },
+        "NPA": {
+          "event_id": "AGT_TXN_65bafab4-0fce-49cb-bf87-d59e7b6cc1ab",
+          "event_domain": "PAYMENT_TRANSACTION",
+          "model_id": "NPA",
+          "deployed_model_version": "NPA_REF_LGBM_50_v1",
+          "domain_eligible": false,
+          "model_eligible": false,
+          "feature_coverage": 0.0,
+          "compatible_feature_count": 0,
+          "required_feature_count": 35,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [
+            "EXT_SOURCE_2",
+            "AGE_YEARS",
+            "AMT_CREDIT",
+            "AMT_ANNUITY",
+            "AMT_INCOME_TOTAL"
+          ],
+          "mandatory_features_present": [],
+          "mandatory_features_missing": [
+            "EXT_SOURCE_2",
+            "AGE_YEARS",
+            "AMT_CREDIT",
+            "AMT_ANNUITY",
+            "AMT_INCOME_TOTAL"
+          ],
+          "mandatory_feature_status": "NOT_APPLICABLE",
+          "missing_or_incompatible_features": [
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "AGE_YEARS",
+            "EMPLOYMENT_YEARS",
+            "REGISTRATION_YEARS",
+            "PHONE_CHANGE_YEARS",
+            "AMT_CREDIT",
+            "AMT_ANNUITY",
+            "AMT_GOODS_PRICE",
+            "AMT_INCOME_TOTAL",
+            "LOAN_TO_INCOME_RATIO",
+            "EMI_TO_INCOME_RATIO",
+            "CREDIT_TO_GOODS_RATIO",
+            "BUREAU_LAST_CREDIT_DAYS",
+            "BUREAU_DEBT_TO_CREDIT_RATIO",
+            "BUREAU_TOTAL_CREDIT",
+            "BUREAU_TOTAL_DEBT",
+            "BUREAU_AVG_CREDIT",
+            "BUREAU_AVG_DEBT",
+            "BUREAU_ACTIVE_LOANS",
+            "BUREAU_CLOSED_LOANS",
+            "ORGANIZATION_TYPE",
+            "NAME_EDUCATION_TYPE",
+            "NAME_INCOME_TYPE",
+            "NAME_HOUSING_TYPE",
+            "BUREAU_TOTAL_LOANS",
+            "OCCUPATION_TYPE",
+            "BUREAU_CONSUMER_CREDIT_COUNT",
+            "AMT_REQ_CREDIT_BUREAU_YEAR",
+            "OBS_30_CNT_SOCIAL_CIRCLE",
+            "OBS_60_CNT_SOCIAL_CIRCLE",
+            "BUREAU_CREDIT_CARD_COUNT",
+            "REGION_RATING_CLIENT_W_CITY",
+            "REGION_RATING_CLIENT",
+            "CODE_GENDER"
+          ],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [],
+          "routing_reason": "DOMAIN_MISMATCH: Event is outside NPA CREDIT_DEFAULT domain.",
+          "selected": false,
+          "model_availability": "DOMAIN_MISMATCH",
+          "inference_authorized": false,
+          "inference_status_label": "ABSTAIN \u2014 DOMAIN_MISMATCH",
+          "feedback_destination": {
+            "model_id": "NPA",
+            "simulated_bank_id": "client_1",
+            "bank_local_feedback_queue": "client_1.npa_credit_performance_ledger",
+            "target_label_domain": "CREDIT_DEFAULT_OR_PERFORMING_LONG_HORIZON",
+            "verification_cadence": "long_term_delinquency_performance_window_30_to_180_days",
+            "verification_delay_days": 90,
+            "eligible_for_future_fl": false,
+            "fl_readiness_note": "Ordinary payment transactions or events without credit_risk_context never route to NPA."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "CREDIT_DEFAULT",
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "usable_bank_concepts": [],
+          "unusable_bank_concepts": [],
+          "unusable_concept_reasons": {},
+          "banking_entry_coverage": null,
+          "banking_entry_coverage_status": "DOMAIN_NOT_APPLICABLE",
+          "model_feature_sufficiency": 0.0,
+          "gain_weighted_coverage": 0.0,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": false,
+          "shortlist_status": "NOT_APPLICABLE",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": {
+            "gate_a_domain": {
+              "passed": false,
+              "reason": "Event outside CREDIT_DEFAULT domain or missing credit_risk_context."
+            },
+            "gate_b_feature_semantics": {
+              "passed": false,
+              "reason": "Not applicable outside CREDIT_DEFAULT domain."
+            },
+            "gate_c_mandatory_inputs": {
+              "passed": false,
+              "reason": "Not applicable outside CREDIT_DEFAULT domain."
+            },
+            "gate_d_feature_engineering": {
+              "passed": false,
+              "reason": "Not applicable outside CREDIT_DEFAULT domain."
+            },
+            "gate_e_missing_value_support": {
+              "passed": false,
+              "reason": "Not applicable outside CREDIT_DEFAULT domain."
+            },
+            "gate_f_model_readiness": {
+              "passed": false,
+              "reason": "NPA_REF_LGBM_50 is governance-restricted."
+            },
+            "gate_g_validated_reliability": {
+              "passed": false,
+              "reason": "Domain mismatch."
+            },
+            "all_gates_passed": false
+          },
+          "inference_eligible": false,
+          "inference_execution_status": "ABSTAIN_DOMAIN_MISMATCH",
+          "recommended_enrichment_fields": []
+        },
+        "ATO": {
+          "event_id": "AGT_TXN_65bafab4-0fce-49cb-bf87-d59e7b6cc1ab",
+          "event_domain": "PAYMENT_TRANSACTION",
+          "model_id": "ATO",
+          "deployed_model_version": null,
+          "domain_eligible": false,
+          "model_eligible": false,
+          "feature_coverage": 0.0,
+          "compatible_feature_count": 0,
+          "required_feature_count": 0,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [],
+          "mandatory_features_present": [],
+          "mandatory_features_missing": [],
+          "mandatory_feature_status": "NOT_APPLICABLE",
+          "missing_or_incompatible_features": [],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [],
+          "routing_reason": "NOT_INTEGRATED: ATO model is offline/disabled in SAFARI Phase 2.",
+          "selected": false,
+          "model_availability": "NOT_INTEGRATED",
+          "inference_authorized": false,
+          "inference_status_label": "NOT_INTEGRATED \u2014 DISABLED",
+          "feedback_destination": {
+            "model_id": "ATO",
+            "simulated_bank_id": "client_1",
+            "bank_local_feedback_queue": "client_1.ato_not_integrated",
+            "target_label_domain": "NOT_INTEGRATED",
+            "verification_cadence": "disabled",
+            "verification_delay_days": null,
+            "eligible_for_future_fl": false,
+            "fl_readiness_note": "ATO is not integrated in SAFARI Phase 2."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "NOT_INTEGRATED",
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "usable_bank_concepts": [],
+          "unusable_bank_concepts": [],
+          "unusable_concept_reasons": {},
+          "banking_entry_coverage": null,
+          "banking_entry_coverage_status": "NOT_INTEGRATED",
+          "model_feature_sufficiency": 0.0,
+          "gain_weighted_coverage": null,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": false,
+          "shortlist_status": "NOT_INTEGRATED",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": null,
+          "inference_eligible": false,
+          "inference_execution_status": "NOT_INTEGRATED",
+          "recommended_enrichment_fields": []
+        },
+        "MULE": {
+          "event_id": "AGT_TXN_65bafab4-0fce-49cb-bf87-d59e7b6cc1ab",
+          "event_domain": "PAYMENT_TRANSACTION",
+          "model_id": "MULE",
+          "deployed_model_version": null,
+          "domain_eligible": false,
+          "model_eligible": false,
+          "feature_coverage": 0.0,
+          "compatible_feature_count": 0,
+          "required_feature_count": 0,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [],
+          "mandatory_features_present": [],
+          "mandatory_features_missing": [],
+          "mandatory_feature_status": "NOT_APPLICABLE",
+          "missing_or_incompatible_features": [],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [],
+          "routing_reason": "NOT_INTEGRATED: MULE model is offline/disabled in SAFARI Phase 2.",
+          "selected": false,
+          "model_availability": "NOT_INTEGRATED",
+          "inference_authorized": false,
+          "inference_status_label": "NOT_INTEGRATED \u2014 DISABLED",
+          "feedback_destination": {
+            "model_id": "MULE",
+            "simulated_bank_id": "client_1",
+            "bank_local_feedback_queue": "client_1.mule_not_integrated",
+            "target_label_domain": "NOT_INTEGRATED",
+            "verification_cadence": "disabled",
+            "verification_delay_days": null,
+            "eligible_for_future_fl": false,
+            "fl_readiness_note": "MULE is not integrated in SAFARI Phase 2."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "NOT_INTEGRATED",
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "usable_bank_concepts": [],
+          "unusable_bank_concepts": [],
+          "unusable_concept_reasons": {},
+          "banking_entry_coverage": null,
+          "banking_entry_coverage_status": "NOT_INTEGRATED",
+          "model_feature_sufficiency": 0.0,
+          "gain_weighted_coverage": null,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": false,
+          "shortlist_status": "NOT_INTEGRATED",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": null,
+          "inference_eligible": false,
+          "inference_execution_status": "NOT_INTEGRATED",
+          "recommended_enrichment_fields": []
+        }
+      },
+      "abstention_reason": "[NEEDS_ENRICHMENT] Neither APP nor NPA passed inference eligibility. APP: [BEST_AVAILABLE_CANDIDATE / INSUFFICIENT_FEATURES] Mandatory APP features failed (type, cop_result); bank_entry_coverage=61.5% (8/13), model_sufficiency=56.4% (22/39, threshold=80%). | NPA: [NOT_APPLICABLE / DOMAIN_MISMATCH] DOMAIN_MISMATCH: Event is outside NPA CREDIT_DEFAULT domain.",
+      "feedback_destinations": {
+        "APP": {
+          "model_id": "APP",
+          "simulated_bank_id": "client_1",
+          "bank_local_feedback_queue": "client_1.app_feedback_ledger",
+          "target_label_domain": "APP_CONFIRMED_SCAM_OR_LEGITIMATE",
+          "verification_cadence": "weekly_analyst_investigation_and_chargeback_confirmation",
+          "verification_delay_days": 7,
+          "eligible_for_future_fl": true,
+          "fl_readiness_note": "Future weekly analyst-confirmed outcomes for client_1 would route to client_1.app_feedback_ledger (read-only; AgentDS-adapted model required before live AgentDS FL updates)."
+        },
+        "NPA": {
+          "model_id": "NPA",
+          "simulated_bank_id": "client_1",
+          "bank_local_feedback_queue": "client_1.npa_credit_performance_ledger",
+          "target_label_domain": "CREDIT_DEFAULT_OR_PERFORMING_LONG_HORIZON",
+          "verification_cadence": "long_term_delinquency_performance_window_30_to_180_days",
+          "verification_delay_days": 90,
+          "eligible_for_future_fl": false,
+          "fl_readiness_note": "Ordinary payment transactions or events without credit_risk_context never route to NPA."
+        }
+      },
+      "routing_assessment": "NEEDS_ENRICHMENT",
+      "selected_policy_mode": "HYBRID_ENTRY",
+      "bank_entry_threshold": 0.8,
+      "shortlisted_models": [],
+      "best_available_candidates": [
+        "APP"
+      ],
+      "domain_assessments": {
+        "PAYMENT_FRAUD": {
+          "domain": "PAYMENT_FRAUD",
+          "applicable": true,
+          "recognized_canonical_concepts": [
+            "BENEFICIARY_ACCOUNT_AGE",
+            "BENEFICIARY_HISTORY_AND_FAMILIARITY",
+            "CUSTOMER_AGE",
+            "CUSTOMER_INCOME",
+            "CUSTOMER_LOCATION",
+            "CUSTOMER_TRANSACTION_HISTORY",
+            "MERCHANT_CATEGORY",
+            "PAYMENT_RAIL_TYPE",
+            "SOURCE_ACCOUNT_AGE",
+            "SOURCE_ACCOUNT_TYPE",
+            "TRANSACTION_AMOUNT",
+            "TRANSACTION_TIMESTAMP",
+            "TRANSACTION_VELOCITY"
+          ],
+          "total_relevant_supplied_concepts": 13,
+          "excluded_identifiers": [
+            "device_id",
+            "dst_account",
+            "session_id",
+            "src_account"
+          ],
+          "excluded_metadata": [],
+          "ignored_irrelevant_fields": [],
+          "duplicate_alias_groups": {
+            "TRANSACTION_AMOUNT": [
+              "raw_amount",
+              "amount"
+            ],
+            "PAYMENT_RAIL_TYPE": [
+              "channel",
+              "Channel"
+            ],
+            "MERCHANT_CATEGORY": [
+              "mcc_group",
+              "MCC_Group"
+            ],
+            "TRANSACTION_TIMESTAMP": [
+              "timestamp",
+              "transaction_hour",
+              "transaction_day",
+              "is_weekend"
+            ],
+            "CUSTOMER_TRANSACTION_HISTORY": [
+              "customer_transaction_count",
+              "days_since_first_transaction",
+              "customer_avg_transaction",
+              "customer_max_transaction",
+              "amount_vs_average_ratio",
+              "customer_std_transaction",
+              "customer_amount_zscore"
+            ],
+            "TRANSACTION_VELOCITY": [
+              "transaction_velocity_1h",
+              "transaction_velocity_24h"
+            ],
+            "BENEFICIARY_HISTORY_AND_FAMILIARITY": [
+              "beneficiary_known",
+              "first_time_payee",
+              "is_new_beneficiary",
+              "beneficiary_transaction_count",
+              "beneficiary_total_received",
+              "beneficiary_unique_senders"
+            ]
+          },
+          "max_entry_coverage": 0.6154,
+          "relative_entry_threshold": 0.4923,
+          "shortlisted_models": [],
+          "best_available_candidate": "APP",
+          "eligible_inference_models": [],
+          "domain_status": "NEEDS_ENRICHMENT"
+        },
+        "CREDIT_DEFAULT": {
+          "domain": "CREDIT_DEFAULT",
+          "applicable": false,
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "excluded_identifiers": [],
+          "excluded_metadata": [],
+          "ignored_irrelevant_fields": [],
+          "duplicate_alias_groups": {},
+          "max_entry_coverage": null,
+          "relative_entry_threshold": null,
+          "shortlisted_models": [],
+          "best_available_candidate": null,
+          "eligible_inference_models": [],
+          "domain_status": "NOT_APPLICABLE"
+        }
+      }
+    },
+    "agentds_credit_risk_preview": {
+      "event_id": "AGT_CR_C000517_W01",
+      "source_record_id": "C000517_W01",
+      "event_domain": "CREDIT_RISK_OBSERVATION",
+      "simulated_bank_id": "client_2",
+      "event_timestamp": "2025-01-07T23:59:59",
+      "source_dataset": "lainmn/AgentDS-RetailBanking",
+      "available_feature_count": 9,
+      "routing_outcome": "NEITHER",
+      "selected_models": [],
+      "authorized_inference_models": [],
+      "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+      "coverage_threshold": 0.8,
+      "per_model_decisions": {
+        "APP": {
+          "event_id": "AGT_CR_C000517_W01",
+          "event_domain": "CREDIT_RISK_OBSERVATION",
+          "model_id": "APP",
+          "deployed_model_version": "APP_B_v1",
+          "domain_eligible": false,
+          "model_eligible": false,
+          "feature_coverage": 0.0,
+          "compatible_feature_count": 0,
+          "required_feature_count": 39,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [
+            "amount",
+            "type",
+            "cop_result"
+          ],
+          "mandatory_features_present": [],
+          "mandatory_features_missing": [
+            "amount",
+            "type",
+            "cop_result"
+          ],
+          "mandatory_feature_status": "NOT_APPLICABLE",
+          "missing_or_incompatible_features": [
+            "type",
+            "amount",
+            "isFlaggedFraud",
+            "transaction_hour",
+            "transaction_day",
+            "is_weekend",
+            "customer_transaction_count",
+            "customer_avg_transaction",
+            "customer_std_transaction",
+            "customer_max_transaction",
+            "customer_amount_zscore",
+            "amount_vs_average_ratio",
+            "days_since_first_transaction",
+            "beneficiary_transaction_count",
+            "beneficiary_total_received",
+            "beneficiary_avg_received",
+            "beneficiary_unique_senders",
+            "is_new_beneficiary",
+            "balance_change_ratio",
+            "transfer_percentage_of_balance",
+            "large_transfer_flag",
+            "round_amount_flag",
+            "high_risk_amount_flag",
+            "transaction_velocity_1h",
+            "transaction_velocity_24h",
+            "customer_age",
+            "account_age_days",
+            "salary_band",
+            "employment_status",
+            "beneficiary_age_days",
+            "beneficiary_risk_score",
+            "cop_result",
+            "cop_override",
+            "call_before_transaction",
+            "sms_before_transaction",
+            "victim_previous_fraud_count",
+            "victim_risk_score",
+            "beneficiary_known",
+            "first_time_payee"
+          ],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [],
+          "routing_reason": "DOMAIN_MISMATCH: Event is outside APP PAYMENT_FRAUD domain.",
+          "selected": false,
+          "model_availability": "DOMAIN_MISMATCH",
+          "inference_authorized": false,
+          "inference_status_label": "ABSTAIN \u2014 DOMAIN_MISMATCH",
+          "feedback_destination": {
+            "model_id": "APP",
+            "simulated_bank_id": "client_2",
+            "bank_local_feedback_queue": "client_2.app_feedback_ledger",
+            "target_label_domain": "APP_CONFIRMED_SCAM_OR_LEGITIMATE",
+            "verification_cadence": "weekly_analyst_investigation_and_chargeback_confirmation",
+            "verification_delay_days": 7,
+            "eligible_for_future_fl": false,
+            "fl_readiness_note": "Credit-risk observations or events without payment_context do not route to APP."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "PAYMENT_FRAUD",
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "usable_bank_concepts": [],
+          "unusable_bank_concepts": [],
+          "unusable_concept_reasons": {},
+          "banking_entry_coverage": null,
+          "banking_entry_coverage_status": "DOMAIN_NOT_APPLICABLE",
+          "model_feature_sufficiency": 0.0,
+          "gain_weighted_coverage": 0.0,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": false,
+          "shortlist_status": "NOT_APPLICABLE",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": {
+            "gate_a_domain": {
+              "passed": false,
+              "reason": "Event outside PAYMENT_FRAUD domain or missing payment_context."
+            },
+            "gate_b_feature_semantics": {
+              "passed": false,
+              "reason": "Not applicable outside PAYMENT_FRAUD domain."
+            },
+            "gate_c_mandatory_inputs": {
+              "passed": false,
+              "reason": "Not applicable outside PAYMENT_FRAUD domain."
+            },
+            "gate_d_feature_engineering": {
+              "passed": false,
+              "reason": "Not applicable outside PAYMENT_FRAUD domain."
+            },
+            "gate_e_missing_value_support": {
+              "passed": false,
+              "reason": "Not applicable outside PAYMENT_FRAUD domain."
+            },
+            "gate_f_model_readiness": {
+              "passed": true,
+              "reason": "APP predictor loaded."
+            },
+            "gate_g_validated_reliability": {
+              "passed": false,
+              "reason": "Domain mismatch."
+            },
+            "all_gates_passed": false
+          },
+          "inference_eligible": false,
+          "inference_execution_status": "ABSTAIN_DOMAIN_MISMATCH",
+          "recommended_enrichment_fields": []
+        },
+        "NPA": {
+          "event_id": "AGT_CR_C000517_W01",
+          "event_domain": "CREDIT_RISK_OBSERVATION",
+          "model_id": "NPA",
+          "deployed_model_version": "NPA_REF_LGBM_50_v1",
+          "domain_eligible": true,
+          "model_eligible": false,
+          "feature_coverage": 0.0571,
+          "compatible_feature_count": 2,
+          "required_feature_count": 35,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [
+            "EXT_SOURCE_2",
+            "AGE_YEARS",
+            "AMT_CREDIT",
+            "AMT_ANNUITY",
+            "AMT_INCOME_TOTAL"
+          ],
+          "mandatory_features_present": [
+            "AGE_YEARS",
+            "AMT_INCOME_TOTAL"
+          ],
+          "mandatory_features_missing": [
+            "EXT_SOURCE_2",
+            "AMT_CREDIT",
+            "AMT_ANNUITY"
+          ],
+          "mandatory_feature_status": "FAILED",
+          "missing_or_incompatible_features": [
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "EMPLOYMENT_YEARS",
+            "REGISTRATION_YEARS",
+            "PHONE_CHANGE_YEARS",
+            "AMT_CREDIT",
+            "AMT_ANNUITY",
+            "AMT_GOODS_PRICE",
+            "LOAN_TO_INCOME_RATIO",
+            "EMI_TO_INCOME_RATIO",
+            "CREDIT_TO_GOODS_RATIO",
+            "BUREAU_LAST_CREDIT_DAYS",
+            "BUREAU_DEBT_TO_CREDIT_RATIO",
+            "BUREAU_TOTAL_CREDIT",
+            "BUREAU_TOTAL_DEBT",
+            "BUREAU_AVG_CREDIT",
+            "BUREAU_AVG_DEBT",
+            "BUREAU_ACTIVE_LOANS",
+            "BUREAU_CLOSED_LOANS",
+            "ORGANIZATION_TYPE",
+            "NAME_EDUCATION_TYPE",
+            "NAME_INCOME_TYPE",
+            "NAME_HOUSING_TYPE",
+            "BUREAU_TOTAL_LOANS",
+            "OCCUPATION_TYPE",
+            "BUREAU_CONSUMER_CREDIT_COUNT",
+            "AMT_REQ_CREDIT_BUREAU_YEAR",
+            "OBS_30_CNT_SOCIAL_CIRCLE",
+            "OBS_60_CNT_SOCIAL_CIRCLE",
+            "BUREAU_CREDIT_CARD_COUNT",
+            "REGION_RATING_CLIENT_W_CITY",
+            "REGION_RATING_CLIENT",
+            "CODE_GENDER"
+          ],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [
+            "Target & product mismatch: Home Credit NPA_REF_LGBM_50 dropped revolving loans and models Cash installment-loan origination, whereas AgentDS DefaultLabel models weekly revolving credit-card default.",
+            "AgentDS FICO CreditScore (845.3) is semantically incompatible with Home Credit proprietary EXT_SOURCE_2 and excluded from sufficiency."
+          ],
+          "routing_reason": "Mandatory NPA features failed (EXT_SOURCE_2, AMT_CREDIT, AMT_ANNUITY); bank_entry_coverage=22.2% (2/9), model_sufficiency=5.7% (2/35, threshold=80%). Additionally, Home Credit NPA_REF_LGBM_50 is restricted from automated inference.",
+          "selected": false,
+          "model_availability": "INSUFFICIENT_FEATURES",
+          "inference_authorized": false,
+          "inference_status_label": "ABSTAIN \u2014 INSUFFICIENT_FEATURES",
+          "feedback_destination": {
+            "model_id": "NPA",
+            "simulated_bank_id": "client_2",
+            "bank_local_feedback_queue": "client_2.npa_credit_performance_ledger",
+            "target_label_domain": "CREDIT_DEFAULT_OR_PERFORMING_LONG_HORIZON",
+            "verification_cadence": "long_term_delinquency_performance_window_30_to_180_days",
+            "verification_delay_days": 90,
+            "eligible_for_future_fl": true,
+            "fl_readiness_note": "Future verified credit-default outcomes for client_2 would route to client_2.npa_credit_performance_ledger after a long-term delinquency window (30-180 days; NOT known within 1 week). Requires an AgentDS-native credit model before training."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "CREDIT_DEFAULT",
+          "recognized_canonical_concepts": [
+            "BANK_RELATIONSHIP_TENURE",
+            "CREDIT_UTILISATION_REVOLVING",
+            "CUSTOMER_AGE",
+            "CUSTOMER_INCOME",
+            "CUSTOMER_LOCATION",
+            "EXTERNAL_CREDIT_SCORE",
+            "INTERNAL_CREDIT_CARDS",
+            "RECENT_HARD_INQUIRIES",
+            "REPAYMENT_RATIO_REVOLVING"
+          ],
+          "total_relevant_supplied_concepts": 9,
+          "usable_bank_concepts": [
+            "CUSTOMER_AGE",
+            "CUSTOMER_INCOME"
+          ],
+          "unusable_bank_concepts": [
+            "BANK_RELATIONSHIP_TENURE",
+            "CREDIT_UTILISATION_REVOLVING",
+            "CUSTOMER_LOCATION",
+            "EXTERNAL_CREDIT_SCORE",
+            "INTERNAL_CREDIT_CARDS",
+            "RECENT_HARD_INQUIRIES",
+            "REPAYMENT_RATIO_REVOLVING"
+          ],
+          "unusable_concept_reasons": {
+            "CREDIT_UTILISATION_REVOLVING": "Concept 'CREDIT_UTILISATION_REVOLVING' (utilisation, Utilisation) is not consumed by frozen NPA schema.",
+            "REPAYMENT_RATIO_REVOLVING": "Concept 'REPAYMENT_RATIO_REVOLVING' (payment_ratio, PaymentRatio) is not consumed by frozen NPA schema.",
+            "RECENT_HARD_INQUIRIES": "SEMANTICALLY_INCOMPATIBLE: Supplied field(s) ['hard_inquiries', 'HardInquiries'] cannot validly map to NPA feature(s) ['AMT_REQ_CREDIT_BUREAU_YEAR'].",
+            "EXTERNAL_CREDIT_SCORE": "SEMANTICALLY_INCOMPATIBLE: Supplied field(s) ['credit_score', 'CreditScore'] cannot validly map to NPA feature(s) ['EXT_SOURCE_2', 'EXT_SOURCE_3'].",
+            "BANK_RELATIONSHIP_TENURE": "Concept 'BANK_RELATIONSHIP_TENURE' (BankTenureYears) is not consumed by frozen NPA schema.",
+            "CUSTOMER_LOCATION": "SEMANTICALLY_INCOMPATIBLE: Supplied field(s) ['HomeCity'] cannot validly map to NPA feature(s) ['REGION_RATING_CLIENT', 'REGION_RATING_CLIENT_W_CITY'].",
+            "INTERNAL_CREDIT_CARDS": "Concept 'INTERNAL_CREDIT_CARDS' (InternalCreditCardCount) is not consumed by frozen NPA schema."
+          },
+          "banking_entry_coverage": 0.2222,
+          "banking_entry_coverage_status": "COMPUTED",
+          "model_feature_sufficiency": 0.0571,
+          "gain_weighted_coverage": 0.0655,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": true,
+          "shortlist_status": "BEST_AVAILABLE_CANDIDATE",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": {
+            "gate_a_domain": {
+              "passed": false,
+              "reason": "Product/target mismatch: NPA_REF_LGBM_50 models Cash installment loans only (revolving loans dropped)."
+            },
+            "gate_b_feature_semantics": {
+              "passed": true,
+              "reason": "All supplied NPA features satisfy schema semantics."
+            },
+            "gate_c_mandatory_inputs": {
+              "passed": false,
+              "reason": "Mandatory NPA features missing or incompatible: EXT_SOURCE_2, AMT_CREDIT, AMT_ANNUITY."
+            },
+            "gate_d_feature_engineering": {
+              "passed": true,
+              "reason": "No lookahead leakage detected in credit-risk feature construction."
+            },
+            "gate_e_missing_value_support": {
+              "passed": false,
+              "reason": "Model sufficiency 5.7% (2/35) is below 80%; ReferencePreprocessor median imputation for missing fields is invalid."
+            },
+            "gate_f_model_readiness": {
+              "passed": false,
+              "reason": "NPA_REF_LGBM_50_v1 (NON_PRIVATE_REFERENCE) is RESTRICTED: Home Credit dataset-use authorization unresolved."
+            },
+            "gate_g_validated_reliability": {
+              "passed": false,
+              "reason": "Not eligible for valid NPA inference under current feature availability / product mismatch."
+            },
+            "all_gates_passed": false
+          },
+          "inference_eligible": false,
+          "inference_execution_status": "INSUFFICIENT_VALID_INPUT",
+          "recommended_enrichment_fields": [
+            "EXT_SOURCE_2",
+            "AMT_CREDIT",
+            "AMT_ANNUITY",
+            "EXT_SOURCE_3",
+            "BUREAU_AVG_CREDIT",
+            "CREDIT_TO_GOODS_RATIO",
+            "CODE_GENDER",
+            "EMPLOYMENT_YEARS"
+          ]
+        },
+        "ATO": {
+          "event_id": "AGT_CR_C000517_W01",
+          "event_domain": "CREDIT_RISK_OBSERVATION",
+          "model_id": "ATO",
+          "deployed_model_version": null,
+          "domain_eligible": false,
+          "model_eligible": false,
+          "feature_coverage": 0.0,
+          "compatible_feature_count": 0,
+          "required_feature_count": 0,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [],
+          "mandatory_features_present": [],
+          "mandatory_features_missing": [],
+          "mandatory_feature_status": "NOT_APPLICABLE",
+          "missing_or_incompatible_features": [],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [],
+          "routing_reason": "NOT_INTEGRATED: ATO model is offline/disabled in SAFARI Phase 2.",
+          "selected": false,
+          "model_availability": "NOT_INTEGRATED",
+          "inference_authorized": false,
+          "inference_status_label": "NOT_INTEGRATED \u2014 DISABLED",
+          "feedback_destination": {
+            "model_id": "ATO",
+            "simulated_bank_id": "client_2",
+            "bank_local_feedback_queue": "client_2.ato_not_integrated",
+            "target_label_domain": "NOT_INTEGRATED",
+            "verification_cadence": "disabled",
+            "verification_delay_days": null,
+            "eligible_for_future_fl": false,
+            "fl_readiness_note": "ATO is not integrated in SAFARI Phase 2."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "NOT_INTEGRATED",
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "usable_bank_concepts": [],
+          "unusable_bank_concepts": [],
+          "unusable_concept_reasons": {},
+          "banking_entry_coverage": null,
+          "banking_entry_coverage_status": "NOT_INTEGRATED",
+          "model_feature_sufficiency": 0.0,
+          "gain_weighted_coverage": null,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": false,
+          "shortlist_status": "NOT_INTEGRATED",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": null,
+          "inference_eligible": false,
+          "inference_execution_status": "NOT_INTEGRATED",
+          "recommended_enrichment_fields": []
+        },
+        "MULE": {
+          "event_id": "AGT_CR_C000517_W01",
+          "event_domain": "CREDIT_RISK_OBSERVATION",
+          "model_id": "MULE",
+          "deployed_model_version": null,
+          "domain_eligible": false,
+          "model_eligible": false,
+          "feature_coverage": 0.0,
+          "compatible_feature_count": 0,
+          "required_feature_count": 0,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [],
+          "mandatory_features_present": [],
+          "mandatory_features_missing": [],
+          "mandatory_feature_status": "NOT_APPLICABLE",
+          "missing_or_incompatible_features": [],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [],
+          "routing_reason": "NOT_INTEGRATED: MULE model is offline/disabled in SAFARI Phase 2.",
+          "selected": false,
+          "model_availability": "NOT_INTEGRATED",
+          "inference_authorized": false,
+          "inference_status_label": "NOT_INTEGRATED \u2014 DISABLED",
+          "feedback_destination": {
+            "model_id": "MULE",
+            "simulated_bank_id": "client_2",
+            "bank_local_feedback_queue": "client_2.mule_not_integrated",
+            "target_label_domain": "NOT_INTEGRATED",
+            "verification_cadence": "disabled",
+            "verification_delay_days": null,
+            "eligible_for_future_fl": false,
+            "fl_readiness_note": "MULE is not integrated in SAFARI Phase 2."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "NOT_INTEGRATED",
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "usable_bank_concepts": [],
+          "unusable_bank_concepts": [],
+          "unusable_concept_reasons": {},
+          "banking_entry_coverage": null,
+          "banking_entry_coverage_status": "NOT_INTEGRATED",
+          "model_feature_sufficiency": 0.0,
+          "gain_weighted_coverage": null,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": false,
+          "shortlist_status": "NOT_INTEGRATED",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": null,
+          "inference_eligible": false,
+          "inference_execution_status": "NOT_INTEGRATED",
+          "recommended_enrichment_fields": []
+        }
+      },
+      "abstention_reason": "[NEEDS_ENRICHMENT] Neither APP nor NPA passed inference eligibility. APP: [NOT_APPLICABLE / DOMAIN_MISMATCH] DOMAIN_MISMATCH: Event is outside APP PAYMENT_FRAUD domain. | NPA: [BEST_AVAILABLE_CANDIDATE / INSUFFICIENT_FEATURES] Mandatory NPA features failed (EXT_SOURCE_2, AMT_CREDIT, AMT_ANNUITY); bank_entry_coverage=22.2% (2/9), model_sufficiency=5.7% (2/35, threshold=80%). Additionally, Home Credit NPA_REF_LGBM_50 is restricted from automated inference.",
+      "feedback_destinations": {
+        "APP": {
+          "model_id": "APP",
+          "simulated_bank_id": "client_2",
+          "bank_local_feedback_queue": "client_2.app_feedback_ledger",
+          "target_label_domain": "APP_CONFIRMED_SCAM_OR_LEGITIMATE",
+          "verification_cadence": "weekly_analyst_investigation_and_chargeback_confirmation",
+          "verification_delay_days": 7,
+          "eligible_for_future_fl": false,
+          "fl_readiness_note": "Credit-risk observations or events without payment_context do not route to APP."
+        },
+        "NPA": {
+          "model_id": "NPA",
+          "simulated_bank_id": "client_2",
+          "bank_local_feedback_queue": "client_2.npa_credit_performance_ledger",
+          "target_label_domain": "CREDIT_DEFAULT_OR_PERFORMING_LONG_HORIZON",
+          "verification_cadence": "long_term_delinquency_performance_window_30_to_180_days",
+          "verification_delay_days": 90,
+          "eligible_for_future_fl": true,
+          "fl_readiness_note": "Future verified credit-default outcomes for client_2 would route to client_2.npa_credit_performance_ledger after a long-term delinquency window (30-180 days; NOT known within 1 week). Requires an AgentDS-native credit model before training."
+        }
+      },
+      "routing_assessment": "NEEDS_ENRICHMENT",
+      "selected_policy_mode": "HYBRID_ENTRY",
+      "bank_entry_threshold": 0.8,
+      "shortlisted_models": [],
+      "best_available_candidates": [
+        "NPA"
+      ],
+      "domain_assessments": {
+        "PAYMENT_FRAUD": {
+          "domain": "PAYMENT_FRAUD",
+          "applicable": false,
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "excluded_identifiers": [],
+          "excluded_metadata": [],
+          "ignored_irrelevant_fields": [],
+          "duplicate_alias_groups": {},
+          "max_entry_coverage": null,
+          "relative_entry_threshold": null,
+          "shortlisted_models": [],
+          "best_available_candidate": null,
+          "eligible_inference_models": [],
+          "domain_status": "NOT_APPLICABLE"
+        },
+        "CREDIT_DEFAULT": {
+          "domain": "CREDIT_DEFAULT",
+          "applicable": true,
+          "recognized_canonical_concepts": [
+            "BANK_RELATIONSHIP_TENURE",
+            "CREDIT_UTILISATION_REVOLVING",
+            "CUSTOMER_AGE",
+            "CUSTOMER_INCOME",
+            "CUSTOMER_LOCATION",
+            "EXTERNAL_CREDIT_SCORE",
+            "INTERNAL_CREDIT_CARDS",
+            "RECENT_HARD_INQUIRIES",
+            "REPAYMENT_RATIO_REVOLVING"
+          ],
+          "total_relevant_supplied_concepts": 9,
+          "excluded_identifiers": [],
+          "excluded_metadata": [
+            "week"
+          ],
+          "ignored_irrelevant_fields": [],
+          "duplicate_alias_groups": {
+            "CREDIT_UTILISATION_REVOLVING": [
+              "utilisation",
+              "Utilisation"
+            ],
+            "REPAYMENT_RATIO_REVOLVING": [
+              "payment_ratio",
+              "PaymentRatio"
+            ],
+            "RECENT_HARD_INQUIRIES": [
+              "hard_inquiries",
+              "HardInquiries"
+            ],
+            "EXTERNAL_CREDIT_SCORE": [
+              "credit_score",
+              "CreditScore"
+            ]
+          },
+          "max_entry_coverage": 0.2222,
+          "relative_entry_threshold": 0.1778,
+          "shortlisted_models": [],
+          "best_available_candidate": "NPA",
+          "eligible_inference_models": [],
+          "domain_status": "NEEDS_ENRICHMENT"
+        }
+      }
+    },
+    "sparse_3_of_3_concepts_preview": {
+      "event_id": "EXAMPLE_SPARSE_3_OF_3",
+      "source_record_id": "EXAMPLE_SPARSE_3_OF_3",
+      "event_domain": "PAYMENT_TRANSACTION",
+      "simulated_bank_id": "client_1",
+      "event_timestamp": "2025-05-10T14:30:00",
+      "source_dataset": "synthetic_edge_case",
+      "available_feature_count": 2,
+      "routing_outcome": "NEITHER",
+      "selected_models": [],
+      "authorized_inference_models": [],
+      "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+      "coverage_threshold": 0.8,
+      "per_model_decisions": {
+        "APP": {
+          "event_id": "EXAMPLE_SPARSE_3_OF_3",
+          "event_domain": "PAYMENT_TRANSACTION",
+          "model_id": "APP",
+          "deployed_model_version": "APP_B_v1",
+          "domain_eligible": true,
+          "model_eligible": false,
+          "feature_coverage": 0.1282,
+          "compatible_feature_count": 5,
+          "required_feature_count": 39,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [
+            "amount",
+            "type",
+            "cop_result"
+          ],
+          "mandatory_features_present": [
+            "amount"
+          ],
+          "mandatory_features_missing": [
+            "type",
+            "cop_result"
+          ],
+          "mandatory_feature_status": "FAILED",
+          "missing_or_incompatible_features": [
+            "type",
+            "isFlaggedFraud",
+            "customer_transaction_count",
+            "customer_avg_transaction",
+            "customer_std_transaction",
+            "customer_max_transaction",
+            "customer_amount_zscore",
+            "amount_vs_average_ratio",
+            "days_since_first_transaction",
+            "beneficiary_transaction_count",
+            "beneficiary_total_received",
+            "beneficiary_avg_received",
+            "beneficiary_unique_senders",
+            "is_new_beneficiary",
+            "balance_change_ratio",
+            "transfer_percentage_of_balance",
+            "large_transfer_flag",
+            "round_amount_flag",
+            "high_risk_amount_flag",
+            "transaction_velocity_1h",
+            "transaction_velocity_24h",
+            "account_age_days",
+            "salary_band",
+            "employment_status",
+            "beneficiary_age_days",
+            "beneficiary_risk_score",
+            "cop_result",
+            "cop_override",
+            "call_before_transaction",
+            "sms_before_transaction",
+            "victim_previous_fraud_count",
+            "victim_risk_score",
+            "beneficiary_known",
+            "first_time_payee"
+          ],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [],
+          "routing_reason": "Mandatory APP features failed (type, cop_result); bank_entry_coverage=100.0% (3/3), model_sufficiency=12.8% (5/39, threshold=80%).",
+          "selected": false,
+          "model_availability": "INSUFFICIENT_FEATURES",
+          "inference_authorized": false,
+          "inference_status_label": "ABSTAIN \u2014 INSUFFICIENT_FEATURES",
+          "feedback_destination": {
+            "model_id": "APP",
+            "simulated_bank_id": "client_1",
+            "bank_local_feedback_queue": "client_1.app_feedback_ledger",
+            "target_label_domain": "APP_CONFIRMED_SCAM_OR_LEGITIMATE",
+            "verification_cadence": "weekly_analyst_investigation_and_chargeback_confirmation",
+            "verification_delay_days": 7,
+            "eligible_for_future_fl": true,
+            "fl_readiness_note": "Future verified APP fraud outcomes for client_1 route to client_1.app_feedback_ledger (no feedback submission or FL training triggered in Phase 2)."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "PAYMENT_FRAUD",
+          "recognized_canonical_concepts": [
+            "CUSTOMER_AGE",
+            "TRANSACTION_AMOUNT",
+            "TRANSACTION_TIMESTAMP"
+          ],
+          "total_relevant_supplied_concepts": 3,
+          "usable_bank_concepts": [
+            "CUSTOMER_AGE",
+            "TRANSACTION_AMOUNT",
+            "TRANSACTION_TIMESTAMP"
+          ],
+          "unusable_bank_concepts": [],
+          "unusable_concept_reasons": {},
+          "banking_entry_coverage": 1.0,
+          "banking_entry_coverage_status": "COMPUTED",
+          "model_feature_sufficiency": 0.1282,
+          "gain_weighted_coverage": 0.0986,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": true,
+          "relative_shortlisted": true,
+          "shortlist_status": "CANDIDATE",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": {
+            "gate_a_domain": {
+              "passed": true,
+              "reason": "Payment domain and APP target semantics aligned."
+            },
+            "gate_b_feature_semantics": {
+              "passed": true,
+              "reason": "All mapped payment features are semantically compatible."
+            },
+            "gate_c_mandatory_inputs": {
+              "passed": false,
+              "reason": "Mandatory APP features missing or invalid: type, cop_result."
+            },
+            "gate_d_feature_engineering": {
+              "passed": true,
+              "reason": "Valid strictly past-only / leakage-free feature engineering verified."
+            },
+            "gate_e_missing_value_support": {
+              "passed": false,
+              "reason": "Model sufficiency 12.8% (5/39) is below 80%; APP_B_v1 trained on 0 missing values and silent TransactionInput defaults are unvalidated."
+            },
+            "gate_f_model_readiness": {
+              "passed": true,
+              "reason": "Live authorized APP predictor (APP_B_v1) is loaded and ready."
+            },
+            "gate_g_validated_reliability": {
+              "passed": false,
+              "reason": "Not reliability-validated for live APP inference under current feature availability / semantics."
+            },
+            "all_gates_passed": false
+          },
+          "inference_eligible": false,
+          "inference_execution_status": "INSUFFICIENT_VALID_INPUT",
+          "recommended_enrichment_fields": [
+            "type",
+            "cop_result",
+            "balance_change_ratio",
+            "transfer_percentage_of_balance",
+            "beneficiary_transaction_count",
+            "cop_override",
+            "beneficiary_avg_received",
+            "round_amount_flag"
+          ]
+        },
+        "NPA": {
+          "event_id": "EXAMPLE_SPARSE_3_OF_3",
+          "event_domain": "PAYMENT_TRANSACTION",
+          "model_id": "NPA",
+          "deployed_model_version": "NPA_REF_LGBM_50_v1",
+          "domain_eligible": false,
+          "model_eligible": false,
+          "feature_coverage": 0.0,
+          "compatible_feature_count": 0,
+          "required_feature_count": 35,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [
+            "EXT_SOURCE_2",
+            "AGE_YEARS",
+            "AMT_CREDIT",
+            "AMT_ANNUITY",
+            "AMT_INCOME_TOTAL"
+          ],
+          "mandatory_features_present": [],
+          "mandatory_features_missing": [
+            "EXT_SOURCE_2",
+            "AGE_YEARS",
+            "AMT_CREDIT",
+            "AMT_ANNUITY",
+            "AMT_INCOME_TOTAL"
+          ],
+          "mandatory_feature_status": "NOT_APPLICABLE",
+          "missing_or_incompatible_features": [
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "AGE_YEARS",
+            "EMPLOYMENT_YEARS",
+            "REGISTRATION_YEARS",
+            "PHONE_CHANGE_YEARS",
+            "AMT_CREDIT",
+            "AMT_ANNUITY",
+            "AMT_GOODS_PRICE",
+            "AMT_INCOME_TOTAL",
+            "LOAN_TO_INCOME_RATIO",
+            "EMI_TO_INCOME_RATIO",
+            "CREDIT_TO_GOODS_RATIO",
+            "BUREAU_LAST_CREDIT_DAYS",
+            "BUREAU_DEBT_TO_CREDIT_RATIO",
+            "BUREAU_TOTAL_CREDIT",
+            "BUREAU_TOTAL_DEBT",
+            "BUREAU_AVG_CREDIT",
+            "BUREAU_AVG_DEBT",
+            "BUREAU_ACTIVE_LOANS",
+            "BUREAU_CLOSED_LOANS",
+            "ORGANIZATION_TYPE",
+            "NAME_EDUCATION_TYPE",
+            "NAME_INCOME_TYPE",
+            "NAME_HOUSING_TYPE",
+            "BUREAU_TOTAL_LOANS",
+            "OCCUPATION_TYPE",
+            "BUREAU_CONSUMER_CREDIT_COUNT",
+            "AMT_REQ_CREDIT_BUREAU_YEAR",
+            "OBS_30_CNT_SOCIAL_CIRCLE",
+            "OBS_60_CNT_SOCIAL_CIRCLE",
+            "BUREAU_CREDIT_CARD_COUNT",
+            "REGION_RATING_CLIENT_W_CITY",
+            "REGION_RATING_CLIENT",
+            "CODE_GENDER"
+          ],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [],
+          "routing_reason": "DOMAIN_MISMATCH: Event is outside NPA CREDIT_DEFAULT domain.",
+          "selected": false,
+          "model_availability": "DOMAIN_MISMATCH",
+          "inference_authorized": false,
+          "inference_status_label": "ABSTAIN \u2014 DOMAIN_MISMATCH",
+          "feedback_destination": {
+            "model_id": "NPA",
+            "simulated_bank_id": "client_1",
+            "bank_local_feedback_queue": "client_1.npa_credit_performance_ledger",
+            "target_label_domain": "CREDIT_DEFAULT_OR_PERFORMING_LONG_HORIZON",
+            "verification_cadence": "long_term_delinquency_performance_window_30_to_180_days",
+            "verification_delay_days": 90,
+            "eligible_for_future_fl": false,
+            "fl_readiness_note": "Ordinary payment transactions or events without credit_risk_context never route to NPA."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "CREDIT_DEFAULT",
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "usable_bank_concepts": [],
+          "unusable_bank_concepts": [],
+          "unusable_concept_reasons": {},
+          "banking_entry_coverage": null,
+          "banking_entry_coverage_status": "DOMAIN_NOT_APPLICABLE",
+          "model_feature_sufficiency": 0.0,
+          "gain_weighted_coverage": 0.0,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": false,
+          "shortlist_status": "NOT_APPLICABLE",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": {
+            "gate_a_domain": {
+              "passed": false,
+              "reason": "Event outside CREDIT_DEFAULT domain or missing credit_risk_context."
+            },
+            "gate_b_feature_semantics": {
+              "passed": false,
+              "reason": "Not applicable outside CREDIT_DEFAULT domain."
+            },
+            "gate_c_mandatory_inputs": {
+              "passed": false,
+              "reason": "Not applicable outside CREDIT_DEFAULT domain."
+            },
+            "gate_d_feature_engineering": {
+              "passed": false,
+              "reason": "Not applicable outside CREDIT_DEFAULT domain."
+            },
+            "gate_e_missing_value_support": {
+              "passed": false,
+              "reason": "Not applicable outside CREDIT_DEFAULT domain."
+            },
+            "gate_f_model_readiness": {
+              "passed": false,
+              "reason": "NPA_REF_LGBM_50 is governance-restricted."
+            },
+            "gate_g_validated_reliability": {
+              "passed": false,
+              "reason": "Domain mismatch."
+            },
+            "all_gates_passed": false
+          },
+          "inference_eligible": false,
+          "inference_execution_status": "ABSTAIN_DOMAIN_MISMATCH",
+          "recommended_enrichment_fields": []
+        },
+        "ATO": {
+          "event_id": "EXAMPLE_SPARSE_3_OF_3",
+          "event_domain": "PAYMENT_TRANSACTION",
+          "model_id": "ATO",
+          "deployed_model_version": null,
+          "domain_eligible": false,
+          "model_eligible": false,
+          "feature_coverage": 0.0,
+          "compatible_feature_count": 0,
+          "required_feature_count": 0,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [],
+          "mandatory_features_present": [],
+          "mandatory_features_missing": [],
+          "mandatory_feature_status": "NOT_APPLICABLE",
+          "missing_or_incompatible_features": [],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [],
+          "routing_reason": "NOT_INTEGRATED: ATO model is offline/disabled in SAFARI Phase 2.",
+          "selected": false,
+          "model_availability": "NOT_INTEGRATED",
+          "inference_authorized": false,
+          "inference_status_label": "NOT_INTEGRATED \u2014 DISABLED",
+          "feedback_destination": {
+            "model_id": "ATO",
+            "simulated_bank_id": "client_1",
+            "bank_local_feedback_queue": "client_1.ato_not_integrated",
+            "target_label_domain": "NOT_INTEGRATED",
+            "verification_cadence": "disabled",
+            "verification_delay_days": null,
+            "eligible_for_future_fl": false,
+            "fl_readiness_note": "ATO is not integrated in SAFARI Phase 2."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "NOT_INTEGRATED",
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "usable_bank_concepts": [],
+          "unusable_bank_concepts": [],
+          "unusable_concept_reasons": {},
+          "banking_entry_coverage": null,
+          "banking_entry_coverage_status": "NOT_INTEGRATED",
+          "model_feature_sufficiency": 0.0,
+          "gain_weighted_coverage": null,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": false,
+          "shortlist_status": "NOT_INTEGRATED",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": null,
+          "inference_eligible": false,
+          "inference_execution_status": "NOT_INTEGRATED",
+          "recommended_enrichment_fields": []
+        },
+        "MULE": {
+          "event_id": "EXAMPLE_SPARSE_3_OF_3",
+          "event_domain": "PAYMENT_TRANSACTION",
+          "model_id": "MULE",
+          "deployed_model_version": null,
+          "domain_eligible": false,
+          "model_eligible": false,
+          "feature_coverage": 0.0,
+          "compatible_feature_count": 0,
+          "required_feature_count": 0,
+          "coverage_threshold": 0.8,
+          "weighted_feature_coverage": null,
+          "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+          "mandatory_features_required": [],
+          "mandatory_features_present": [],
+          "mandatory_features_missing": [],
+          "mandatory_feature_status": "NOT_APPLICABLE",
+          "missing_or_incompatible_features": [],
+          "incompatible_categorical_values": {},
+          "semantic_warnings": [],
+          "routing_reason": "NOT_INTEGRATED: MULE model is offline/disabled in SAFARI Phase 2.",
+          "selected": false,
+          "model_availability": "NOT_INTEGRATED",
+          "inference_authorized": false,
+          "inference_status_label": "NOT_INTEGRATED \u2014 DISABLED",
+          "feedback_destination": {
+            "model_id": "MULE",
+            "simulated_bank_id": "client_1",
+            "bank_local_feedback_queue": "client_1.mule_not_integrated",
+            "target_label_domain": "NOT_INTEGRATED",
+            "verification_cadence": "disabled",
+            "verification_delay_days": null,
+            "eligible_for_future_fl": false,
+            "fl_readiness_note": "MULE is not integrated in SAFARI Phase 2."
+          },
+          "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+          "applicable_domain": "NOT_INTEGRATED",
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "usable_bank_concepts": [],
+          "unusable_bank_concepts": [],
+          "unusable_concept_reasons": {},
+          "banking_entry_coverage": null,
+          "banking_entry_coverage_status": "NOT_INTEGRATED",
+          "model_feature_sufficiency": 0.0,
+          "gain_weighted_coverage": null,
+          "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+          "shap_weighted_coverage": null,
+          "shap_weighted_coverage_status": "UNAVAILABLE",
+          "absolute_shortlisted": false,
+          "relative_shortlisted": false,
+          "shortlist_status": "NOT_INTEGRATED",
+          "selected_policy_mode": "HYBRID_ENTRY",
+          "eligibility_gates": null,
+          "inference_eligible": false,
+          "inference_execution_status": "NOT_INTEGRATED",
+          "recommended_enrichment_fields": []
+        }
+      },
+      "abstention_reason": "[NEEDS_ENRICHMENT] Neither APP nor NPA passed inference eligibility. APP: [CANDIDATE / INSUFFICIENT_FEATURES] Mandatory APP features failed (type, cop_result); bank_entry_coverage=100.0% (3/3), model_sufficiency=12.8% (5/39, threshold=80%). | NPA: [NOT_APPLICABLE / DOMAIN_MISMATCH] DOMAIN_MISMATCH: Event is outside NPA CREDIT_DEFAULT domain.",
+      "feedback_destinations": {
+        "APP": {
+          "model_id": "APP",
+          "simulated_bank_id": "client_1",
+          "bank_local_feedback_queue": "client_1.app_feedback_ledger",
+          "target_label_domain": "APP_CONFIRMED_SCAM_OR_LEGITIMATE",
+          "verification_cadence": "weekly_analyst_investigation_and_chargeback_confirmation",
+          "verification_delay_days": 7,
+          "eligible_for_future_fl": true,
+          "fl_readiness_note": "Future verified APP fraud outcomes for client_1 route to client_1.app_feedback_ledger (no feedback submission or FL training triggered in Phase 2)."
+        },
+        "NPA": {
+          "model_id": "NPA",
+          "simulated_bank_id": "client_1",
+          "bank_local_feedback_queue": "client_1.npa_credit_performance_ledger",
+          "target_label_domain": "CREDIT_DEFAULT_OR_PERFORMING_LONG_HORIZON",
+          "verification_cadence": "long_term_delinquency_performance_window_30_to_180_days",
+          "verification_delay_days": 90,
+          "eligible_for_future_fl": false,
+          "fl_readiness_note": "Ordinary payment transactions or events without credit_risk_context never route to NPA."
+        }
+      },
+      "routing_assessment": "NEEDS_ENRICHMENT",
+      "selected_policy_mode": "HYBRID_ENTRY",
+      "bank_entry_threshold": 0.8,
+      "shortlisted_models": [
+        "APP"
+      ],
+      "best_available_candidates": [],
+      "domain_assessments": {
+        "PAYMENT_FRAUD": {
+          "domain": "PAYMENT_FRAUD",
+          "applicable": true,
+          "recognized_canonical_concepts": [
+            "CUSTOMER_AGE",
+            "TRANSACTION_AMOUNT",
+            "TRANSACTION_TIMESTAMP"
+          ],
+          "total_relevant_supplied_concepts": 3,
+          "excluded_identifiers": [],
+          "excluded_metadata": [],
+          "ignored_irrelevant_fields": [],
+          "duplicate_alias_groups": {},
+          "max_entry_coverage": 1.0,
+          "relative_entry_threshold": 0.8,
+          "shortlisted_models": [
+            "APP"
+          ],
+          "best_available_candidate": null,
+          "eligible_inference_models": [],
+          "domain_status": "NEEDS_ENRICHMENT"
+        },
+        "CREDIT_DEFAULT": {
+          "domain": "CREDIT_DEFAULT",
+          "applicable": false,
+          "recognized_canonical_concepts": [],
+          "total_relevant_supplied_concepts": 0,
+          "excluded_identifiers": [],
+          "excluded_metadata": [],
+          "ignored_irrelevant_fields": [],
+          "duplicate_alias_groups": {},
+          "max_entry_coverage": null,
+          "relative_entry_threshold": null,
+          "shortlisted_models": [],
+          "best_available_candidate": null,
+          "eligible_inference_models": [],
+          "domain_status": "NOT_APPLICABLE"
+        }
+      }
+    },
+    "native_composite_analyze": {
+      "routing": {
+        "event_id": "CTRL_NATIVE_BOTH_001",
+        "source_record_id": "CTRL_NATIVE_BOTH_001",
+        "event_domain": "COMPOSITE_CUSTOMER_CONTEXT",
+        "simulated_bank_id": "client_3",
+        "event_timestamp": "2025-05-12T23:59:59",
+        "source_dataset": "safari_native_schema_control",
+        "available_feature_count": 74,
+        "routing_outcome": "BOTH_APP_AND_NPA",
+        "selected_models": [
+          "APP",
+          "NPA"
+        ],
+        "authorized_inference_models": [
+          "APP"
+        ],
+        "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+        "coverage_threshold": 0.8,
+        "per_model_decisions": {
+          "APP": {
+            "event_id": "CTRL_NATIVE_BOTH_001",
+            "event_domain": "COMPOSITE_CUSTOMER_CONTEXT",
+            "model_id": "APP",
+            "deployed_model_version": "APP_B_v1",
+            "domain_eligible": true,
+            "model_eligible": true,
+            "feature_coverage": 1.0,
+            "compatible_feature_count": 39,
+            "required_feature_count": 39,
+            "coverage_threshold": 0.8,
+            "weighted_feature_coverage": null,
+            "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+            "mandatory_features_required": [
+              "amount",
+              "type",
+              "cop_result"
+            ],
+            "mandatory_features_present": [
+              "amount",
+              "type",
+              "cop_result"
+            ],
+            "mandatory_features_missing": [],
+            "mandatory_feature_status": "PASSED",
+            "missing_or_incompatible_features": [],
+            "incompatible_categorical_values": {},
+            "semantic_warnings": [],
+            "routing_reason": "Eligible and READY for live APP inference (APP_B_v1): bank_entry_coverage=100.0% (17/17), model_sufficiency=100.0% (39/39), all 7 gates passed.",
+            "selected": true,
+            "model_availability": "READY",
+            "inference_authorized": true,
+            "inference_status_label": "READY \u2014 LIVE INFERENCE AUTHORIZED",
+            "feedback_destination": {
+              "model_id": "APP",
+              "simulated_bank_id": "client_3",
+              "bank_local_feedback_queue": "client_3.app_feedback_ledger",
+              "target_label_domain": "APP_CONFIRMED_SCAM_OR_LEGITIMATE",
+              "verification_cadence": "weekly_analyst_investigation_and_chargeback_confirmation",
+              "verification_delay_days": 7,
+              "eligible_for_future_fl": true,
+              "fl_readiness_note": "Future verified APP fraud outcomes for client_3 route to client_3.app_feedback_ledger (no feedback submission or FL training triggered in Phase 2)."
+            },
+            "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+            "applicable_domain": "PAYMENT_FRAUD",
+            "recognized_canonical_concepts": [
+              "ACCOUNT_BALANCE_DYNAMICS",
+              "AMOUNT_RISK_FLAGS",
+              "BENEFICIARY_ACCOUNT_AGE",
+              "BENEFICIARY_HISTORY_AND_FAMILIARITY",
+              "BENEFICIARY_RISK_PROFILE",
+              "CONFIRMATION_OF_PAYEE",
+              "CUSTOMER_AGE",
+              "CUSTOMER_INCOME",
+              "CUSTOMER_TRANSACTION_HISTORY",
+              "EMPLOYMENT_PROFILE",
+              "PAYMENT_RAIL_TYPE",
+              "PRE_TRANSACTION_TELEPHONY",
+              "SOURCE_ACCOUNT_AGE",
+              "TRANSACTION_AMOUNT",
+              "TRANSACTION_TIMESTAMP",
+              "TRANSACTION_VELOCITY",
+              "VICTIM_RISK_HISTORY"
+            ],
+            "total_relevant_supplied_concepts": 17,
+            "usable_bank_concepts": [
+              "ACCOUNT_BALANCE_DYNAMICS",
+              "AMOUNT_RISK_FLAGS",
+              "BENEFICIARY_ACCOUNT_AGE",
+              "BENEFICIARY_HISTORY_AND_FAMILIARITY",
+              "BENEFICIARY_RISK_PROFILE",
+              "CONFIRMATION_OF_PAYEE",
+              "CUSTOMER_AGE",
+              "CUSTOMER_INCOME",
+              "CUSTOMER_TRANSACTION_HISTORY",
+              "EMPLOYMENT_PROFILE",
+              "PAYMENT_RAIL_TYPE",
+              "PRE_TRANSACTION_TELEPHONY",
+              "SOURCE_ACCOUNT_AGE",
+              "TRANSACTION_AMOUNT",
+              "TRANSACTION_TIMESTAMP",
+              "TRANSACTION_VELOCITY",
+              "VICTIM_RISK_HISTORY"
+            ],
+            "unusable_bank_concepts": [],
+            "unusable_concept_reasons": {},
+            "banking_entry_coverage": 1.0,
+            "banking_entry_coverage_status": "COMPUTED",
+            "model_feature_sufficiency": 1.0,
+            "gain_weighted_coverage": 1.0,
+            "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+            "shap_weighted_coverage": null,
+            "shap_weighted_coverage_status": "UNAVAILABLE",
+            "absolute_shortlisted": true,
+            "relative_shortlisted": true,
+            "shortlist_status": "CANDIDATE",
+            "selected_policy_mode": "HYBRID_ENTRY",
+            "eligibility_gates": {
+              "gate_a_domain": {
+                "passed": true,
+                "reason": "Payment domain and APP target semantics aligned."
+              },
+              "gate_b_feature_semantics": {
+                "passed": true,
+                "reason": "All mapped payment features are semantically compatible."
+              },
+              "gate_c_mandatory_inputs": {
+                "passed": true,
+                "reason": "All mandatory APP features (amount, type, cop_result) satisfied."
+              },
+              "gate_d_feature_engineering": {
+                "passed": true,
+                "reason": "Valid strictly past-only / leakage-free feature engineering verified."
+              },
+              "gate_e_missing_value_support": {
+                "passed": true,
+                "reason": "Model sufficiency 100.0% >= 80% with critical balance signals present."
+              },
+              "gate_f_model_readiness": {
+                "passed": true,
+                "reason": "Live authorized APP predictor (APP_B_v1) is loaded and ready."
+              },
+              "gate_g_validated_reliability": {
+                "passed": true,
+                "reason": "Passed all domain, semantic, mandatory, leakage, missingness, and readiness gates."
+              },
+              "all_gates_passed": true
+            },
+            "inference_eligible": true,
+            "inference_execution_status": "READY_FOR_INFERENCE",
+            "recommended_enrichment_fields": []
+          },
+          "NPA": {
+            "event_id": "CTRL_NATIVE_BOTH_001",
+            "event_domain": "COMPOSITE_CUSTOMER_CONTEXT",
+            "model_id": "NPA",
+            "deployed_model_version": "NPA_REF_LGBM_50_v1",
+            "domain_eligible": true,
+            "model_eligible": true,
+            "feature_coverage": 1.0,
+            "compatible_feature_count": 35,
+            "required_feature_count": 35,
+            "coverage_threshold": 0.8,
+            "weighted_feature_coverage": null,
+            "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+            "mandatory_features_required": [
+              "EXT_SOURCE_2",
+              "AGE_YEARS",
+              "AMT_CREDIT",
+              "AMT_ANNUITY",
+              "AMT_INCOME_TOTAL"
+            ],
+            "mandatory_features_present": [
+              "EXT_SOURCE_2",
+              "AGE_YEARS",
+              "AMT_CREDIT",
+              "AMT_ANNUITY",
+              "AMT_INCOME_TOTAL"
+            ],
+            "mandatory_features_missing": [],
+            "mandatory_feature_status": "PASSED",
+            "missing_or_incompatible_features": [],
+            "incompatible_categorical_values": {},
+            "semantic_warnings": [],
+            "routing_reason": "Routing eligible for NPA (bank_entry_coverage=100.0%, model_sufficiency=100.0%, all mandatory features valid), but NPA_REF_LGBM_50_v1 (NON_PRIVATE_REFERENCE) is RESTRICTED: Home Credit dataset-use authorization unresolved.",
+            "selected": true,
+            "model_availability": "RESTRICTED",
+            "inference_authorized": false,
+            "inference_status_label": "ROUTING ELIGIBLE \u2014 INFERENCE NOT AUTHORIZED",
+            "feedback_destination": {
+              "model_id": "NPA",
+              "simulated_bank_id": "client_3",
+              "bank_local_feedback_queue": "client_3.npa_credit_performance_ledger",
+              "target_label_domain": "CREDIT_DEFAULT_OR_PERFORMING_LONG_HORIZON",
+              "verification_cadence": "long_term_delinquency_performance_window_30_to_180_days",
+              "verification_delay_days": 90,
+              "eligible_for_future_fl": true,
+              "fl_readiness_note": "Future verified credit-default outcomes for client_3 would route to client_3.npa_credit_performance_ledger after a long-term delinquency window (30-180 days; NOT known within 1 week). Requires an AgentDS-native credit model before training."
+            },
+            "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+            "applicable_domain": "CREDIT_DEFAULT",
+            "recognized_canonical_concepts": [
+              "CLIENT_REGISTRATION_AND_PHONE_RECENCY",
+              "CUSTOMER_AGE",
+              "CUSTOMER_INCOME",
+              "CUSTOMER_LOCATION",
+              "DEMOGRAPHIC_PROFILE",
+              "EMPLOYMENT_PROFILE",
+              "EXTERNAL_BUREAU_EXPOSURE",
+              "EXTERNAL_CREDIT_SCORE",
+              "FINANCED_GOODS_VALUE",
+              "LOAN_ANNUITY_INSTALLMENT",
+              "LOAN_PRINCIPAL_AMOUNT",
+              "RECENT_HARD_INQUIRIES",
+              "SOCIAL_CIRCLE_DELINQUENCY"
+            ],
+            "total_relevant_supplied_concepts": 13,
+            "usable_bank_concepts": [
+              "CLIENT_REGISTRATION_AND_PHONE_RECENCY",
+              "CUSTOMER_AGE",
+              "CUSTOMER_INCOME",
+              "CUSTOMER_LOCATION",
+              "DEMOGRAPHIC_PROFILE",
+              "EMPLOYMENT_PROFILE",
+              "EXTERNAL_BUREAU_EXPOSURE",
+              "EXTERNAL_CREDIT_SCORE",
+              "FINANCED_GOODS_VALUE",
+              "LOAN_ANNUITY_INSTALLMENT",
+              "LOAN_PRINCIPAL_AMOUNT",
+              "RECENT_HARD_INQUIRIES",
+              "SOCIAL_CIRCLE_DELINQUENCY"
+            ],
+            "unusable_bank_concepts": [],
+            "unusable_concept_reasons": {},
+            "banking_entry_coverage": 1.0,
+            "banking_entry_coverage_status": "COMPUTED",
+            "model_feature_sufficiency": 1.0,
+            "gain_weighted_coverage": 1.0,
+            "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+            "shap_weighted_coverage": null,
+            "shap_weighted_coverage_status": "UNAVAILABLE",
+            "absolute_shortlisted": true,
+            "relative_shortlisted": true,
+            "shortlist_status": "CANDIDATE",
+            "selected_policy_mode": "HYBRID_ENTRY",
+            "eligibility_gates": {
+              "gate_a_domain": {
+                "passed": true,
+                "reason": "Credit-default domain and Home Credit Cash-loan origination target aligned."
+              },
+              "gate_b_feature_semantics": {
+                "passed": true,
+                "reason": "All supplied NPA features satisfy schema semantics."
+              },
+              "gate_c_mandatory_inputs": {
+                "passed": true,
+                "reason": "All mandatory NPA origination features satisfied."
+              },
+              "gate_d_feature_engineering": {
+                "passed": true,
+                "reason": "No lookahead leakage detected in credit-risk feature construction."
+              },
+              "gate_e_missing_value_support": {
+                "passed": true,
+                "reason": "Model sufficiency 100.0% >= 80%."
+              },
+              "gate_f_model_readiness": {
+                "passed": false,
+                "reason": "NPA_REF_LGBM_50_v1 (NON_PRIVATE_REFERENCE) is RESTRICTED: Home Credit dataset-use authorization unresolved."
+              },
+              "gate_g_validated_reliability": {
+                "passed": false,
+                "reason": "Schema eligible, but restricted by governance (INFERENCE_NOT_AUTHORIZED)."
+              },
+              "all_gates_passed": false
+            },
+            "inference_eligible": false,
+            "inference_execution_status": "INFERENCE_NOT_AUTHORIZED",
+            "recommended_enrichment_fields": []
+          },
+          "ATO": {
+            "event_id": "CTRL_NATIVE_BOTH_001",
+            "event_domain": "COMPOSITE_CUSTOMER_CONTEXT",
+            "model_id": "ATO",
+            "deployed_model_version": null,
+            "domain_eligible": false,
+            "model_eligible": false,
+            "feature_coverage": 0.0,
+            "compatible_feature_count": 0,
+            "required_feature_count": 0,
+            "coverage_threshold": 0.8,
+            "weighted_feature_coverage": null,
+            "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+            "mandatory_features_required": [],
+            "mandatory_features_present": [],
+            "mandatory_features_missing": [],
+            "mandatory_feature_status": "NOT_APPLICABLE",
+            "missing_or_incompatible_features": [],
+            "incompatible_categorical_values": {},
+            "semantic_warnings": [],
+            "routing_reason": "NOT_INTEGRATED: ATO model is offline/disabled in SAFARI Phase 2.",
+            "selected": false,
+            "model_availability": "NOT_INTEGRATED",
+            "inference_authorized": false,
+            "inference_status_label": "NOT_INTEGRATED \u2014 DISABLED",
+            "feedback_destination": {
+              "model_id": "ATO",
+              "simulated_bank_id": "client_3",
+              "bank_local_feedback_queue": "client_3.ato_not_integrated",
+              "target_label_domain": "NOT_INTEGRATED",
+              "verification_cadence": "disabled",
+              "verification_delay_days": null,
+              "eligible_for_future_fl": false,
+              "fl_readiness_note": "ATO is not integrated in SAFARI Phase 2."
+            },
+            "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+            "applicable_domain": "NOT_INTEGRATED",
+            "recognized_canonical_concepts": [],
+            "total_relevant_supplied_concepts": 0,
+            "usable_bank_concepts": [],
+            "unusable_bank_concepts": [],
+            "unusable_concept_reasons": {},
+            "banking_entry_coverage": null,
+            "banking_entry_coverage_status": "NOT_INTEGRATED",
+            "model_feature_sufficiency": 0.0,
+            "gain_weighted_coverage": null,
+            "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+            "shap_weighted_coverage": null,
+            "shap_weighted_coverage_status": "UNAVAILABLE",
+            "absolute_shortlisted": false,
+            "relative_shortlisted": false,
+            "shortlist_status": "NOT_INTEGRATED",
+            "selected_policy_mode": "HYBRID_ENTRY",
+            "eligibility_gates": null,
+            "inference_eligible": false,
+            "inference_execution_status": "NOT_INTEGRATED",
+            "recommended_enrichment_fields": []
+          },
+          "MULE": {
+            "event_id": "CTRL_NATIVE_BOTH_001",
+            "event_domain": "COMPOSITE_CUSTOMER_CONTEXT",
+            "model_id": "MULE",
+            "deployed_model_version": null,
+            "domain_eligible": false,
+            "model_eligible": false,
+            "feature_coverage": 0.0,
+            "compatible_feature_count": 0,
+            "required_feature_count": 0,
+            "coverage_threshold": 0.8,
+            "weighted_feature_coverage": null,
+            "weighted_coverage_note": "SHAP weighted coverage is UNAVAILABLE (no complete validated global SHAP vector). Frozen-booster gain_weighted_coverage is reported separately as an informational metric only.",
+            "mandatory_features_required": [],
+            "mandatory_features_present": [],
+            "mandatory_features_missing": [],
+            "mandatory_feature_status": "NOT_APPLICABLE",
+            "missing_or_incompatible_features": [],
+            "incompatible_categorical_values": {},
+            "semantic_warnings": [],
+            "routing_reason": "NOT_INTEGRATED: MULE model is offline/disabled in SAFARI Phase 2.",
+            "selected": false,
+            "model_availability": "NOT_INTEGRATED",
+            "inference_authorized": false,
+            "inference_status_label": "NOT_INTEGRATED \u2014 DISABLED",
+            "feedback_destination": {
+              "model_id": "MULE",
+              "simulated_bank_id": "client_3",
+              "bank_local_feedback_queue": "client_3.mule_not_integrated",
+              "target_label_domain": "NOT_INTEGRATED",
+              "verification_cadence": "disabled",
+              "verification_delay_days": null,
+              "eligible_for_future_fl": false,
+              "fl_readiness_note": "MULE is not integrated in SAFARI Phase 2."
+            },
+            "routing_policy_version": "SAFARI_R2_BIDIRECTIONAL_ROUTER_v2.0",
+            "applicable_domain": "NOT_INTEGRATED",
+            "recognized_canonical_concepts": [],
+            "total_relevant_supplied_concepts": 0,
+            "usable_bank_concepts": [],
+            "unusable_bank_concepts": [],
+            "unusable_concept_reasons": {},
+            "banking_entry_coverage": null,
+            "banking_entry_coverage_status": "NOT_INTEGRATED",
+            "model_feature_sufficiency": 0.0,
+            "gain_weighted_coverage": null,
+            "gain_weighted_coverage_note": "Informational normalized split-gain weight from exact frozen LightGBM booster; not SHAP and not a hard gate.",
+            "shap_weighted_coverage": null,
+            "shap_weighted_coverage_status": "UNAVAILABLE",
+            "absolute_shortlisted": false,
+            "relative_shortlisted": false,
+            "shortlist_status": "NOT_INTEGRATED",
+            "selected_policy_mode": "HYBRID_ENTRY",
+            "eligibility_gates": null,
+            "inference_eligible": false,
+            "inference_execution_status": "NOT_INTEGRATED",
+            "recommended_enrichment_fields": []
+          }
+        },
+        "abstention_reason": null,
+        "feedback_destinations": {
+          "APP": {
+            "model_id": "APP",
+            "simulated_bank_id": "client_3",
+            "bank_local_feedback_queue": "client_3.app_feedback_ledger",
+            "target_label_domain": "APP_CONFIRMED_SCAM_OR_LEGITIMATE",
+            "verification_cadence": "weekly_analyst_investigation_and_chargeback_confirmation",
+            "verification_delay_days": 7,
+            "eligible_for_future_fl": true,
+            "fl_readiness_note": "Future verified APP fraud outcomes for client_3 route to client_3.app_feedback_ledger (no feedback submission or FL training triggered in Phase 2)."
+          },
+          "NPA": {
+            "model_id": "NPA",
+            "simulated_bank_id": "client_3",
+            "bank_local_feedback_queue": "client_3.npa_credit_performance_ledger",
+            "target_label_domain": "CREDIT_DEFAULT_OR_PERFORMING_LONG_HORIZON",
+            "verification_cadence": "long_term_delinquency_performance_window_30_to_180_days",
+            "verification_delay_days": 90,
+            "eligible_for_future_fl": true,
+            "fl_readiness_note": "Future verified credit-default outcomes for client_3 would route to client_3.npa_credit_performance_ledger after a long-term delinquency window (30-180 days; NOT known within 1 week). Requires an AgentDS-native credit model before training."
+          }
+        },
+        "routing_assessment": "MULTI_MODEL",
+        "selected_policy_mode": "HYBRID_ENTRY",
+        "bank_entry_threshold": 0.8,
+        "shortlisted_models": [
+          "APP",
+          "NPA"
+        ],
+        "best_available_candidates": [],
+        "domain_assessments": {
+          "PAYMENT_FRAUD": {
+            "domain": "PAYMENT_FRAUD",
+            "applicable": true,
+            "recognized_canonical_concepts": [
+              "ACCOUNT_BALANCE_DYNAMICS",
+              "AMOUNT_RISK_FLAGS",
+              "BENEFICIARY_ACCOUNT_AGE",
+              "BENEFICIARY_HISTORY_AND_FAMILIARITY",
+              "BENEFICIARY_RISK_PROFILE",
+              "CONFIRMATION_OF_PAYEE",
+              "CUSTOMER_AGE",
+              "CUSTOMER_INCOME",
+              "CUSTOMER_TRANSACTION_HISTORY",
+              "EMPLOYMENT_PROFILE",
+              "PAYMENT_RAIL_TYPE",
+              "PRE_TRANSACTION_TELEPHONY",
+              "SOURCE_ACCOUNT_AGE",
+              "TRANSACTION_AMOUNT",
+              "TRANSACTION_TIMESTAMP",
+              "TRANSACTION_VELOCITY",
+              "VICTIM_RISK_HISTORY"
+            ],
+            "total_relevant_supplied_concepts": 17,
+            "excluded_identifiers": [],
+            "excluded_metadata": [],
+            "ignored_irrelevant_fields": [],
+            "duplicate_alias_groups": {
+              "TRANSACTION_AMOUNT": [
+                "raw_amount",
+                "amount"
+              ],
+              "PAYMENT_RAIL_TYPE": [
+                "channel",
+                "type"
+              ],
+              "TRANSACTION_TIMESTAMP": [
+                "timestamp",
+                "transaction_hour",
+                "transaction_day",
+                "is_weekend"
+              ],
+              "AMOUNT_RISK_FLAGS": [
+                "isFlaggedFraud",
+                "large_transfer_flag",
+                "round_amount_flag",
+                "high_risk_amount_flag"
+              ],
+              "CUSTOMER_TRANSACTION_HISTORY": [
+                "customer_transaction_count",
+                "customer_avg_transaction",
+                "customer_std_transaction",
+                "customer_max_transaction",
+                "customer_amount_zscore",
+                "amount_vs_average_ratio",
+                "days_since_first_transaction"
+              ],
+              "BENEFICIARY_HISTORY_AND_FAMILIARITY": [
+                "beneficiary_transaction_count",
+                "beneficiary_total_received",
+                "beneficiary_avg_received",
+                "beneficiary_unique_senders",
+                "is_new_beneficiary",
+                "beneficiary_known",
+                "first_time_payee"
+              ],
+              "ACCOUNT_BALANCE_DYNAMICS": [
+                "balance_change_ratio",
+                "transfer_percentage_of_balance"
+              ],
+              "TRANSACTION_VELOCITY": [
+                "transaction_velocity_1h",
+                "transaction_velocity_24h"
+              ],
+              "CONFIRMATION_OF_PAYEE": [
+                "cop_result",
+                "cop_override"
+              ],
+              "PRE_TRANSACTION_TELEPHONY": [
+                "call_before_transaction",
+                "sms_before_transaction"
+              ],
+              "VICTIM_RISK_HISTORY": [
+                "victim_previous_fraud_count",
+                "victim_risk_score"
+              ]
+            },
+            "max_entry_coverage": 1.0,
+            "relative_entry_threshold": 0.8,
+            "shortlisted_models": [
+              "APP"
+            ],
+            "best_available_candidate": null,
+            "eligible_inference_models": [
+              "APP"
+            ],
+            "domain_status": "READY_FOR_INFERENCE"
+          },
+          "CREDIT_DEFAULT": {
+            "domain": "CREDIT_DEFAULT",
+            "applicable": true,
+            "recognized_canonical_concepts": [
+              "CLIENT_REGISTRATION_AND_PHONE_RECENCY",
+              "CUSTOMER_AGE",
+              "CUSTOMER_INCOME",
+              "CUSTOMER_LOCATION",
+              "DEMOGRAPHIC_PROFILE",
+              "EMPLOYMENT_PROFILE",
+              "EXTERNAL_BUREAU_EXPOSURE",
+              "EXTERNAL_CREDIT_SCORE",
+              "FINANCED_GOODS_VALUE",
+              "LOAN_ANNUITY_INSTALLMENT",
+              "LOAN_PRINCIPAL_AMOUNT",
+              "RECENT_HARD_INQUIRIES",
+              "SOCIAL_CIRCLE_DELINQUENCY"
+            ],
+            "total_relevant_supplied_concepts": 13,
+            "excluded_identifiers": [],
+            "excluded_metadata": [
+              "week"
+            ],
+            "ignored_irrelevant_fields": [],
+            "duplicate_alias_groups": {
+              "EXTERNAL_CREDIT_SCORE": [
+                "EXT_SOURCE_2",
+                "EXT_SOURCE_3"
+              ],
+              "EMPLOYMENT_PROFILE": [
+                "EMPLOYMENT_YEARS",
+                "ORGANIZATION_TYPE",
+                "OCCUPATION_TYPE"
+              ],
+              "CLIENT_REGISTRATION_AND_PHONE_RECENCY": [
+                "REGISTRATION_YEARS",
+                "PHONE_CHANGE_YEARS"
+              ],
+              "LOAN_PRINCIPAL_AMOUNT": [
+                "AMT_CREDIT",
+                "LOAN_TO_INCOME_RATIO"
+              ],
+              "LOAN_ANNUITY_INSTALLMENT": [
+                "AMT_ANNUITY",
+                "EMI_TO_INCOME_RATIO"
+              ],
+              "FINANCED_GOODS_VALUE": [
+                "AMT_GOODS_PRICE",
+                "CREDIT_TO_GOODS_RATIO"
+              ],
+              "CUSTOMER_INCOME": [
+                "AMT_INCOME_TOTAL",
+                "NAME_INCOME_TYPE"
+              ],
+              "EXTERNAL_BUREAU_EXPOSURE": [
+                "BUREAU_LAST_CREDIT_DAYS",
+                "BUREAU_DEBT_TO_CREDIT_RATIO",
+                "BUREAU_TOTAL_CREDIT",
+                "BUREAU_TOTAL_DEBT",
+                "BUREAU_AVG_CREDIT",
+                "BUREAU_AVG_DEBT",
+                "BUREAU_ACTIVE_LOANS",
+                "BUREAU_CLOSED_LOANS",
+                "BUREAU_TOTAL_LOANS",
+                "BUREAU_CONSUMER_CREDIT_COUNT",
+                "BUREAU_CREDIT_CARD_COUNT"
+              ],
+              "DEMOGRAPHIC_PROFILE": [
+                "NAME_EDUCATION_TYPE",
+                "NAME_HOUSING_TYPE",
+                "CODE_GENDER"
+              ],
+              "SOCIAL_CIRCLE_DELINQUENCY": [
+                "OBS_30_CNT_SOCIAL_CIRCLE",
+                "OBS_60_CNT_SOCIAL_CIRCLE"
+              ],
+              "CUSTOMER_LOCATION": [
+                "REGION_RATING_CLIENT_W_CITY",
+                "REGION_RATING_CLIENT"
+              ]
+            },
+            "max_entry_coverage": 1.0,
+            "relative_entry_threshold": 0.8,
+            "shortlisted_models": [
+              "NPA"
+            ],
+            "best_available_candidate": null,
+            "eligible_inference_models": [],
+            "domain_status": "INFERENCE_NOT_AUTHORIZED"
+          }
+        }
+      },
+      "predictions": {
+        "APP": {
+          "model_id": "APP",
+          "status": "PREDICTED",
+          "status_label": "LIVE PREDICTION EXECUTED",
+          "executed_real_inference": true,
+          "model_version": "APP_B_v1",
+          "reason": "Executed live inference via authorized APPFraudPredictor after passing Gates A-G.",
+          "prediction": {
+            "transaction_id": "CTRL_NATIVE_BOTH_TXN_001",
+            "model": "APP_MODEL_B_ABLATED",
+            "model_version": "APP_B_v1",
+            "fraud_probability": 1.0,
+            "prediction": 1,
+            "risk_level": "CRITICAL_FRAUD",
+            "flagged_strict_01_fpr": true,
+            "flagged_standard_10_fpr": true,
+            "decision": "BLOCK_IMMEDIATE",
+            "thresholds": {
+              "strict_01_fpr": 0.998786,
+              "standard_10_fpr": 0.001162
+            },
+            "feature_coverage": 1.0,
+            "key_risk_drivers": [
+              "Critical balance depletion (85% of total balance)",
+              "Suspicious round transfer amount (INR 25,000.00)",
+              "Confirmation of Payee (CoP) mismatch warning was manually bypassed by customer",
+              "Recipient account name did not match CoP bank registry",
+              "Active phone call detected immediately prior to payment authorization (social engineering indicator)",
+              "First-time transfer to a new, unfamiliar beneficiary account",
+              "Abnormal transaction burst velocity (3 transactions in past 60 min)",
+              "High risk beneficiary profile score (0.82)"
+            ],
+            "inference_time_ms": 20.76
+          }
+        },
+        "NPA": {
+          "model_id": "NPA",
+          "status": "ROUTING_ELIGIBLE_INFERENCE_NOT_AUTHORIZED",
+          "status_label": "ROUTING ELIGIBLE \u2014 INFERENCE NOT AUTHORIZED",
+          "executed_real_inference": false,
+          "model_version": "NPA_REF_LGBM_50_v1",
+          "reason": "Routing eligible for NPA (bank_entry_coverage=100.0%, model_sufficiency=100.0%, all mandatory features valid), but NPA_REF_LGBM_50_v1 (NON_PRIVATE_REFERENCE) is RESTRICTED: Home Credit dataset-use authorization unresolved.",
+          "prediction": null
+        },
+        "ATO": {
+          "model_id": "ATO",
+          "status": "NOT_INTEGRATED",
+          "status_label": "NOT_INTEGRATED \u2014 DISABLED",
+          "executed_real_inference": false,
+          "model_version": null,
+          "reason": "NOT_INTEGRATED: ATO model is offline/disabled in SAFARI Phase 2.",
+          "prediction": null
+        },
+        "MULE": {
+          "model_id": "MULE",
+          "status": "NOT_INTEGRATED",
+          "status_label": "NOT_INTEGRATED \u2014 DISABLED",
+          "executed_real_inference": false,
+          "model_version": null,
+          "reason": "NOT_INTEGRATED: MULE model is offline/disabled in SAFARI Phase 2.",
+          "prediction": null
+        }
+      },
+      "audit_notice": "SAFARI Phase 2 Policy V2 separates bidirectional candidate shortlisting from authorized 7-gate inference execution. Abstained, restricted, or enrichment-required models return prediction=null and never emit fabricated scores.",
+      "test_classification": "ROUTER_AND_AUTHORIZED_INFERENCE_EXECUTION"
+    }
+  }
+}

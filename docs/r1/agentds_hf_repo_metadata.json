@@ -1,0 +1,125 @@
+{
+  "repo_id": "lainmn/AgentDS-RetailBanking",
+  "repo_url": "https://huggingface.co/datasets/lainmn/AgentDS-RetailBanking",
+  "commit_sha": "a709a39c77241ded4583dbcb870ebaaa54a331ae",
+  "downloaded_at_utc": "2026-11-20T13:08:37.168032+00:00",
+  "local_dir": "C:\\Users\\Harsh\\OneDrive\\Desktop\\BOI_Hackathon\\datasets\\external\\agentds_retail_banking",
+  "snapshot_path": "C:\\Users\\Harsh\\OneDrive\\Desktop\\BOI_Hackathon\\datasets\\external\\agentds_retail_banking",
+  "tags": [
+    "task_categories:tabular-classification",
+    "task_categories:feature-extraction",
+    "task_categories:text-classification",
+    "language:en",
+    "license:cc-by-nc-sa-4.0",
+    "arxiv:2603.19005",
+    "arxiv:2512.20959",
+    "region:us",
+    "agentic-ai",
+    "synthetic-data",
+    "data-science",
+    "benchmark",
+    "human-AI-collaboration"
+  ],
+  "card_data": {
+    "language": [
+      "en"
+    ],
+    "license": "cc-by-nc-sa-4.0",
+    "task_categories": [
+      "tabular-classification",
+      "feature-extraction",
+      "text-classification"
+    ],
+    "pretty_name": "AgentDS-RetailBanking",
+    "tags": [
+      "agentic-ai",
+      "synthetic-data",
+      "data-science",
+      "benchmark",
+      "human-AI-collaboration"
+    ]
+  },
+  "gated": false,
+  "private": false,
+  "last_modified": "2026-03-23T03:51:13+00:00",
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "size": 2681,
+      "blob_id": "558660843cbfc49a894ed9ccdf3313b969a35c17",
+      "lfs": null
+    },
+    {
+      "rfilename": "README.md",
+      "size": 1867,
+      "blob_id": "625dfe79f91f90e68180e52c35d8ef9d952c5327",
+      "lfs": null
+    },
+    {
+      "rfilename": "RetailBanking/accounts_all.csv",
+      "size": 105202,
+      "blob_id": "bc41607f0068742ba3a5046b324465ac2bc7e1b2",
+      "lfs": null
+    },
+    {
+      "rfilename": "RetailBanking/customer_panel_test.csv",
+      "size": 452756,
+      "blob_id": "dfbdc9577cec098facf3f69a354a75aeb207f8b4",
+      "lfs": null
+    },
+    {
+      "rfilename": "RetailBanking/customer_panel_train.csv",
+      "size": 372106,
+      "blob_id": "b3329cb9219e73974f56bad5132464705e85add3",
+      "lfs": null
+    },
+    {
+      "rfilename": "RetailBanking/customers_all.csv",
+      "size": 89765,
+      "blob_id": "e605a788107c7ab6038a2289f73e0d21ab912705",
+      "lfs": null
+    },
+    {
+      "rfilename": "RetailBanking/description.md",
+      "size": 4683,
+      "blob_id": "a5f429efaef1d68b13a788d8ef3b6f40addc88e9",
+      "lfs": null
+    },
+    {
+      "rfilename": "RetailBanking/device_sessions_all.json",
+      "size": 39256586,
+      "blob_id": "7281273ae43d323b4bec621676f56aebbcf9433d",
+      "lfs": {
+        "size": 39256586,
+        "sha256": "e628abe3b5491ac8ff089d32b2613007b1d9573f1e197ef3be03adb9e1dcba6b",
+        "pointer_size": 133
+      }
+    },
+    {
+      "rfilename": "RetailBanking/devices_all.csv",
+      "size": 35541,
+      "blob_id": "9f0dc2f417e35e939e5920572b5f5f77d6e9edee",
+      "lfs": null
+    },
+    {
+      "rfilename": "RetailBanking/transactions_test.csv",
+      "size": 18827637,
+      "blob_id": "286ec8681c6b67c66165bcc7e657bacdf5d9d87d",
+      "lfs": {
+        "size": 18827637,
+        "sha256": "c43cde338c1362a45bfb79940c8b0113235d40fc49a81594d240e11b6a64dcb8",
+        "pointer_size": 133
+      }
+    },
+    {
+      "rfilename": "RetailBanking/transactions_train.csv",
+      "size": 19210371,
+      "blob_id": "c80a41c1deaa3b0266e581c9e43af68efe23e9cd",
+      "lfs": {
+        "size": 19210371,
+        "sha256": "d78add4aaba949aec1eaa812dc32bec4c4642ad45e1d78f9e20df36f3cdcada6",
+        "pointer_size": 133
+      }
+    }
+  ]
+}

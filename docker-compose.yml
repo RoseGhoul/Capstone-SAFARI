@@ -1,17 +1,62 @@
 services:
+  # Default local synthetic-demo SOC backend (excludes Home Credit NPA artifacts)
+  soc-backend:
+    build:
+      context: ./serving
+      dockerfile: Dockerfile.soc-demo
+    image: safari-soc-backend-demo:d1
+    container_name: safari-soc-backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    environment:
+      - MODEL_DIR=/app/model
+      - NPA_ENABLED=false
+      - SAFARI_SOC_DEMO_ONLY=true
+      - SAFARI_SOC_DB_PATH=/app/soc_data/safari_soc_demo.db
+      - SAFARI_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+    volumes:
+      - safari_soc_demo_data:/app/soc_data
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request; urllib.request.urlopen(\"http://127.0.0.1:8000/health\")'"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  soc-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: safari-soc-frontend-demo:d1
+    container_name: safari-soc-frontend
+    depends_on:
+      - soc-backend
+    ports:
+      - "127.0.0.1:5173:80"
+    restart: unless-stopped
+
+  # Preserved local-only development reference service (NOT included in default demo stack)
   app-fraud-detector:
+    profiles:
+      - local-reference-only
     build:
       context: ./serving
       dockerfile: Dockerfile
     image: boi-app-fraud-service:v1
     container_name: boi-fraud-api
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     restart: unless-stopped
     environment:
       - MODEL_DIR=/app/model
+      - NPA_MODEL_DIR=/app/npa_model
+      - NPA_ENABLED=true
+      - SAFARI_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
     healthcheck:
-      test: ["CMD-SHELL", "python -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8000/health\")'"]
+      test: ["CMD-SHELL", "python -c 'import urllib.request; urllib.request.urlopen(\"http://127.0.0.1:8000/health\")'"]
       interval: 20s
       timeout: 5s
       retries: 3
+
+volumes:
+  safari_soc_demo_data:

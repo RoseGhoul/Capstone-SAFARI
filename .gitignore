@@ -15,12 +15,27 @@ __pycache__/
 archive.zip
 *.zip
 archive/
+New_NPA_Dataset/
+New_ATO_Dataset/
 dataset_paysim/original/
 dataset_paysim/processed/app_fraud_dataset.csv
 fodder/DataSet.csv
+datasets/external/
+serving/research_data/
 
 # Temporary scratch and experiment scripts
 scratch/
+
+# Local SOC synthetic demo SQLite database and runtime simulation stores
+serving/soc_data/
+serving/simulation_data/
+*.db
+*.db-wal
+*.db-shm
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
 
 # Logs
 *.log

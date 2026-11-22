@@ -1,0 +1,1700 @@
+{
+  "graph_name": "APP_FEATURE_DEPENDENCIES",
+  "model_id": "APP",
+  "model_version": "APP_B_v1",
+  "metadata": {
+    "deployed_inference_version": "APP_B_v1",
+    "active_fl_version": "APP_FL_v1",
+    "trees": 4,
+    "total_splits": 120,
+    "active_features_used_in_trees": 24,
+    "unused_features_in_trees": [
+      "isFlaggedFraud",
+      "is_weekend",
+      "customer_transaction_count",
+      "customer_std_transaction",
+      "customer_max_transaction",
+      "customer_amount_zscore",
+      "beneficiary_unique_senders",
+      "is_new_beneficiary",
+      "large_transfer_flag",
+      "high_risk_amount_flag",
+      "transaction_velocity_1h",
+      "transaction_velocity_24h",
+      "salary_band",
+      "employment_status",
+      "first_time_payee"
+    ],
+    "target_definition": "app_fraud_label = (isFraud == 1) | (composite_synthetic_risk_score >= 0.80) [dataset_paysim/labeling.py:49]",
+    "training_missing_values": 0
+  },
+  "nodes": {
+    "raw_inputs": [
+      {
+        "id": "raw::PaySim.type",
+        "type": "RAW_SOURCE",
+        "name": "PaySim.type"
+      },
+      {
+        "id": "raw::PaySim.amount",
+        "type": "RAW_SOURCE",
+        "name": "PaySim.amount"
+      },
+      {
+        "id": "raw::PaySim.isFlaggedFraud",
+        "type": "RAW_SOURCE",
+        "name": "PaySim.isFlaggedFraud"
+      },
+      {
+        "id": "raw::PaySim.step",
+        "type": "RAW_SOURCE",
+        "name": "PaySim.step"
+      },
+      {
+        "id": "raw::PaySim.nameOrig",
+        "type": "RAW_SOURCE",
+        "name": "PaySim.nameOrig"
+      },
+      {
+        "id": "raw::PaySim.nameDest",
+        "type": "RAW_SOURCE",
+        "name": "PaySim.nameDest"
+      },
+      {
+        "id": "raw::PaySim.oldbalanceOrg",
+        "type": "RAW_SOURCE",
+        "name": "PaySim.oldbalanceOrg"
+      },
+      {
+        "id": "raw::PaySim.newbalanceOrig",
+        "type": "RAW_SOURCE",
+        "name": "PaySim.newbalanceOrig"
+      },
+      {
+        "id": "raw::Synthetic(isFraud, scam_type) in training -> customer_age",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(isFraud, scam_type) in training -> customer_age"
+      },
+      {
+        "id": "raw::Synthetic N(1100,450) in training -> account_age_days",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic N(1100,450) in training -> account_age_days"
+      },
+      {
+        "id": "raw::Synthetic(PaySim.amount) in training -> salary_band",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(PaySim.amount) in training -> salary_band"
+      },
+      {
+        "id": "raw::Synthetic(customer_age) in training -> employment_status",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(customer_age) in training -> employment_status"
+      },
+      {
+        "id": "raw::Synthetic(nameDest, isFraud, step) in training -> beneficiary_age_days",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(nameDest, isFraud, step) in training -> beneficiary_age_days"
+      },
+      {
+        "id": "raw::Synthetic(beneficiary_age_days, is_new_beneficiary, isFraud) in training",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(beneficiary_age_days, is_new_beneficiary, isFraud) in training"
+      },
+      {
+        "id": "raw::Synthetic(isFraud) in training -> cop_result",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(isFraud) in training -> cop_result"
+      },
+      {
+        "id": "raw::Synthetic(cop_result, isFraud) in training -> cop_override",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(cop_result, isFraud) in training -> cop_override"
+      },
+      {
+        "id": "raw::Synthetic(scam_type, isFraud) in training -> call_before_transaction",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(scam_type, isFraud) in training -> call_before_transaction"
+      },
+      {
+        "id": "raw::Synthetic(scam_type, isFraud) in training -> sms_before_transaction",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(scam_type, isFraud) in training -> sms_before_transaction"
+      },
+      {
+        "id": "raw::Synthetic Poisson(isFraud) in training -> victim_previous_fraud_count",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic Poisson(isFraud) in training -> victim_previous_fraud_count"
+      },
+      {
+        "id": "raw::Synthetic(customer_age, victim_previous_fraud_count, isFraud) in training",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(customer_age, victim_previous_fraud_count, isFraud) in training"
+      },
+      {
+        "id": "raw::Synthetic(isFraud) in training; behavioral customer->payee pair history in production",
+        "type": "RAW_SOURCE",
+        "name": "Synthetic(isFraud) in training; behavioral customer->payee pair history in production"
+      },
+      {
+        "id": "raw::Derived from beneficiary_known (~beneficiary_known)",
+        "type": "RAW_SOURCE",
+        "name": "Derived from beneficiary_known (~beneficiary_known)"
+      }
+    ],
+    "transformations": [
+      {
+        "id": "transform::APP::type",
+        "type": "TRANSFORMATION",
+        "category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "formula": "Cast to unordered pandas Categorical with fixed 5-class vocabulary",
+        "source_code_ref": "dataset_paysim/preprocessing.py:87, train_model.py:69, serving/predictor.py:30",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": "LightGBM native categorical (5 fixed categories)"
+      },
+      {
+        "id": "transform::APP::amount",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Pass-through raw amount (> 0); on AgentDS online rows requires abs(Amount) sign normalization",
+        "source_code_ref": "dataset_paysim/preprocessing.py:52, serving/schema.py:8",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::isFlaggedFraud",
+        "type": "TRANSFORMATION",
+        "category": "UNSUPPORTED_FEATURE",
+        "formula": "Pass-through raw PaySim simulator flag",
+        "source_code_ref": "dataset_paysim/config.py:71, serving/schema.py:9",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::transaction_hour",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "Training: (step - 1) % 24; AgentDS: parsed_timestamp.hour",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:10",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::transaction_day",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "Training: ((step - 1) // 24) + 1; AgentDS: parsed_timestamp.day (1..31)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:11, serving/schema.py:11",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::is_weekend",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "Training: ((transaction_day - 1) % 7) >= 5; AgentDS: 1 if parsed_timestamp.weekday() >= 5 else 0",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:13",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::customer_transaction_count",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "groupby(CustomerID).cumcount() over strictly prior timestamps (t_prev < t_curr)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:24,44,71",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::customer_avg_transaction",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "cumsum_prior(abs(Amount)) / count_prior (cold-start: current amount when count_prior==0)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:25,47-49,72",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::customer_std_transaction",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "sqrt(((cumsum_sq_prior - n*avg_prior^2)/(n-1)).clip(0)) when n>=2 else 0.0",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:26,56-64,73",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::customer_max_transaction",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "cummax_prior(abs(Amount)) (cold-start: current amount when count_prior==0)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:27,52-53,74",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::customer_amount_zscore",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "(amount - customer_avg_transaction) / (customer_std_transaction + 1e-5)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:78-81",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::amount_vs_average_ratio",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "amount / (customer_avg_transaction + 1e-5)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:82",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::days_since_first_transaction",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "Training: (step - first_step) / 24.0; AgentDS: (t_curr - first_t_prev).total_seconds() / 86400",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:67-68,75",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::beneficiary_transaction_count",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "groupby(DstAccount).cumcount() for t_prev < t_curr (ONLY when DstAccount is non-null)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:99",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::beneficiary_total_received",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "cumsum_prior(abs(Amount)) grouped by DstAccount (ONLY when DstAccount is non-null)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:102",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::beneficiary_avg_received",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "beneficiary_total_received / beneficiary_transaction_count (0.0 if prior count==0; requires DstAccount)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:105",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::beneficiary_unique_senders",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "nunique(CustomerID_prev) for strictly prior txns to DstAccount (requires DstAccount)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:109-114",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::is_new_beneficiary",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "1 if beneficiary_transaction_count == 0 else 0 (requires DstAccount)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:117",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::balance_change_ratio",
+        "type": "TRANSFORMATION",
+        "category": "LEAKAGE_RISK_OR_UNAVAILABLE",
+        "formula": "(oldbalanceOrg - newbalanceOrig) / (amount + 1e-5)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:129-131",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::transfer_percentage_of_balance",
+        "type": "TRANSFORMATION",
+        "category": "LEAKAGE_RISK_OR_UNAVAILABLE",
+        "formula": "amount / (oldbalanceOrg + 1e-5)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:134-136, labeling.py:23",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::large_transfer_flag",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "(amount > 200000.0) & (type == 'TRANSFER')",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:139-141, config.py:76",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::round_amount_flag",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "Training: (amount % 100 < 0.01) | (amount % 100 > 99.99); Serving skew: (amount >= 1000 & amount % 1000 == 0)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:145-147 vs serving/predictor.py:478",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::high_risk_amount_flag",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "amount > 50000.0",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:150-152, config.py:75",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::transaction_velocity_1h",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "count(t_prev for CustomerID where t_curr - 1h <= t_prev < t_curr)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:186",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::transaction_velocity_24h",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "count(t_prev for CustomerID where t_curr - 24h <= t_prev < t_curr)",
+        "source_code_ref": "dataset_paysim/feature_engineering.py:187",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::customer_age",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Training: synthetically drawn N(40,14) or scam-conditioned age; AgentDS: int(round(customers_all.Age))",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:255-283",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::account_age_days",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "AgentDS: (parsed_timestamp.date() - accounts_all[SrcAccount].OpenDate).days",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:286-288",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::salary_band",
+        "type": "TRANSFORMATION",
+        "category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "formula": "Training: sampled conditioned on PaySim amount thresholds (30k, 150k); no documented USD mapping",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:291-317, serving/predictor.py:31,36-43",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": "LightGBM native categorical (4 classes)"
+      },
+      {
+        "id": "transform::APP::employment_status",
+        "type": "TRANSFORMATION",
+        "category": "UNSUPPORTED_FEATURE",
+        "formula": "Not present in AgentDS; must not be fabricated from Age",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:320-346, serving/predictor.py:32",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": "LightGBM native categorical (5 classes)"
+      },
+      {
+        "id": "transform::APP::beneficiary_age_days",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "AgentDS: (parsed_timestamp.date() - accounts_all[DstAccount].OpenDate).days when DstAccount non-null",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:6-38",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::beneficiary_risk_score",
+        "type": "TRANSFORMATION",
+        "category": "UNSUPPORTED_FEATURE",
+        "formula": "Training used isFraud lift + noise; no independent beneficiary risk engine exists in AgentDS",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:40-61",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::cop_result",
+        "type": "TRANSFORMATION",
+        "category": "UNSUPPORTED_FEATURE",
+        "formula": "Absent in AgentDS; must NEVER be fabricated",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:114-128, labeling.py:18",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": "LightGBM native categorical (2 classes)"
+      },
+      {
+        "id": "transform::APP::cop_override",
+        "type": "TRANSFORMATION",
+        "category": "UNSUPPORTED_FEATURE",
+        "formula": "Absent in AgentDS; must NEVER be fabricated",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:129-149, labeling.py:19",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::call_before_transaction",
+        "type": "TRANSFORMATION",
+        "category": "UNSUPPORTED_FEATURE",
+        "formula": "Absent in AgentDS; telephony telemetry does not exist",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:151-202, labeling.py:20",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::sms_before_transaction",
+        "type": "TRANSFORMATION",
+        "category": "UNSUPPORTED_FEATURE",
+        "formula": "Absent in AgentDS",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:151-202, labeling.py:21",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::victim_previous_fraud_count",
+        "type": "TRANSFORMATION",
+        "category": "LEAKAGE_RISK_OR_UNAVAILABLE",
+        "formula": "BLOCKED in AgentDS: FraudLabel is absent in test and unverified at inference time without delayed feedback ledger",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:208-210",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::victim_risk_score",
+        "type": "TRANSFORMATION",
+        "category": "UNSUPPORTED_FEATURE",
+        "formula": "Absent in AgentDS",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:216-226",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::beneficiary_known",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "True if (CustomerID, DstAccount) appeared in t_prev < t_curr else False (ONLY when DstAccount non-null)",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:230-238",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::APP::first_time_payee",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "not beneficiary_known (ONLY when DstAccount non-null)",
+        "source_code_ref": "dataset_paysim/synthetic_app_features.py:241, labeling.py:22",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      }
+    ],
+    "model_inputs": [
+      {
+        "id": "model_input::APP::type",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "type",
+        "node_category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "expected_type_and_units": "categorical[CASH_IN, CASH_OUT, DEBIT, PAYMENT, TRANSFER]",
+        "mandatory_for_valid_inference": true,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.Channel",
+          "transactions.DstAccount",
+          "transactions.MCC_Group"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "SEMANTICALLY_INCOMPATIBLE",
+          "transfer_like_transaction": "SEMANTICALLY_INCOMPATIBLE"
+        }
+      },
+      {
+        "id": "model_input::APP::amount",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "amount",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "float32 (> 0; PaySim INR/high-value simulation scale)",
+        "mandatory_for_valid_inference": true,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.Amount"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DIRECT",
+          "transfer_like_transaction": "DIRECT"
+        }
+      },
+      {
+        "id": "model_input::APP::isFlaggedFraud",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "isFlaggedFraud",
+        "node_category": "UNSUPPORTED_FEATURE",
+        "expected_type_and_units": "int8 (0/1)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::APP::transaction_hour",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "transaction_hour",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "int8 (0..23)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "VALIDLY_DERIVABLE",
+          "transfer_like_transaction": "VALIDLY_DERIVABLE"
+        }
+      },
+      {
+        "id": "model_input::APP::transaction_day",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "transaction_day",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "int16 (1..31)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "VALIDLY_DERIVABLE",
+          "transfer_like_transaction": "VALIDLY_DERIVABLE"
+        }
+      },
+      {
+        "id": "model_input::APP::is_weekend",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "is_weekend",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "int8 (0/1)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "VALIDLY_DERIVABLE",
+          "transfer_like_transaction": "VALIDLY_DERIVABLE"
+        }
+      },
+      {
+        "id": "model_input::APP::customer_transaction_count",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "customer_transaction_count",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "int32 (>= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DERIVABLE_WITH_HISTORY",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::customer_avg_transaction",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "customer_avg_transaction",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float32 (currency units)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.Amount",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DERIVABLE_WITH_HISTORY",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::customer_std_transaction",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "customer_std_transaction",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float32 (>= 0, currency units)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.Amount",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DERIVABLE_WITH_HISTORY",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::customer_max_transaction",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "customer_max_transaction",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float32 (currency units)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.Amount",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DERIVABLE_WITH_HISTORY",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::customer_amount_zscore",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "customer_amount_zscore",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float32 (dimensionless)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.Amount",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DERIVABLE_WITH_HISTORY",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::amount_vs_average_ratio",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "amount_vs_average_ratio",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float32 (dimensionless ratio)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.Amount",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DERIVABLE_WITH_HISTORY",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::days_since_first_transaction",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "days_since_first_transaction",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float32 in training / int in serving schema (days >= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DERIVABLE_WITH_HISTORY",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::beneficiary_transaction_count",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "beneficiary_transaction_count",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "int32 (>= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.DstAccount (95.22% null)",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::beneficiary_total_received",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "beneficiary_total_received",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float32 (currency units)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.DstAccount (95.22% null)",
+          "transactions.Amount",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::beneficiary_avg_received",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "beneficiary_avg_received",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float32 (currency units)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.DstAccount (95.22% null)",
+          "transactions.Amount",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::beneficiary_unique_senders",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "beneficiary_unique_senders",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "int32 (>= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.DstAccount (95.22% null)",
+          "transactions.CustomerID",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::is_new_beneficiary",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "is_new_beneficiary",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "int8 (0/1)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.DstAccount (95.22% null)",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::balance_change_ratio",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "balance_change_ratio",
+        "node_category": "LEAKAGE_RISK_OR_UNAVAILABLE",
+        "expected_type_and_units": "float32 (dimensionless)",
+        "mandatory_for_valid_inference": true,
+        "uses_future_info": true,
+        "agentds_source_candidates": [
+          "accounts_all.Balance (BLOCKED: single undated static snapshot)"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "LEAKAGE_RISK",
+          "transfer_like_transaction": "LEAKAGE_RISK"
+        }
+      },
+      {
+        "id": "model_input::APP::transfer_percentage_of_balance",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "transfer_percentage_of_balance",
+        "node_category": "LEAKAGE_RISK_OR_UNAVAILABLE",
+        "expected_type_and_units": "float32 (0..1 in serving schema; unbounded >1 in PaySim when oldbalanceOrg==0)",
+        "mandatory_for_valid_inference": true,
+        "uses_future_info": true,
+        "agentds_source_candidates": [
+          "accounts_all.Balance (BLOCKED: single undated static snapshot)"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "LEAKAGE_RISK",
+          "transfer_like_transaction": "LEAKAGE_RISK"
+        }
+      },
+      {
+        "id": "model_input::APP::large_transfer_flag",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "large_transfer_flag",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "int8 (0/1)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.Amount (max $389.72)"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "SEMANTICALLY_INCOMPATIBLE",
+          "transfer_like_transaction": "SEMANTICALLY_INCOMPATIBLE"
+        }
+      },
+      {
+        "id": "model_input::APP::round_amount_flag",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "round_amount_flag",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "int8 (0/1)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.Amount (continuous float $5.22-$389.72)"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "SEMANTICALLY_INCOMPATIBLE",
+          "transfer_like_transaction": "SEMANTICALLY_INCOMPATIBLE"
+        }
+      },
+      {
+        "id": "model_input::APP::high_risk_amount_flag",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "high_risk_amount_flag",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "int8 (0/1)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.Amount (max $389.72)"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "SEMANTICALLY_INCOMPATIBLE",
+          "transfer_like_transaction": "SEMANTICALLY_INCOMPATIBLE"
+        }
+      },
+      {
+        "id": "model_input::APP::transaction_velocity_1h",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "transaction_velocity_1h",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "int16 (>= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DERIVABLE_WITH_HISTORY",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::transaction_velocity_24h",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "transaction_velocity_24h",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "int16 (>= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DERIVABLE_WITH_HISTORY",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::customer_age",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "customer_age",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "int8 (years)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "customers_all.Age"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "DIRECT",
+          "transfer_like_transaction": "DIRECT"
+        }
+      },
+      {
+        "id": "model_input::APP::account_age_days",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "account_age_days",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "int16 (days >= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "accounts_all.OpenDate",
+          "transactions.SrcAccount",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "VALIDLY_DERIVABLE",
+          "transfer_like_transaction": "VALIDLY_DERIVABLE"
+        }
+      },
+      {
+        "id": "model_input::APP::salary_band",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "salary_band",
+        "node_category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "expected_type_and_units": "categorical[Low, Medium, High, Very High]",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "customers_all.AnnualSalary (USD $27,992-$83,896)"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "SEMANTICALLY_INCOMPATIBLE",
+          "transfer_like_transaction": "SEMANTICALLY_INCOMPATIBLE"
+        }
+      },
+      {
+        "id": "model_input::APP::employment_status",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "employment_status",
+        "node_category": "UNSUPPORTED_FEATURE",
+        "expected_type_and_units": "categorical[Employed, Retired, Self-Employed, Student, Unemployed]",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::APP::beneficiary_age_days",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "beneficiary_age_days",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "float32 in training / int in serving (days >= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "accounts_all.OpenDate",
+          "transactions.DstAccount (95.22% null)"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "VALIDLY_DERIVABLE"
+        }
+      },
+      {
+        "id": "model_input::APP::beneficiary_risk_score",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "beneficiary_risk_score",
+        "node_category": "UNSUPPORTED_FEATURE",
+        "expected_type_and_units": "float32 (0..1)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::APP::cop_result",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "cop_result",
+        "node_category": "UNSUPPORTED_FEATURE",
+        "expected_type_and_units": "categorical[FAIL, PASS]",
+        "mandatory_for_valid_inference": true,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::APP::cop_override",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "cop_override",
+        "node_category": "UNSUPPORTED_FEATURE",
+        "expected_type_and_units": "bool",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::APP::call_before_transaction",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "call_before_transaction",
+        "node_category": "UNSUPPORTED_FEATURE",
+        "expected_type_and_units": "bool",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::APP::sms_before_transaction",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "sms_before_transaction",
+        "node_category": "UNSUPPORTED_FEATURE",
+        "expected_type_and_units": "bool",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::APP::victim_previous_fraud_count",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "victim_previous_fraud_count",
+        "node_category": "LEAKAGE_RISK_OR_UNAVAILABLE",
+        "expected_type_and_units": "int16 (>= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": true,
+        "agentds_source_candidates": [
+          "transactions_train.FraudLabel (BLOCKED: target leakage / absent in test)"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "LEAKAGE_RISK",
+          "transfer_like_transaction": "LEAKAGE_RISK"
+        }
+      },
+      {
+        "id": "model_input::APP::victim_risk_score",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "victim_risk_score",
+        "node_category": "UNSUPPORTED_FEATURE",
+        "expected_type_and_units": "float32 (0..1)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::APP::beneficiary_known",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "beneficiary_known",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "bool",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.DstAccount (95.22% null)",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      },
+      {
+        "id": "model_input::APP::first_time_payee",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "first_time_payee",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "bool",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "transactions.CustomerID",
+          "transactions.DstAccount (95.22% null)",
+          "transactions.Timestamp"
+        ],
+        "post_engineering_classification": {
+          "payment_transaction": "MISSING",
+          "transfer_like_transaction": "DERIVABLE_WITH_HISTORY"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "raw::PaySim.type",
+      "to": "transform::APP::type",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::type",
+      "to": "model_input::APP::type",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::amount",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::amount",
+      "to": "model_input::APP::amount",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.isFlaggedFraud",
+      "to": "transform::APP::isFlaggedFraud",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::isFlaggedFraud",
+      "to": "model_input::APP::isFlaggedFraud",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::transaction_hour",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::transaction_hour",
+      "to": "model_input::APP::transaction_hour",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::transaction_day",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::transaction_day",
+      "to": "model_input::APP::transaction_day",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::is_weekend",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::is_weekend",
+      "to": "model_input::APP::is_weekend",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameOrig",
+      "to": "transform::APP::customer_transaction_count",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::customer_transaction_count",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::customer_transaction_count",
+      "to": "model_input::APP::customer_transaction_count",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameOrig",
+      "to": "transform::APP::customer_avg_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::customer_avg_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::customer_avg_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::customer_avg_transaction",
+      "to": "model_input::APP::customer_avg_transaction",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameOrig",
+      "to": "transform::APP::customer_std_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::customer_std_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::customer_std_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::customer_std_transaction",
+      "to": "model_input::APP::customer_std_transaction",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameOrig",
+      "to": "transform::APP::customer_max_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::customer_max_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::customer_max_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::customer_max_transaction",
+      "to": "model_input::APP::customer_max_transaction",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameOrig",
+      "to": "transform::APP::customer_amount_zscore",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::customer_amount_zscore",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::customer_amount_zscore",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::customer_amount_zscore",
+      "to": "model_input::APP::customer_amount_zscore",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameOrig",
+      "to": "transform::APP::amount_vs_average_ratio",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::amount_vs_average_ratio",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::amount_vs_average_ratio",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::amount_vs_average_ratio",
+      "to": "model_input::APP::amount_vs_average_ratio",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameOrig",
+      "to": "transform::APP::days_since_first_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::days_since_first_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::days_since_first_transaction",
+      "to": "model_input::APP::days_since_first_transaction",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameDest",
+      "to": "transform::APP::beneficiary_transaction_count",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::beneficiary_transaction_count",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::beneficiary_transaction_count",
+      "to": "model_input::APP::beneficiary_transaction_count",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameDest",
+      "to": "transform::APP::beneficiary_total_received",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::beneficiary_total_received",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::beneficiary_total_received",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::beneficiary_total_received",
+      "to": "model_input::APP::beneficiary_total_received",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameDest",
+      "to": "transform::APP::beneficiary_avg_received",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::beneficiary_avg_received",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::beneficiary_avg_received",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::beneficiary_avg_received",
+      "to": "model_input::APP::beneficiary_avg_received",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameOrig",
+      "to": "transform::APP::beneficiary_unique_senders",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.nameDest",
+      "to": "transform::APP::beneficiary_unique_senders",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::beneficiary_unique_senders",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::beneficiary_unique_senders",
+      "to": "model_input::APP::beneficiary_unique_senders",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameDest",
+      "to": "transform::APP::is_new_beneficiary",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::is_new_beneficiary",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::is_new_beneficiary",
+      "to": "model_input::APP::is_new_beneficiary",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.oldbalanceOrg",
+      "to": "transform::APP::balance_change_ratio",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.newbalanceOrig",
+      "to": "transform::APP::balance_change_ratio",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::balance_change_ratio",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::balance_change_ratio",
+      "to": "model_input::APP::balance_change_ratio",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.oldbalanceOrg",
+      "to": "transform::APP::transfer_percentage_of_balance",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::transfer_percentage_of_balance",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::transfer_percentage_of_balance",
+      "to": "model_input::APP::transfer_percentage_of_balance",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::large_transfer_flag",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.type",
+      "to": "transform::APP::large_transfer_flag",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::large_transfer_flag",
+      "to": "model_input::APP::large_transfer_flag",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::round_amount_flag",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::round_amount_flag",
+      "to": "model_input::APP::round_amount_flag",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.amount",
+      "to": "transform::APP::high_risk_amount_flag",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::high_risk_amount_flag",
+      "to": "model_input::APP::high_risk_amount_flag",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameOrig",
+      "to": "transform::APP::transaction_velocity_1h",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::transaction_velocity_1h",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::transaction_velocity_1h",
+      "to": "model_input::APP::transaction_velocity_1h",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::PaySim.nameOrig",
+      "to": "transform::APP::transaction_velocity_24h",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::PaySim.step",
+      "to": "transform::APP::transaction_velocity_24h",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::transaction_velocity_24h",
+      "to": "model_input::APP::transaction_velocity_24h",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(isFraud, scam_type) in training -> customer_age",
+      "to": "transform::APP::customer_age",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::customer_age",
+      "to": "model_input::APP::customer_age",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic N(1100,450) in training -> account_age_days",
+      "to": "transform::APP::account_age_days",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::account_age_days",
+      "to": "model_input::APP::account_age_days",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(PaySim.amount) in training -> salary_band",
+      "to": "transform::APP::salary_band",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::salary_band",
+      "to": "model_input::APP::salary_band",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(customer_age) in training -> employment_status",
+      "to": "transform::APP::employment_status",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::employment_status",
+      "to": "model_input::APP::employment_status",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(nameDest, isFraud, step) in training -> beneficiary_age_days",
+      "to": "transform::APP::beneficiary_age_days",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::beneficiary_age_days",
+      "to": "model_input::APP::beneficiary_age_days",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(beneficiary_age_days, is_new_beneficiary, isFraud) in training",
+      "to": "transform::APP::beneficiary_risk_score",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::beneficiary_risk_score",
+      "to": "model_input::APP::beneficiary_risk_score",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(isFraud) in training -> cop_result",
+      "to": "transform::APP::cop_result",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::cop_result",
+      "to": "model_input::APP::cop_result",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(cop_result, isFraud) in training -> cop_override",
+      "to": "transform::APP::cop_override",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::cop_override",
+      "to": "model_input::APP::cop_override",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(scam_type, isFraud) in training -> call_before_transaction",
+      "to": "transform::APP::call_before_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::call_before_transaction",
+      "to": "model_input::APP::call_before_transaction",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(scam_type, isFraud) in training -> sms_before_transaction",
+      "to": "transform::APP::sms_before_transaction",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::sms_before_transaction",
+      "to": "model_input::APP::sms_before_transaction",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic Poisson(isFraud) in training -> victim_previous_fraud_count",
+      "to": "transform::APP::victim_previous_fraud_count",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::victim_previous_fraud_count",
+      "to": "model_input::APP::victim_previous_fraud_count",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(customer_age, victim_previous_fraud_count, isFraud) in training",
+      "to": "transform::APP::victim_risk_score",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::victim_risk_score",
+      "to": "model_input::APP::victim_risk_score",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Synthetic(isFraud) in training; behavioral customer->payee pair history in production",
+      "to": "transform::APP::beneficiary_known",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::beneficiary_known",
+      "to": "model_input::APP::beneficiary_known",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::Derived from beneficiary_known (~beneficiary_known)",
+      "to": "transform::APP::first_time_payee",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::APP::first_time_payee",
+      "to": "model_input::APP::first_time_payee",
+      "relation": "PRODUCES_MODEL_INPUT"
+    }
+  ]
+}

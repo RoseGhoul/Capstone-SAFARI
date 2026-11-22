@@ -1,0 +1,386 @@
+{
+  "test_scope_distinction": {
+    "ROUTER_ELIGIBILITY_TEST": "EXECUTED on 220 un-cherry-picked AgentDS Retail Banking records (100 transactions + 100 credit-risk observations + 20 composite customer contexts).",
+    "ACTUAL_MODEL_PREDICTION_TEST": "ZERO AgentDS records invoked live APP or NPA inference (honest abstention due to <80% coverage, missing mandatory fields, and target/governance mismatch). Live APP_B_v1 inference verified ONLY on explicit native 39-feature APP control payloads.",
+    "WEEKLY_FEDERATED_LEARNING_TEST": "NOT EXECUTED IN STAGE R1 (out of scope per Stage R1 mandate; no model retraining or FL rounds run)."
+  },
+  "coverage_threshold": 0.8,
+  "schema_compatibility_ceilings": {
+    "APP": {
+      "required_features": 39,
+      "classification_counts": {
+        "SEMANTICALLY_INCOMPATIBLE": 5,
+        "DIRECT_MATCH": 2,
+        "MISSING": 8,
+        "DERIVABLE_FROM_PAST_DATA": 21,
+        "LEAKAGE_RISK": 3
+      },
+      "max_compatible_non_transfer_tx": 15,
+      "max_coverage_non_transfer_tx": 0.3846,
+      "max_compatible_transfer_with_dst": 23,
+      "max_coverage_transfer_with_dst": 0.5897,
+      "coverage_credit_risk_observation": 0.0,
+      "mandatory_features": [
+        "amount",
+        "type",
+        "cop_result"
+      ],
+      "mandatory_missing_or_incompatible_in_agentds": [
+        "type",
+        "cop_result"
+      ]
+    },
+    "NPA": {
+      "required_features": 35,
+      "classification_counts": {
+        "SEMANTICALLY_INCOMPATIBLE": 5,
+        "MISSING": 28,
+        "DIRECT_MATCH": 2
+      },
+      "max_compatible_credit_risk_obs": 2,
+      "max_coverage_credit_risk_obs": 0.0571,
+      "coverage_payment_transaction": 0.0,
+      "mandatory_features": [
+        "EXT_SOURCE_2",
+        "AGE_YEARS",
+        "AMT_CREDIT",
+        "AMT_ANNUITY",
+        "AMT_INCOME_TOTAL"
+      ],
+      "mandatory_missing_or_incompatible_in_agentds": [
+        "EXT_SOURCE_2",
+        "AMT_CREDIT",
+        "AMT_ANNUITY"
+      ]
+    }
+  },
+  "agentds_representative_sample_totals": {
+    "total_records_evaluated": 220,
+    "routing_outcomes": {
+      "APP_ONLY": 0,
+      "NPA_ONLY": 0,
+      "BOTH_APP_AND_NPA": 0,
+      "NEITHER": 220
+    },
+    "actual_model_inferences_executed": {
+      "APP": 0,
+      "NPA": 0
+    },
+    "unavailable_or_restricted_readiness_counts": {
+      "APP": 0,
+      "NPA": 0
+    },
+    "replay_chronological_order_verified": true
+  },
+  "agentds_by_event_group": {
+    "payment_transactions": {
+      "sample_count": 100,
+      "routing_outcomes": {
+        "APP_ONLY": 0,
+        "NPA_ONLY": 0,
+        "BOTH_APP_AND_NPA": 0,
+        "NEITHER": 100
+      },
+      "app_feature_coverage_distribution": {
+        "count": 100,
+        "min": 0.3846,
+        "p25": 0.3846,
+        "median": 0.3846,
+        "mean": 0.3966,
+        "p75": 0.3846,
+        "max": 0.5897
+      },
+      "app_coverage_with_dst_account": {
+        "count": 6,
+        "min": 0.5641,
+        "p25": 0.5897,
+        "median": 0.5897,
+        "mean": 0.5854,
+        "p75": 0.5897,
+        "max": 0.5897
+      },
+      "app_coverage_without_dst_account": {
+        "count": 94,
+        "min": 0.3846,
+        "p25": 0.3846,
+        "median": 0.3846,
+        "mean": 0.3846,
+        "p75": 0.3846,
+        "max": 0.3846
+      },
+      "npa_feature_coverage_distribution": {
+        "count": 100,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "p75": 0.0,
+        "max": 0.0
+      },
+      "mandatory_feature_failures": {
+        "APP": 100,
+        "NPA": 0
+      },
+      "records_with_semantic_mismatches": {
+        "APP": 100,
+        "NPA": 0
+      },
+      "records_with_incompatible_categoricals": {
+        "APP": 100,
+        "NPA": 0
+      },
+      "service_readiness_counts": {
+        "APP": {
+          "INSUFFICIENT_FEATURES": 100
+        },
+        "NPA": {
+          "DOMAIN_MISMATCH": 100
+        }
+      },
+      "actual_model_inferences_executed": {
+        "APP": 0,
+        "NPA": 0
+      },
+      "abstention_summary": {
+        "APP:INSUFFICIENT_FEATURES | NPA:DOMAIN_MISMATCH": 100
+      }
+    },
+    "credit_risk_observations": {
+      "sample_count": 100,
+      "routing_outcomes": {
+        "APP_ONLY": 0,
+        "NPA_ONLY": 0,
+        "BOTH_APP_AND_NPA": 0,
+        "NEITHER": 100
+      },
+      "app_feature_coverage_distribution": {
+        "count": 100,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "p75": 0.0,
+        "max": 0.0
+      },
+      "app_coverage_with_dst_account": {
+        "count": 0,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "p75": 0.0,
+        "max": 0.0
+      },
+      "app_coverage_without_dst_account": {
+        "count": 0,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "p75": 0.0,
+        "max": 0.0
+      },
+      "npa_feature_coverage_distribution": {
+        "count": 100,
+        "min": 0.0571,
+        "p25": 0.0571,
+        "median": 0.0571,
+        "mean": 0.0571,
+        "p75": 0.0571,
+        "max": 0.0571
+      },
+      "mandatory_feature_failures": {
+        "APP": 0,
+        "NPA": 100
+      },
+      "records_with_semantic_mismatches": {
+        "APP": 0,
+        "NPA": 100
+      },
+      "records_with_incompatible_categoricals": {
+        "APP": 0,
+        "NPA": 0
+      },
+      "service_readiness_counts": {
+        "APP": {
+          "DOMAIN_MISMATCH": 100
+        },
+        "NPA": {
+          "INSUFFICIENT_FEATURES": 100
+        }
+      },
+      "actual_model_inferences_executed": {
+        "APP": 0,
+        "NPA": 0
+      },
+      "abstention_summary": {
+        "APP:DOMAIN_MISMATCH | NPA:INSUFFICIENT_FEATURES": 100
+      }
+    },
+    "composite_customer_contexts": {
+      "sample_count": 20,
+      "routing_outcomes": {
+        "APP_ONLY": 0,
+        "NPA_ONLY": 0,
+        "BOTH_APP_AND_NPA": 0,
+        "NEITHER": 20
+      },
+      "app_feature_coverage_distribution": {
+        "count": 20,
+        "min": 0.3846,
+        "p25": 0.3846,
+        "median": 0.3846,
+        "mean": 0.3846,
+        "p75": 0.3846,
+        "max": 0.3846
+      },
+      "app_coverage_with_dst_account": {
+        "count": 0,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "p75": 0.0,
+        "max": 0.0
+      },
+      "app_coverage_without_dst_account": {
+        "count": 20,
+        "min": 0.3846,
+        "p25": 0.3846,
+        "median": 0.3846,
+        "mean": 0.3846,
+        "p75": 0.3846,
+        "max": 0.3846
+      },
+      "npa_feature_coverage_distribution": {
+        "count": 20,
+        "min": 0.0571,
+        "p25": 0.0571,
+        "median": 0.0571,
+        "mean": 0.0571,
+        "p75": 0.0571,
+        "max": 0.0571
+      },
+      "mandatory_feature_failures": {
+        "APP": 20,
+        "NPA": 20
+      },
+      "records_with_semantic_mismatches": {
+        "APP": 20,
+        "NPA": 20
+      },
+      "records_with_incompatible_categoricals": {
+        "APP": 20,
+        "NPA": 0
+      },
+      "service_readiness_counts": {
+        "APP": {
+          "INSUFFICIENT_FEATURES": 20
+        },
+        "NPA": {
+          "INSUFFICIENT_FEATURES": 20
+        }
+      },
+      "actual_model_inferences_executed": {
+        "APP": 0,
+        "NPA": 0
+      },
+      "abstention_summary": {
+        "APP:INSUFFICIENT_FEATURES | NPA:INSUFFICIENT_FEATURES": 20
+      }
+    }
+  },
+  "native_schema_control_verification": [
+    {
+      "sample_id": "control_native_app",
+      "event_type": "PAYMENT_TRANSACTION",
+      "routing_outcome": "APP_ONLY",
+      "selected_models": [
+        "APP"
+      ],
+      "authorized_inference_models": [
+        "APP"
+      ],
+      "app_coverage": 1.0,
+      "app_readiness": "READY",
+      "app_executed_real_inference": true,
+      "app_fraud_probability": 1.0,
+      "npa_coverage": 0.0,
+      "npa_readiness": "DOMAIN_MISMATCH",
+      "npa_status_label": "ABSTAIN \u2014 DOMAIN_MISMATCH",
+      "npa_executed_real_inference": false
+    },
+    {
+      "sample_id": "control_native_npa",
+      "event_type": "CREDIT_RISK_OBSERVATION",
+      "routing_outcome": "NPA_ONLY",
+      "selected_models": [
+        "NPA"
+      ],
+      "authorized_inference_models": [],
+      "app_coverage": 0.0,
+      "app_readiness": "DOMAIN_MISMATCH",
+      "app_executed_real_inference": false,
+      "app_fraud_probability": null,
+      "npa_coverage": 1.0,
+      "npa_readiness": "RESTRICTED",
+      "npa_status_label": "ROUTING ELIGIBLE \u2014 INFERENCE NOT AUTHORIZED",
+      "npa_executed_real_inference": false
+    },
+    {
+      "sample_id": "control_native_composite",
+      "event_type": "COMPOSITE_CUSTOMER_CONTEXT",
+      "routing_outcome": "BOTH_APP_AND_NPA",
+      "selected_models": [
+        "APP",
+        "NPA"
+      ],
+      "authorized_inference_models": [
+        "APP"
+      ],
+      "app_coverage": 1.0,
+      "app_readiness": "READY",
+      "app_executed_real_inference": true,
+      "app_fraud_probability": 1.0,
+      "npa_coverage": 1.0,
+      "npa_readiness": "RESTRICTED",
+      "npa_status_label": "ROUTING ELIGIBLE \u2014 INFERENCE NOT AUTHORIZED",
+      "npa_executed_real_inference": false
+    }
+  ],
+  "model_adaptation_conclusion": {
+    "app_80_pct_coverage_achieved_on_agentds": false,
+    "npa_80_pct_coverage_achieved_on_agentds": false,
+    "separately_trained_agentds_models_required": true,
+    "summary": "Neither frozen APP_B_v1 nor frozen NPA_REF_LGBM_50 achieves 80% compatible feature coverage or mandatory-feature satisfaction on AgentDS Retail Banking. Separately trained AgentDS-native transaction-fraud and credit-default models are required before live AgentDS inference or weekly FL."
+  },
+  "three_bank_partition_summary": {
+    "client_1": {
+      "customers": 325,
+      "labeled_tx": 49923,
+      "fraud_rate": 0.004046,
+      "cross_bank_tx": 1532,
+      "labeled_panel_rows": 4307,
+      "default_rate": 0.122591,
+      "credit_score_mean": 722.13
+    },
+    "client_2": {
+      "customers": 336,
+      "labeled_tx": 52173,
+      "fraud_rate": 0.002453,
+      "cross_bank_tx": 1799,
+      "labeled_panel_rows": 4735,
+      "default_rate": 0.087434,
+      "credit_score_mean": 734.39
+    },
+    "client_3": {
+      "customers": 339,
+      "labeled_tx": 50219,
+      "fraud_rate": 0.003525,
+      "cross_bank_tx": 1520,
+      "labeled_panel_rows": 4259,
+      "default_rate": 0.067152,
+      "credit_score_mean": 764.42
+    }
+  }
+}

@@ -920,7 +920,14 @@ class LightGBMHybridFedStrategy(fl.server.strategy.Strategy):
         total_comm_bytes = 0
         expected_base_trees = int(self.active_booster.num_trees())
 
-        for _, fit_res in results:
+        ordered_results = sorted(
+            results,
+            key=lambda pair: (
+                str(getattr(pair[0], "cid", "")),
+                str(pair[1].metrics.get("site_id", "")),
+            ),
+        )
+        for _, fit_res in ordered_results:
             ndarrays = parameters_to_ndarrays(fit_res.parameters)
             booster_m = ndarray_to_booster(ndarrays)
 

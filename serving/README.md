@@ -40,7 +40,10 @@ Interactive Swagger UI documentation is available at:
 | `POST` | `/predict` | Real-time single transaction fraud inference |
 | `POST` | `/predict/app` | Alias for APP model inference |
 | `POST` | `/predict/batch` | Batch transaction inference |
-| `POST` | `/analyze` | Multi-model aggregation interface for hackathon engine |
+| `POST` | `/api/v1/npa/predict` | Real-time single-applicant NPA credit-risk inference (`NON_PRIVATE_REFERENCE`, alias `/predict/npa`) |
+| `POST` | `/api/v1/npa/predict/batch` | Batch NPA credit-risk inference |
+| `GET` | `/api/v1/npa/model/info` | NPA active model metadata, SHA-256 checksums, and 35-feature schema (alias `/model/info`) |
+| `POST` | `/analyze` | Multi-model aggregation interface with domain-aware APP/NPA isolation |
 
 ---
 
@@ -126,9 +129,34 @@ POST /predict
 
 ---
 
-## 4. Automated Testing
+## 4. NPA Credit-Risk Endpoints (Reference Model)
 
-Run the included verification client to test all endpoints:
+NPA serving loads the read-only frozen 50-tree reference LightGBM text booster (`NPA_REF_LGBM_50.txt`) and pure data-only JSON reference preprocessor (`reference_preprocessor.json`) from `serving/npa_model/` with code-anchored SHA-256 verification on startup (zero untrusted pickle deserialization; `DP_FL_VALIDATED` promotion disabled in Phase S1):
+
+- `POST /api/v1/npa/predict` (alias `POST /predict/npa`): accepts `raw` Home Credit inputs, `engineered` 35 features (with string categories and optional `null` numerics), or `encoded` 35-feature finite numeric vectors (`input_mode="auto"` resolves safely without silently recoding numeric categories).
+- `POST /api/v1/npa/predict/batch`: batch scoring for `1..500` applicant records.
+- `GET /api/v1/npa/model/info` (alias `GET /model/info`): exposes provenance (`NON_PRIVATE_REFERENCE`), `calibrated=false`, `scale_pos_weight`, artifact SHA-256 digests, documented operating points (`0.40`, `0.50`, `0.60`), and expected 35-feature order.
+- `POST /analyze`: supports transaction-only (APP), applicant-only (NPA without invoking APP), and combined (APP + NPA independently evaluated, never cross-averaged) requests.
+- Note: outputs from `NPA_REF_LGBM_50` are class-weighted binary scores (`scale_pos_weight=10.981544`), **not** calibrated default probabilities, and **not** differentially private or federated.
+
+### Host-Side Docker Build & Smoke-Test Commands (`DOCKER BUILD/RUNTIME — NOT TESTED` in Sandbox)
+
+Run these commands on a host with Docker Engine running:
 ```bash
+docker build -t boi-app-fraud-service:s1-r1 serving
+docker run -d --rm --name boi-safari-api -p 8000:8000 boi-app-fraud-service:s1-r1
+curl -s http://localhost:8000/health
+curl -s http://localhost:8000/api/v1/npa/model/info
+docker stop boi-safari-api
+```
+
+---
+
+## 5. Automated Testing
+
+Run the included verification client or full Python unit/integration suites:
+```bash
+python -m unittest tests/test_stage4_serving_integration.py
+python -m unittest tests/npa/test_s1_npa_serving_integration.py
 python serving/test_client.py
 ```

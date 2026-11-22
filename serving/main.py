@@ -19,6 +19,7 @@ if SERVING_DIR not in sys.path:
 try:
     from serving.schema import (
         TransactionInput,
+        AnalyzeRequest,
         PredictionResponse,
         BatchPredictionRequest,
         BatchPredictionResponse,
@@ -31,6 +32,7 @@ try:
 except ImportError:
     from schema import (
         TransactionInput,
+        AnalyzeRequest,
         PredictionResponse,
         BatchPredictionRequest,
         BatchPredictionResponse,
@@ -41,6 +43,57 @@ except ImportError:
         ModelRollbackRequest,
     )
 from predictor import APPFraudPredictor
+
+if __package__:
+    from .npa_adapter import (
+        ERR_MODEL_UNAVAILABLE,
+        NPAInputValidationError,
+        NPAModelError,
+    )
+    from .npa_router import (
+        HTTP_422_STATUS,
+        get_npa_adapter,
+        get_npa_health,
+        init_npa_adapter,
+        router as npa_api_router,
+    )
+    from .soc.router import (
+        configure_soc_runtime,
+        router as soc_api_router,
+    )
+    from .routing.api import (
+        configure_routing_runtime,
+        router as routing_api_router,
+    )
+    from .routing.r3_api import r3_routing_router as r3_routing_api_router
+    from .soc.recovery_api import recovery_router as r6_recovery_api_router
+    from .stream.api import stream_router as stream_api_router
+    from .verification.api import r4_verification_router as r4_verification_api_router
+else:
+    from npa_adapter import (
+        ERR_MODEL_UNAVAILABLE,
+        NPAInputValidationError,
+        NPAModelError,
+    )
+    from npa_router import (
+        HTTP_422_STATUS,
+        get_npa_adapter,
+        get_npa_health,
+        init_npa_adapter,
+        router as npa_api_router,
+    )
+    from soc.router import (
+        configure_soc_runtime,
+        router as soc_api_router,
+    )
+    from soc.recovery_api import recovery_router as r6_recovery_api_router
+    from routing.api import (
+        configure_routing_runtime,
+        router as routing_api_router,
+    )
+    from routing.r3_api import r3_routing_router as r3_routing_api_router
+    from stream.api import stream_router as stream_api_router
+    from verification.api import r4_verification_router as r4_verification_api_router
 
 try:
     from app_fl.client.feedback_loader import FeedbackDatabase
@@ -64,7 +117,7 @@ def get_registry() -> APPModelRegistry:
     if predictor is not None and predictor.registry is not None:
         return predictor.registry
     models_root = os.environ.get("MODELS_ROOT", None)
-    return APPModelRegistry(models_root=models_root)
+    return APPModelRegistry(models_root=models_root) if models_root else APPModelRegistry()
 
 
 def get_or_init_predictor() -> Optional[APPFraudPredictor]:
@@ -116,26 +169,69 @@ async def lifespan(app: FastAPI):
     global predictor
     models_root = os.environ.get("MODELS_ROOT", None)
     model_dir = os.environ.get("MODEL_DIR", os.path.join(os.path.dirname(__file__), "model"))
-    print(f"[*] Starting APP Fraud Serving Engine. Models root: {models_root}, Model dir: {model_dir}")
+    print(f"[*] Starting SAFARI Unified Serving Engine. Models root: {models_root}, APP Model dir: {model_dir}")
     predictor = APPFraudPredictor(models_root=models_root, model_dir=model_dir)
-    print(f"[*] Serving engine initialized. 39 features registered. Active deployed version: {predictor.model_version}")
+    npa_inst = init_npa_adapter(force_reload=True)
+    configure_soc_runtime(
+        app_predictor_getter=get_or_init_predictor,
+        npa_health_getter=get_npa_health,
+    )
+    configure_routing_runtime(
+        app_predictor_getter=get_or_init_predictor,
+        npa_health_getter=get_npa_health,
+        npa_adapter_getter=get_npa_adapter,
+    )
+    npa_ver = npa_inst.get_model_info()["model_version"] if (npa_inst and npa_inst.ready) else "UNAVAILABLE"
+    print(
+        f"[*] Serving engine initialized. APP deployed={predictor.model_version}, "
+        f"NPA={npa_ver}, SOC_MVP=ENABLED, R1_ROUTING=ENABLED, R3_STREAM_ROUTING=ENABLED"
+    )
     yield
-    print("[*] Shutting down APP Fraud Serving Engine.")
+    print("[*] Shutting down SAFARI Unified Serving Engine.")
 
 
 app = FastAPI(
-    title="Bank of India - Real-Time Behavioral APP Fraud Detection & Federated Learning API",
-    description="Containerized microservice serving the leak-free, 39-feature LightGBM model for Authorized Push Payment (APP) fraud detection with local human feedback & federated model promotion.",
-    version="1.1.0",
+    title="Bank of India - SAFARI Real-Time Fraud Detection, NPA & SOC MVP API",
+    description="Unified local microservice serving the 39-feature APP LightGBM model, 35-feature NPA Reference API, Stage D1 Synthetic-Demo SOC Dashboard API, and Stage R1 Intelligent Routing API.",
+    version="1.4.0",
     lifespan=lifespan
+)
+
+configure_soc_runtime(
+    app_predictor_getter=get_or_init_predictor,
+    npa_health_getter=get_npa_health,
+)
+configure_routing_runtime(
+    app_predictor_getter=get_or_init_predictor,
+    npa_health_getter=get_npa_health,
+    npa_adapter_getter=get_npa_adapter,
+)
+
+app.include_router(npa_api_router)
+app.include_router(soc_api_router)
+app.include_router(routing_api_router)
+app.include_router(r3_routing_api_router)
+app.include_router(stream_api_router)
+app.include_router(r4_verification_api_router)
+app.include_router(r6_recovery_api_router)
+
+_DEFAULT_CORS_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+_cors_env = os.environ.get("SAFARI_CORS_ORIGINS", "").strip()
+_allowed_cors_origins = (
+    [o.strip() for o in _cors_env.split(",") if o.strip()] if _cors_env else _DEFAULT_CORS_ORIGINS
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_allowed_cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 
@@ -154,19 +250,34 @@ def root():
 @app.get("/health", response_model=HealthResponse, tags=["Health"])
 def health_check():
     ensure_predictor_ready()
+    npa_health = get_npa_health()
+    npa_ok_or_disabled = bool(npa_health.get("ready")) or npa_health.get("status") == "disabled"
+    overall_status = "healthy" if npa_ok_or_disabled else "degraded"
     return HealthResponse(
-        status="healthy",
+        status=overall_status,
         service="APP_Fraud_Detection_Service",
         model_name="APP_Fraud_Model_B_Ablated",
         model_version=predictor.model_version,
         features_count=len(predictor.features),
-        ready=True
+        ready=True,
+        models={
+            "APP": {
+                "ready": True,
+                "status": "healthy",
+                "model_name": "APP_Fraud_Model_B_Ablated",
+                "model_version": predictor.model_version,
+                "features_count": len(predictor.features),
+            },
+            "NPA": npa_health,
+        },
     )
 
 
 @app.get("/models", tags=["Registry"])
 def list_models():
     ensure_predictor_ready()
+    npa_health = get_npa_health()
+    npa_ready = bool(npa_health.get("ready"))
     return {
         "models": {
             "APP": {
@@ -188,9 +299,17 @@ def list_models():
                 "endpoint": "/predict/mule"
             },
             "NPA": {
-                "name": "Non-Performing Asset Fraud Detector",
-                "status": "PENDING_TEAMPACKAGE",
-                "endpoint": "/predict/npa"
+                "name": "Non-Performing Asset Credit Risk Detector (Reference)",
+                "status": "ONLINE_REFERENCE" if npa_ready else npa_health.get("status", "UNAVAILABLE").upper(),
+                "active_version": npa_health.get("model_version"),
+                "model_id": npa_health.get("model_id"),
+                "provenance": npa_health.get("provenance", "NON_PRIVATE_REFERENCE"),
+                "calibrated": False,
+                "features_count": 35,
+                "algorithm": "LightGBM Booster (50 trees, 1248 leaves)",
+                "endpoint": "/api/v1/npa/predict",
+                "aliases": ["/predict/npa"],
+                "info_endpoint": "/api/v1/npa/model/info",
             }
         }
     }
@@ -256,10 +375,105 @@ def predict_batch(batch: BatchPredictionRequest):
 
 
 @app.post("/analyze", response_model=AnalyzeResponse, tags=["Analysis"])
-def analyze_transaction(transaction: TransactionInput):
+def analyze_transaction(transaction: AnalyzeRequest):
+    has_txn = getattr(transaction, "amount", None) is not None
+    npa_features = getattr(transaction, "npa_features", None)
+    has_npa = npa_features is not None
+
+    if not has_txn and not has_npa:
+        raise HTTPException(
+            status_code=HTTP_422_STATUS,
+            detail="At least one valid domain payload is required: transaction ('amount') and/or 'npa_features'.",
+        )
+
+    ato_result = {"status": "PENDING_INTEGRATION", "eligible": False, "fraud_probability": None, "weight": 0.0}
+    mule_result = {"status": "PENDING_INTEGRATION", "eligible": False, "fraud_probability": None, "weight": 0.0}
+
+    # --- Applicant-only pathway: evaluate NPA without invoking APP or fabricating transaction features ---
+    if not has_txn and has_npa:
+        corr_id = getattr(transaction, "request_id", None) or getattr(transaction, "transaction_id", None) or "NPA_APPLICANT_ONLY"
+        app_result = {
+            "status": "INSUFFICIENT_DATA",
+            "eligible": False,
+            "fraud_probability": None,
+            "weight": 0.0,
+            "reason": "No payment transaction payload provided; APP not invoked.",
+        }
+        npa_health = get_npa_health()
+        npa_adapter = get_npa_adapter()
+        if npa_adapter is None or not npa_adapter.ready:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail={
+                    "error_code": npa_health.get("error_code", ERR_MODEL_UNAVAILABLE),
+                    "message": npa_health.get("error", "NPA reference model is currently unavailable."),
+                },
+            )
+        try:
+            npa_out = npa_adapter.predict_one(
+                features=npa_features,
+                input_mode=getattr(transaction, "npa_input_mode", "auto") or "auto",
+                threshold=getattr(transaction, "npa_threshold", 0.50) if getattr(transaction, "npa_threshold", None) is not None else 0.50,
+                request_id=corr_id,
+            )
+        except NPAInputValidationError as exc:
+            raise HTTPException(status_code=HTTP_422_STATUS, detail=str(exc))
+        except NPAModelError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail={"error_code": exc.error_code, "message": exc.public_message},
+            )
+
+        npa_result = {
+            "status": "EVALUATED",
+            "eligible": True,
+            "score_type": "UNCALIBRATED_CLASS_WEIGHTED_CREDIT_SCORE",
+            "model_id": npa_out["model_id"],
+            "model_version": npa_out["model_version"],
+            "provenance": npa_out["provenance"],
+            "is_differentially_private": npa_out["is_differentially_private"],
+            "calibrated": npa_out["calibrated"],
+            "raw_score": npa_out["raw_score"],
+            "prediction": npa_out["prediction"],
+            "operating_band": npa_out["operating_band"],
+            "threshold_used": npa_out["threshold_used"],
+            "fraud_probability": None,
+            "weight": 0.0,
+        }
+        return AnalyzeResponse(
+            transaction_id=npa_out["request_id"],
+            overall_risk_score=None,
+            risk_level="NOT_APPLICABLE_TRANSACTION_RISK",
+            primary_fraud_type="NONE",
+            models={
+                "APP": app_result,
+                "ATO": ato_result,
+                "MULE": mule_result,
+                "NPA": npa_result,
+            },
+            recommendation=(
+                "NPA_CREDIT_REVIEW_ONLY: Evaluated by NPA reference credit-risk model "
+                "(uncalibrated class-weighted score); payment APP model was not invoked."
+            ),
+        )
+
+    # --- Transaction-only or combined pathway: evaluate APP via strict TransactionInput ---
     ensure_predictor_ready()
+    if isinstance(transaction, TransactionInput):
+        txn_input = transaction
+    else:
+        txn_fields = {
+            k: v
+            for k, v in transaction.model_dump(exclude_none=True).items()
+            if k in TransactionInput.model_fields
+        }
+        try:
+            txn_input = TransactionInput(**txn_fields)
+        except Exception as exc:
+            raise HTTPException(status_code=HTTP_422_STATUS, detail=f"Invalid transaction payload: {exc}")
+
     try:
-        res = predictor.predict(transaction)
+        res = predictor.predict(txn_input)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=f"Feature validation error: {str(e)}")
     except RuntimeError as e:
@@ -279,9 +493,85 @@ def analyze_transaction(transaction: TransactionInput):
         "weight": 0.85
     }
 
-    ato_result = {"status": "PENDING_INTEGRATION", "eligible": False, "fraud_probability": None, "weight": 0.0}
-    mule_result = {"status": "PENDING_INTEGRATION", "eligible": False, "fraud_probability": None, "weight": 0.0}
-    npa_result = {"status": "INSUFFICIENT_DATA", "eligible": False, "fraud_probability": None, "weight": 0.0}
+    if not has_npa:
+        npa_health = get_npa_health()
+        npa_result = {
+            "status": "INSUFFICIENT_DATA",
+            "eligible": False,
+            "fraud_probability": None,
+            "weight": 0.0,
+            "provenance": npa_health.get("provenance", "NON_PRIVATE_REFERENCE"),
+            "model_version": npa_health.get("model_version"),
+            "reason": "Applicant 35-feature credit payload not provided in transaction-only request.",
+        }
+    else:
+        npa_health = get_npa_health()
+        npa_adapter = get_npa_adapter()
+        if npa_adapter is None or not npa_adapter.ready:
+            npa_result = {
+                "status": "UNAVAILABLE" if npa_health.get("status") != "disabled" else "DISABLED",
+                "eligible": False,
+                "fraud_probability": None,
+                "weight": 0.0,
+                "provenance": "NON_PRIVATE_REFERENCE",
+                "error_code": npa_health.get("error_code", ERR_MODEL_UNAVAILABLE),
+                "error": npa_health.get("error", "NPA reference model is currently unavailable."),
+            }
+        else:
+            try:
+                npa_out = npa_adapter.predict_one(
+                    features=npa_features,
+                    input_mode=getattr(transaction, "npa_input_mode", "auto") or "auto",
+                    threshold=getattr(transaction, "npa_threshold", 0.50) if getattr(transaction, "npa_threshold", None) is not None else 0.50,
+                    request_id=f"{res.transaction_id}_npa",
+                )
+                npa_result = {
+                    "status": "EVALUATED",
+                    "eligible": True,
+                    "score_type": "UNCALIBRATED_CLASS_WEIGHTED_CREDIT_SCORE",
+                    "model_id": npa_out["model_id"],
+                    "model_version": npa_out["model_version"],
+                    "provenance": npa_out["provenance"],
+                    "is_differentially_private": npa_out["is_differentially_private"],
+                    "calibrated": npa_out["calibrated"],
+                    "raw_score": npa_out["raw_score"],
+                    "prediction": npa_out["prediction"],
+                    "operating_band": npa_out["operating_band"],
+                    "threshold_used": npa_out["threshold_used"],
+                    "fraud_probability": None,
+                    "weight": 0.0,
+                }
+            except NPAInputValidationError as exc:
+                npa_result = {
+                    "status": "VALIDATION_ERROR",
+                    "eligible": False,
+                    "fraud_probability": None,
+                    "weight": 0.0,
+                    "provenance": "NON_PRIVATE_REFERENCE",
+                    "error": str(exc),
+                }
+            except NPAModelError as exc:
+                logger.error("Isolated NPA model error inside /analyze for %s (code=%s): %s", res.transaction_id, exc.error_code, exc)
+                npa_result = {
+                    "status": "ERROR",
+                    "eligible": False,
+                    "fraud_probability": None,
+                    "weight": 0.0,
+                    "provenance": "NON_PRIVATE_REFERENCE",
+                    "error_code": exc.error_code,
+                    "error": exc.public_message,
+                }
+            except Exception as exc:
+                logger.error("Isolated NPA failure inside /analyze for %s: %s", res.transaction_id, exc)
+                npa_result = {
+                    "status": "ERROR",
+                    "eligible": False,
+                    "fraud_probability": None,
+                    "weight": 0.0,
+                    "provenance": "NON_PRIVATE_REFERENCE",
+                    "error_code": ERR_MODEL_UNAVAILABLE,
+                    "error": "NPA scoring error isolated; APP evaluation unaffected.",
+                }
 
     recommendation = (
         "IMMEDIATE ACTION: Block transfer and trigger high-priority fraud alert to customer operations."
@@ -373,8 +663,8 @@ def promote_registry_model(req: ModelPromotionRequest):
     if not FL_MODULES_AVAILABLE:
         raise HTTPException(status_code=501, detail="FL modules not mounted in this environment")
     try:
-        reg = get_registry()
         target_enum = ModelPromotionStatus(req.target_status.lower())
+        reg = get_registry()
         updated_meta = reg.promote_model(req.model_version, target_enum)
 
         deployed_now = False
@@ -464,4 +754,6 @@ def rollback_registry_model(req: ModelRollbackRequest):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=False)
+    host = os.environ.get("SAFARI_HOST", "127.0.0.1")
+    port = int(os.environ.get("SAFARI_PORT", "8000"))
+    uvicorn.run("main:app", host=host, port=port, reload=False)

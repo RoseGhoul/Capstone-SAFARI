@@ -1,0 +1,87 @@
+"""SAFARI Recovery Phase R2.1 — Test-Origin Mixed APP/NPA Banking Event Stream Package."""
+
+from .adapters import (
+    APPStreamAdapter,
+    NPAStreamAdapter,
+    NegativeControlBuilder,
+    assign_non_iid_bank_for_app,
+    classify_app_record_partition,
+)
+from .api import stream_router
+from .builder import (
+    DEFAULT_STREAM_DIR,
+    MixedEventStreamService,
+    configure_stream_service,
+    get_stream_service,
+)
+from .contracts import (
+    NPADatasetAuthorizationError,
+    audit_historical_app_fl_feedback,
+    get_npa_dataset_authorization_status,
+    load_app_feature_contract,
+    load_npa_feature_contract,
+    require_npa_dataset_authorization,
+    validate_app_features,
+    validate_npa_features,
+)
+from .label_store import (
+    VERIFIER_PRIVILEGED_TOKEN,
+    VerifierAccessDeniedError,
+    VerifierLabelStore,
+)
+from .schemas import (
+    APP_FEATURE_SCHEMA_VERSION,
+    BANK_IDS,
+    DataProvenance,
+    EventDomain,
+    ExperimentPartitionRole,
+    NPA_FEATURE_SCHEMA_VERSION,
+    PROHIBITED_STREAM_LABEL_KEYS,
+    PaginatedStreamEventsResponse,
+    PartitionRole,
+    STREAM_CONTRACT_VERSION,
+    StreamConfig,
+    StreamPreviewItem,
+    UnifiedEventEnvelope,
+    VerificationStatus,
+    VerifierLabelRecord,
+)
+
+__all__ = [
+    "APP_FEATURE_SCHEMA_VERSION",
+    "APPStreamAdapter",
+    "BANK_IDS",
+    "DEFAULT_STREAM_DIR",
+    "DataProvenance",
+    "EventDomain",
+    "ExperimentPartitionRole",
+    "MixedEventStreamService",
+    "NPADatasetAuthorizationError",
+    "NPAStreamAdapter",
+    "NPA_FEATURE_SCHEMA_VERSION",
+    "NegativeControlBuilder",
+    "PROHIBITED_STREAM_LABEL_KEYS",
+    "PaginatedStreamEventsResponse",
+    "PartitionRole",
+    "STREAM_CONTRACT_VERSION",
+    "StreamConfig",
+    "StreamPreviewItem",
+    "UnifiedEventEnvelope",
+    "VERIFIER_PRIVILEGED_TOKEN",
+    "VerificationStatus",
+    "VerifierAccessDeniedError",
+    "VerifierLabelRecord",
+    "VerifierLabelStore",
+    "assign_non_iid_bank_for_app",
+    "audit_historical_app_fl_feedback",
+    "classify_app_record_partition",
+    "configure_stream_service",
+    "get_npa_dataset_authorization_status",
+    "get_stream_service",
+    "load_app_feature_contract",
+    "load_npa_feature_contract",
+    "require_npa_dataset_authorization",
+    "stream_router",
+    "validate_app_features",
+    "validate_npa_features",
+]

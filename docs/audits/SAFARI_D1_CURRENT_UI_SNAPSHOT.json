@@ -1,0 +1,258 @@
+{
+  "audit_id": "SAFARI_STAGE_D1_AUDIT",
+  "captured_at_utc": "2026-11-20T12:26:00Z",
+  "audit_mode": "READ_ONLY",
+  "screenshot_capture_status": "SCREENSHOT_NOT_CAPTURED (no headless browser/Playwright/Chromium installed in sandbox)",
+  "evidence_basis": {
+    "frontend_source_inspected": true,
+    "backend_source_inspected": true,
+    "live_endpoints_queried_via_isolated_copy_of_existing_db": true,
+    "live_browser_visually_rendered": false,
+    "persistent_db_mutated": false,
+    "registry_mutated": false
+  },
+  "current_persistent_soc_db": {
+    "path": "serving/soc_data/safari_soc_demo.db",
+    "exists": true,
+    "row_counts": {
+      "soc_events": 21,
+      "soc_alerts": 15,
+      "soc_cases": 4,
+      "soc_case_notes": 5,
+      "soc_status_history": 29,
+      "soc_analyst_feedback": 2,
+      "soc_demo_history": 26
+    },
+    "last_demo_actions": [
+      { "action_type": "SEED", "timestamp": "2026-11-20T12:12:34Z", "events_created": 20, "alerts_created": 14, "cases_created": 4 },
+      { "action_type": "REPLAY", "scenario_key": "suspicious_app_transfer", "timestamp": "2026-11-20T12:12:53Z", "event_id": "EVT-EB7F04805B", "alert_id": "ALT-8855A2C6" }
+    ]
+  },
+  "pages": [
+    {
+      "name": "Overview",
+      "route": "/",
+      "component": "OverviewPage",
+      "file": "frontend/src/pages/OverviewPage.tsx",
+      "api_endpoints": ["GET /api/v1/soc/overview", "POST /api/v1/soc/demo/seed"],
+      "visible_kpis": {
+        "total_analyzed_events": 21,
+        "live_api_evaluated_events": 13,
+        "synthetic_demo_events": 8,
+        "total_generated_alerts": 15,
+        "open_alerts": 13,
+        "high_critical_alerts": 12,
+        "active_investigations": 2,
+        "resolved_cases": 2,
+        "model_availability": "1/4 (Live: 1, Demo: 1, Pending: 2)"
+      },
+      "charts": [
+        { "title": "Event & Alert Volume Over Time", "source": "SQLite (daily buckets for window=all)", "current_points": [{ "bucket": "2026-11-19", "events": 6 }, { "bucket": "2026-11-20", "events": 15 }] },
+        { "title": "Severity Distribution", "source": "SQLite", "current_values": { "CRITICAL": 5, "HIGH": 7, "MEDIUM": 3, "LOW": 0, "INFORMATIONAL": 0 } },
+        { "title": "Events & Alerts by Model", "source": "SQLite", "current_values": { "APP": { "events": 13, "alerts": 7 }, "NPA": { "events": 3, "alerts": 3 }, "ATO": { "events": 2, "alerts": 2 }, "MULE": { "events": 2, "alerts": 2 }, "SYSTEM": { "events": 1, "alerts": 1 } } },
+        { "title": "Investigation Status", "source": "SQLite", "current_values": { "NEW": 11, "INVESTIGATING": 1, "ESCALATED": 1, "RESOLVED": 0, "FALSE_POSITIVE": 2 } },
+        { "title": "Simulated Bank Distribution", "source": "SQLite", "current_values": { "client_1": { "events": 6, "alerts": 3 }, "client_2": { "events": 7, "alerts": 5 }, "client_3": { "events": 7, "alerts": 6 }, "UNASSIGNED": { "events": 1, "alerts": 1 } } }
+      ],
+      "supported_actions": ["filter_window", "filter_model", "filter_severity", "filter_status", "filter_bank", "manual_refresh", "seed_synthetic_demo", "navigate_to_alert_detail"],
+      "real_time_updates": false
+    },
+    {
+      "name": "Alert Center",
+      "route": "/alerts",
+      "component": "AlertCenterPage",
+      "file": "frontend/src/pages/AlertCenterPage.tsx",
+      "api_endpoints": ["GET /api/v1/soc/alerts", "GET /api/v1/soc/alerts/{alert_id}", "POST /api/v1/soc/cases", "PATCH /api/v1/soc/alerts/{alert_id}"],
+      "current_alert_counts_by_model_and_severity": {
+        "APP_CRITICAL": 5,
+        "APP_MEDIUM": 2,
+        "NPA_HIGH": 3,
+        "ATO_HIGH": 2,
+        "MULE_HIGH": 2,
+        "SYSTEM_MEDIUM": 1
+      },
+      "supported_actions": ["search", "filter_model", "filter_severity", "filter_status", "sort", "paginate", "inspect_detail", "begin_investigation", "escalate", "mark_false_positive", "resolve"],
+      "persists_to_sqlite": true
+    },
+    {
+      "name": "Investigations",
+      "route": "/investigations",
+      "component": "InvestigationsPage",
+      "file": "frontend/src/pages/InvestigationsPage.tsx",
+      "api_endpoints": ["GET /api/v1/soc/cases", "GET /api/v1/soc/cases/{case_id}", "PATCH /api/v1/soc/cases/{case_id}", "POST /api/v1/soc/cases/{case_id}/notes"],
+      "current_case_count": 4,
+      "supported_actions": ["filter_case_status", "select_case", "assign_analyst", "update_status", "set_disposition", "escalate", "resolve", "mark_false_positive", "add_note"],
+      "sends_feedback_to_app_fl": false,
+      "persists_to_sqlite": true
+    },
+    {
+      "name": "Model Monitoring",
+      "route": "/models",
+      "component": "ModelMonitoringPage",
+      "file": "frontend/src/pages/ModelMonitoringPage.tsx",
+      "api_endpoints": ["GET /api/v1/soc/models"],
+      "displayed_models": ["APP", "NPA", "ATO", "MULE"],
+      "supported_actions": ["manual_refresh"],
+      "renders_historical_metrics_as_raw_json": true
+    },
+    {
+      "name": "Prediction Workbench",
+      "route": "/workbench",
+      "component": "WorkbenchPage",
+      "file": "frontend/src/pages/WorkbenchPage.tsx",
+      "api_endpoints": ["GET /api/v1/soc/workbench/presets", "POST /api/v1/soc/workbench/app", "POST /api/v1/soc/workbench/npa-demo"],
+      "tabs": ["APP (Live Local Inference)", "NPA (Synthetic Demo Adapter)", "ATO (Pending Integration)", "MULE (Pending Integration)"],
+      "app_live_model_invoked": "APP_B_v1",
+      "app_explainability": "RULE_BASED_BEHAVIORAL_DRIVERS_NOT_SHAP",
+      "npa_mode": "SYNTHETIC_DEMONSTRATION_ONLY",
+      "ato_mule_mode": "PENDING_INTEGRATION_SCHEMA_PREVIEW_ONLY"
+    },
+    {
+      "name": "FL & Governance",
+      "route": "/governance",
+      "component": "GovernancePage",
+      "file": "frontend/src/pages/GovernancePage.tsx",
+      "api_endpoints": ["GET /api/v1/soc/governance"],
+      "read_only": true,
+      "can_trigger_fl_training": false,
+      "can_promote_or_rollback_models": false,
+      "npa_actual_dp_spend": 0.0,
+      "npa_projected_run1_epsilon_add_remove": 4.0,
+      "npa_projected_run1_epsilon_replacement": 8.572739
+    },
+    {
+      "name": "Settings / Demo Controls",
+      "route": "/demo",
+      "component": "DemoControlsPage",
+      "file": "frontend/src/pages/DemoControlsPage.tsx",
+      "api_endpoints": ["GET /api/v1/soc/demo/scenarios", "GET /api/v1/soc/demo/history", "POST /api/v1/soc/demo/seed", "POST /api/v1/soc/demo/replay", "POST /api/v1/soc/demo/reset"],
+      "scenario_count": 8,
+      "seed_event_count": 20,
+      "deterministic_seed": 42,
+      "supported_actions": ["seed_full_dataset", "replay_single_scenario", "bounded_8_scenario_playback", "reset_isolated_soc_db"]
+    }
+  ],
+  "representative_synthetic_records": {
+    "sample_app_alert": {
+      "alert_id": "ALT-8855A2C6",
+      "event_id": "EVT-EB7F04805B",
+      "source_model": "APP",
+      "severity": "CRITICAL",
+      "model_score": 1.0,
+      "status": "NEW",
+      "bank_id": "client_2",
+      "policy_id": "APP_VERIFIED_STRICT_01_FPR_POLICY",
+      "demo_mode": true
+    },
+    "sample_unintegrated_mule_alert": {
+      "alert_id": "ALT-3DC23C8E",
+      "event_id": "EVT-15C3AE10B7",
+      "source_model": "MULE",
+      "severity": "HIGH",
+      "model_score": null,
+      "status": "NEW",
+      "bank_id": "client_3",
+      "policy_id": "DEMO_MULE_PREVIEW_POLICY_v1",
+      "demo_mode": true
+    },
+    "sample_live_app_workbench_response": {
+      "live_api_invoked": true,
+      "model_version": "APP_B_v1",
+      "fraud_score": 1.0,
+      "risk_level": "CRITICAL_FRAUD",
+      "decision": "BLOCK_IMMEDIATE",
+      "explainability_status": "RULE_BASED_BEHAVIORAL_DRIVERS_NOT_SHAP",
+      "driver_count": 8
+    },
+    "sample_synthetic_npa_workbench_response": {
+      "banner": "SYNTHETIC DEMONSTRATION — NOT REAL NPA MODEL INFERENCE",
+      "model_version": "NPA_SYNTHETIC_DEMO_ADAPTER_v1",
+      "provenance": "SYNTHETIC_DEMONSTRATION_ONLY",
+      "raw_score": 0.8759,
+      "operating_band": "HIGH_RISK_SYNTHETIC_DEMO",
+      "calibrated": false
+    }
+  },
+  "app_model_registry_status": {
+    "baseline_version": "APP_B_v1",
+    "deployed_inference_version": "APP_B_v1",
+    "active_fl_version": "APP_FL_v1",
+    "total_registered_versions": 14,
+    "promotion_verification_audit": {
+      "APP_FL_v1": {
+        "promotion_eligible": false,
+        "blocker": "Threshold mismatch: strict_01_fpr (0.998786) != calibrated_strict_01_fpr (0.99731573); non-DP (dp_metadata=null)"
+      },
+      "APP_FL_v2_to_v4": {
+        "promotion_eligible": false,
+        "blocker": "Same threshold mismatch between baseline and calibrated strict_01_fpr; non-DP"
+      },
+      "APP_FL_v11": {
+        "promotion_eligible": true,
+        "dp_classification": "RECORD_LEVEL_DP",
+        "cumulative_epsilon": 1.693718,
+        "num_trees": 4,
+        "val_roc_auc": 0.99792,
+        "val_pr_auc": 0.95909,
+        "prediction_max_abs_diff": 0.0
+      },
+      "APP_FL_v12": {
+        "promotion_eligible": true,
+        "dp_classification": "RECORD_LEVEL_DP",
+        "cumulative_epsilon": 2.4843,
+        "num_trees": 4,
+        "val_roc_auc": 0.997917,
+        "val_pr_auc": 0.95909,
+        "prediction_max_abs_diff": 0.0
+      }
+    }
+  },
+  "feedback_and_weekly_fl_status": {
+    "soc_feedback_reaches_app_fl": false,
+    "soc_ui_calls_legacy_feedback_endpoint": false,
+    "existing_app_client_feedback_dbs": {
+      "client_1": { "total": 131, "confirmed": 121, "uncertain": 10, "used_in_fl_round_2": 121, "untrained_confirmed": 0 },
+      "client_2": { "total": 130, "confirmed": 120, "uncertain": 10, "used_in_fl_round_2": 120, "untrained_confirmed": 0 },
+      "client_3": { "total": 130, "confirmed": 120, "uncertain": 10, "used_in_fl_round_2": 120, "untrained_confirmed": 0 }
+    },
+    "weekly_scheduler_implemented": false,
+    "fl_lab_ui_implemented": false,
+    "reusable_app_fl_modules": [
+      "app_fl/client/feedback_loader.py",
+      "app_fl/client/local_trainer.py",
+      "app_fl/client/app_fl_client.py",
+      "app_fl/server/strategy.py",
+      "app_fl/server/validation.py",
+      "app_fl/server/model_registry.py",
+      "app_fl/orchestrator.py",
+      "serving/predictor.py"
+    ],
+    "critical_integration_gaps": [
+      "SOC stores feedback in serving/soc_data/safari_soc_demo.db without 39-feature snapshots; app_fl requires all 39 features in per-site feedback.db",
+      "LocalDatasetBuilder filters feedback rows by step <= max_train_step (550), which would drop live post-step-550 SOC events unless adjusted for incremental feedback rounds",
+      "No weekly scheduler or background FL job state machine exists",
+      "APP_FL_v1 fails Stage 2A threshold-consistency promotion gate (APP_FL_v11/v12 pass)",
+      "SOC Overview counts unintegrated ATO/Mule preview events inside operational KPIs"
+    ]
+  },
+  "key_evidence_references": [
+    "frontend/src/App.tsx",
+    "frontend/src/pages/OverviewPage.tsx",
+    "frontend/src/pages/AlertCenterPage.tsx",
+    "frontend/src/pages/InvestigationsPage.tsx",
+    "frontend/src/pages/ModelMonitoringPage.tsx",
+    "frontend/src/pages/WorkbenchPage.tsx",
+    "frontend/src/pages/GovernancePage.tsx",
+    "frontend/src/pages/DemoControlsPage.tsx",
+    "serving/main.py",
+    "serving/predictor.py",
+    "serving/soc/router.py",
+    "serving/soc/database.py",
+    "serving/soc/demo_generator.py",
+    "models/app/registry_index.json",
+    "app_fl/client/feedback_loader.py",
+    "app_fl/client/local_trainer.py",
+    "app_fl/orchestrator.py",
+    "app_fl/server/model_registry.py",
+    "app_fl/server/validation.py"
+  ]
+}

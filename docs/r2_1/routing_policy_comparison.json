@@ -1,0 +1,500 @@
+{
+  "phase": "SAFARI Phase R2.1",
+  "empirical_bounded_training_check": {
+    "source_split": "AgentDS training tables ONLY (transactions_train.csv, customer_panel_train.csv); held-out test untouched",
+    "non_transfer_payment_sample_n": 100,
+    "non_transfer_strict_past_feature_count_min_median_max": [
+      15,
+      15.0,
+      15
+    ],
+    "non_transfer_with_paysim_coldstart_min_median_max": [
+      15,
+      15.0,
+      15
+    ],
+    "transfer_like_sample_n": 100,
+    "transfer_like_strict_past_feature_count_min_median_max": [
+      22,
+      23.0,
+      23
+    ],
+    "transfer_like_with_paysim_coldstart_min_median_max": [
+      23,
+      23.0,
+      23
+    ],
+    "credit_risk_sample_n": 100,
+    "credit_risk_feature_count_min_median_max": [
+      2,
+      2.0,
+      2
+    ]
+  },
+  "post_engineering_coverage_summary": {
+    "payment_transaction_non_transfer": {
+      "APP": {
+        "total_features": 39,
+        "classification_counts": {
+          "SEMANTICALLY_INCOMPATIBLE": 5,
+          "DIRECT": 2,
+          "MISSING": 16,
+          "VALIDLY_DERIVABLE": 4,
+          "DERIVABLE_WITH_HISTORY": 9,
+          "LEAKAGE_RISK": 3
+        },
+        "direct_coverage_count": 2,
+        "direct_coverage_pct": 5.13,
+        "post_engineering_coverage_count": 15,
+        "post_engineering_coverage_pct": 38.46,
+        "mandatory_features_satisfied": "1/5",
+        "mandatory_coverage_pct": 20.0,
+        "genuinely_missing_count": 16,
+        "semantically_incompatible_count": 5,
+        "requires_history_count": 9,
+        "leakage_risk_count": 3,
+        "shap_weighted_coverage": "UNAVAILABLE (metrics_report.md only logs Top-15 of 39 on 1,000-row test sample)",
+        "informational_booster_gain_weighted_coverage_pct": 9.87,
+        "informational_booster_split_weighted_coverage_pct": 40.83
+      },
+      "NPA": {
+        "domain_applicable": false,
+        "coverage_pct": 0.0
+      }
+    },
+    "transfer_like_transaction_with_dst_account": {
+      "APP_strict": {
+        "total_features": 39,
+        "classification_counts": {
+          "SEMANTICALLY_INCOMPATIBLE": 5,
+          "DIRECT": 2,
+          "MISSING": 8,
+          "VALIDLY_DERIVABLE": 5,
+          "DERIVABLE_WITH_HISTORY": 16,
+          "LEAKAGE_RISK": 3
+        },
+        "direct_coverage_count": 2,
+        "direct_coverage_pct": 5.13,
+        "post_engineering_coverage_count": 23,
+        "post_engineering_coverage_pct": 58.97,
+        "mandatory_features_satisfied": "1/5",
+        "mandatory_coverage_pct": 20.0,
+        "genuinely_missing_count": 8,
+        "semantically_incompatible_count": 5,
+        "requires_history_count": 16,
+        "leakage_risk_count": 3,
+        "shap_weighted_coverage": "UNAVAILABLE (metrics_report.md only logs Top-15 of 39 on 1,000-row test sample)",
+        "informational_booster_gain_weighted_coverage_pct": 60.35,
+        "informational_booster_split_weighted_coverage_pct": 50.83
+      },
+      "APP_generous_upper_bound_if_type_mapped_to_TRANSFER": {
+        "total_features": 39,
+        "classification_counts": {
+          "VALIDLY_DERIVABLE": 6,
+          "DIRECT": 2,
+          "MISSING": 8,
+          "DERIVABLE_WITH_HISTORY": 16,
+          "LEAKAGE_RISK": 3,
+          "SEMANTICALLY_INCOMPATIBLE": 4
+        },
+        "direct_coverage_count": 2,
+        "direct_coverage_pct": 5.13,
+        "post_engineering_coverage_count": 24,
+        "post_engineering_coverage_pct": 61.54,
+        "mandatory_features_satisfied": "2/5",
+        "mandatory_coverage_pct": 40.0,
+        "genuinely_missing_count": 8,
+        "semantically_incompatible_count": 4,
+        "requires_history_count": 16,
+        "leakage_risk_count": 3,
+        "shap_weighted_coverage": "UNAVAILABLE (metrics_report.md only logs Top-15 of 39 on 1,000-row test sample)",
+        "informational_booster_gain_weighted_coverage_pct": 60.35,
+        "informational_booster_split_weighted_coverage_pct": 52.5
+      },
+      "NPA": {
+        "domain_applicable": false,
+        "coverage_pct": 0.0
+      }
+    },
+    "credit_risk_observation": {
+      "APP": {
+        "domain_applicable": false,
+        "coverage_pct": 0.0
+      },
+      "NPA": {
+        "total_features": 35,
+        "classification_counts": {
+          "SEMANTICALLY_INCOMPATIBLE": 5,
+          "MISSING": 28,
+          "DIRECT": 2
+        },
+        "direct_coverage_count": 2,
+        "direct_coverage_pct": 5.71,
+        "post_engineering_coverage_count": 2,
+        "post_engineering_coverage_pct": 5.71,
+        "mandatory_features_satisfied": "2/5",
+        "mandatory_coverage_pct": 40.0,
+        "genuinely_missing_count": 28,
+        "semantically_incompatible_count": 5,
+        "requires_history_count": 0,
+        "leakage_risk_count": 0,
+        "shap_weighted_coverage": "UNAVAILABLE (no saved SHAP artifacts for NPA_REF_LGBM_50; Phase B CSV is version-mismatched)",
+        "informational_booster_gain_weighted_coverage_pct": 6.55,
+        "informational_booster_split_weighted_coverage_pct": 7.93
+      }
+    },
+    "composite_customer_context": {
+      "APP_non_transfer": {
+        "total_features": 39,
+        "classification_counts": {
+          "SEMANTICALLY_INCOMPATIBLE": 5,
+          "DIRECT": 2,
+          "MISSING": 16,
+          "VALIDLY_DERIVABLE": 4,
+          "DERIVABLE_WITH_HISTORY": 9,
+          "LEAKAGE_RISK": 3
+        },
+        "direct_coverage_count": 2,
+        "direct_coverage_pct": 5.13,
+        "post_engineering_coverage_count": 15,
+        "post_engineering_coverage_pct": 38.46,
+        "mandatory_features_satisfied": "1/5",
+        "mandatory_coverage_pct": 20.0,
+        "genuinely_missing_count": 16,
+        "semantically_incompatible_count": 5,
+        "requires_history_count": 9,
+        "leakage_risk_count": 3,
+        "shap_weighted_coverage": "UNAVAILABLE (metrics_report.md only logs Top-15 of 39 on 1,000-row test sample)",
+        "informational_booster_gain_weighted_coverage_pct": 9.87,
+        "informational_booster_split_weighted_coverage_pct": 40.83
+      },
+      "APP_transfer_like": {
+        "total_features": 39,
+        "classification_counts": {
+          "SEMANTICALLY_INCOMPATIBLE": 5,
+          "DIRECT": 2,
+          "MISSING": 8,
+          "VALIDLY_DERIVABLE": 5,
+          "DERIVABLE_WITH_HISTORY": 16,
+          "LEAKAGE_RISK": 3
+        },
+        "direct_coverage_count": 2,
+        "direct_coverage_pct": 5.13,
+        "post_engineering_coverage_count": 23,
+        "post_engineering_coverage_pct": 58.97,
+        "mandatory_features_satisfied": "1/5",
+        "mandatory_coverage_pct": 20.0,
+        "genuinely_missing_count": 8,
+        "semantically_incompatible_count": 5,
+        "requires_history_count": 16,
+        "leakage_risk_count": 3,
+        "shap_weighted_coverage": "UNAVAILABLE (metrics_report.md only logs Top-15 of 39 on 1,000-row test sample)",
+        "informational_booster_gain_weighted_coverage_pct": 60.35,
+        "informational_booster_split_weighted_coverage_pct": 50.83
+      },
+      "NPA": {
+        "total_features": 35,
+        "classification_counts": {
+          "SEMANTICALLY_INCOMPATIBLE": 5,
+          "MISSING": 28,
+          "DIRECT": 2
+        },
+        "direct_coverage_count": 2,
+        "direct_coverage_pct": 5.71,
+        "post_engineering_coverage_count": 2,
+        "post_engineering_coverage_pct": 5.71,
+        "mandatory_features_satisfied": "2/5",
+        "mandatory_coverage_pct": 40.0,
+        "genuinely_missing_count": 28,
+        "semantically_incompatible_count": 5,
+        "requires_history_count": 0,
+        "leakage_risk_count": 0,
+        "shap_weighted_coverage": "UNAVAILABLE (no saved SHAP artifacts for NPA_REF_LGBM_50; Phase B CSV is version-mismatched)",
+        "informational_booster_gain_weighted_coverage_pct": 6.55,
+        "informational_booster_split_weighted_coverage_pct": 7.93
+      }
+    }
+  },
+  "policy_evaluations": [
+    {
+      "scenario": "AgentDS_PAYMENT_TRANSACTION_non_transfer",
+      "relevant_models_post_engineering_coverage": {
+        "APP": 0.3846
+      },
+      "max_relevant_coverage": 0.3846,
+      "dynamic_relative_threshold_080": 0.3077,
+      "Policy_A_absolute_080": {
+        "shortlisted_models": [],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "APP"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "assessment": "Safely blocks all incompatible AgentDS records; may be overly rigid once domain-valid sparse models exist if threshold is uncalibrated."
+      },
+      "Policy_B_relative_080_max": {
+        "shortlisted_models": [
+          "APP"
+        ],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "APP"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "critical_flaw": "Single-model tautology: whenever only one domain model is relevant and coverage > 0, c >= 0.80*c is ALWAYS TRUE (even for NPA at 5.71% coverage!). On multi-domain composites, cross-domain max_cov can falsely suppress a valid secondary domain model."
+      },
+      "Policy_C_relative_plus_full_eligibility_gate": {
+        "diagnostic_shortlist_non_executing": [
+          "APP"
+        ],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "APP"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "per_model_eligibility_reasons": {
+          "APP": "Ineligible: 38.46% post-eng coverage (9.87% booster gain), missing mandatory cop_result, type, balance_change_ratio, transfer_percentage_of_balance; FraudLabel != APP scam.",
+          "NPA": "DOMAIN_MISMATCH (ordinary payment never routes to NPA)."
+        },
+        "composite_independence_rule": "Evaluates each risk domain independently; relative threshold applies ONLY intra-domain among competing candidate models for the same task."
+      }
+    },
+    {
+      "scenario": "AgentDS_TRANSFER_LIKE_TRANSACTION_with_DstAccount",
+      "relevant_models_post_engineering_coverage": {
+        "APP": 0.5897
+      },
+      "max_relevant_coverage": 0.5897,
+      "dynamic_relative_threshold_080": 0.4718,
+      "Policy_A_absolute_080": {
+        "shortlisted_models": [],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "APP"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "assessment": "Safely blocks all incompatible AgentDS records; may be overly rigid once domain-valid sparse models exist if threshold is uncalibrated."
+      },
+      "Policy_B_relative_080_max": {
+        "shortlisted_models": [
+          "APP"
+        ],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "APP"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "critical_flaw": "Single-model tautology: whenever only one domain model is relevant and coverage > 0, c >= 0.80*c is ALWAYS TRUE (even for NPA at 5.71% coverage!). On multi-domain composites, cross-domain max_cov can falsely suppress a valid secondary domain model."
+      },
+      "Policy_C_relative_plus_full_eligibility_gate": {
+        "diagnostic_shortlist_non_executing": [
+          "APP"
+        ],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "APP"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "per_model_eligibility_reasons": {
+          "APP": "Ineligible: 58.97% strict (61.54% generous) post-eng coverage (60.34% booster gain), missing mandatory cop_result, balance_change_ratio (39.37% gain), transfer_percentage_of_balance (#1 SHAP); FraudLabel != APP scam.",
+          "NPA": "DOMAIN_MISMATCH."
+        },
+        "composite_independence_rule": "Evaluates each risk domain independently; relative threshold applies ONLY intra-domain among competing candidate models for the same task."
+      }
+    },
+    {
+      "scenario": "AgentDS_CREDIT_RISK_OBSERVATION",
+      "relevant_models_post_engineering_coverage": {
+        "NPA": 0.0571
+      },
+      "max_relevant_coverage": 0.0571,
+      "dynamic_relative_threshold_080": 0.0457,
+      "Policy_A_absolute_080": {
+        "shortlisted_models": [],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "NPA"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "assessment": "Safely blocks all incompatible AgentDS records; may be overly rigid once domain-valid sparse models exist if threshold is uncalibrated."
+      },
+      "Policy_B_relative_080_max": {
+        "shortlisted_models": [
+          "NPA"
+        ],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "NPA"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "critical_flaw": "Single-model tautology: whenever only one domain model is relevant and coverage > 0, c >= 0.80*c is ALWAYS TRUE (even for NPA at 5.71% coverage!). On multi-domain composites, cross-domain max_cov can falsely suppress a valid secondary domain model."
+      },
+      "Policy_C_relative_plus_full_eligibility_gate": {
+        "diagnostic_shortlist_non_executing": [
+          "NPA"
+        ],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "NPA"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "per_model_eligibility_reasons": {
+          "APP": "DOMAIN_MISMATCH.",
+          "NPA": "Ineligible: 5.71% post-eng coverage (6.55% booster gain), missing mandatory EXT_SOURCE_2, AMT_CREDIT, AMT_ANNUITY; Cash-loan vs Credit-card mismatch; plus Home Credit RESTRICTED."
+        },
+        "composite_independence_rule": "Evaluates each risk domain independently; relative threshold applies ONLY intra-domain among competing candidate models for the same task."
+      }
+    },
+    {
+      "scenario": "AgentDS_COMPOSITE_CUSTOMER_CONTEXT",
+      "relevant_models_post_engineering_coverage": {
+        "APP": 0.3846,
+        "NPA": 0.0571
+      },
+      "max_relevant_coverage": 0.3846,
+      "dynamic_relative_threshold_080": 0.3077,
+      "Policy_A_absolute_080": {
+        "shortlisted_models": [],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "APP",
+          "NPA"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "assessment": "Safely blocks all incompatible AgentDS records; may be overly rigid once domain-valid sparse models exist if threshold is uncalibrated."
+      },
+      "Policy_B_relative_080_max": {
+        "shortlisted_models": [
+          "APP"
+        ],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "APP",
+          "NPA"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "critical_flaw": "Single-model tautology: whenever only one domain model is relevant and coverage > 0, c >= 0.80*c is ALWAYS TRUE (even for NPA at 5.71% coverage!). On multi-domain composites, cross-domain max_cov can falsely suppress a valid secondary domain model."
+      },
+      "Policy_C_relative_plus_full_eligibility_gate": {
+        "diagnostic_shortlist_non_executing": [
+          "APP"
+        ],
+        "genuinely_eligible_for_inference": [],
+        "models_requiring_enrichment_or_adaptation": [
+          "APP",
+          "NPA"
+        ],
+        "models_unable_to_predict": [
+          "APP",
+          "NPA"
+        ],
+        "left_without_valid_inference": true,
+        "per_model_eligibility_reasons": {
+          "APP": "Ineligible: 38.46% coverage, missing mandatory APP features & label mismatch.",
+          "NPA": "Ineligible: 5.71% coverage, missing mandatory NPA features, product mismatch & RESTRICTED."
+        },
+        "composite_independence_rule": "Both domains evaluated independently without cross-domain suppression; both abstain cleanly."
+      }
+    },
+    {
+      "scenario": "Hypothetical_Future_Composite_Suppression_Stress_Test_(APP=100%_vs_Adapted_NPA=75%)",
+      "relevant_models_post_engineering_coverage": {
+        "APP": 1.0,
+        "NPA": 0.75
+      },
+      "max_relevant_coverage": 1.0,
+      "dynamic_relative_threshold_080": 0.8,
+      "Policy_A_absolute_080": {
+        "shortlisted_models": [
+          "APP"
+        ],
+        "genuinely_eligible_for_inference": [
+          "APP"
+        ],
+        "models_requiring_enrichment_or_adaptation": [
+          "NPA"
+        ],
+        "models_unable_to_predict": [
+          "NPA"
+        ],
+        "left_without_valid_inference": false,
+        "assessment": "Safely blocks all incompatible AgentDS records; may be overly rigid once domain-valid sparse models exist if threshold is uncalibrated."
+      },
+      "Policy_B_relative_080_max": {
+        "shortlisted_models": [
+          "APP"
+        ],
+        "genuinely_eligible_for_inference": [
+          "APP"
+        ],
+        "models_requiring_enrichment_or_adaptation": [],
+        "models_unable_to_predict": [],
+        "left_without_valid_inference": false,
+        "critical_flaw": "Single-model tautology: whenever only one domain model is relevant and coverage > 0, c >= 0.80*c is ALWAYS TRUE (even for NPA at 5.71% coverage!). On multi-domain composites, cross-domain max_cov can falsely suppress a valid secondary domain model."
+      },
+      "Policy_C_relative_plus_full_eligibility_gate": {
+        "diagnostic_shortlist_non_executing": [
+          "APP"
+        ],
+        "genuinely_eligible_for_inference": [
+          "APP",
+          "NPA"
+        ],
+        "models_requiring_enrichment_or_adaptation": [],
+        "models_unable_to_predict": [],
+        "left_without_valid_inference": false,
+        "per_model_eligibility_reasons": {
+          "APP": "Eligible (100% coverage, all mandatory met, authorized).",
+          "NPA": "Eligible under domain-independent Policy C (75% valid coverage for an adapted model whose mandatory fields pass), whereas naive cross-domain Policy B (0.80 * 1.00 = 0.80) would WRONGLY suppress NPA!"
+        },
+        "composite_independence_rule": "Proves relative_threshold = 0.80 * max_cov MUST NEVER be applied across independent risk domains; use intra-domain model selection only."
+      }
+    }
+  ],
+  "recommended_policy": "Policy_C_domain_independent_eligibility_with_intra_domain_candidate_selection",
+  "rationale": "Policy A is safe for frozen models but lacks multi-candidate selection once AgentDS-native models are registered. Policy B is mathematically unsound as an execution or standalone shortlist gate because a single relevant model always satisfies c >= 0.80*c (shortlisting NPA at 5.71% coverage!) and cross-domain max_cov suppresses valid secondary models on composite customer events. Policy C enforces domain independence, mandatory features, leakage-free valid construction, calibrated coverage/importance gates, and governance authorization\u2014using relative comparison ONLY intra-domain to pick the best compatible model candidate per risk domain."
+}

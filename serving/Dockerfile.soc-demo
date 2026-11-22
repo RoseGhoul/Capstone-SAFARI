@@ -1,0 +1,46 @@
+# Demo-Only Dockerfile for SAFARI Stage D1 SOC Dashboard Backend
+# STRICT DATA-RIGHTS ISOLATION:
+# - Does NOT copy npa_model/ or any Home Credit-derived models/preprocessors.
+# - Sets NPA_ENABLED=false and SAFARI_SOC_DEMO_ONLY=true so NPA uses only
+#   the synthetic demonstration adapter in the SOC MVP.
+# - Never packages protected applicant partitions, PHASE_B_TEST, signing keys,
+#   authorization receipts, or protected DP privacy ledgers.
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    MODEL_DIR="/app/model" \
+    NPA_ENABLED="false" \
+    SAFARI_SOC_DEMO_ONLY="true" \
+    SAFARI_SOC_DB_PATH="/app/soc_data/safari_soc_demo.db" \
+    SAFARI_CORS_ORIGINS="http://localhost:5173,http://127.0.0.1:5173"
+
+WORKDIR /app
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends libgomp1 && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Copy backend code, SOC package, and APP baseline only (NO Home Credit NPA artifacts)
+COPY schema.py predictor.py main.py npa_adapter.py npa_schema.py npa_router.py ./
+COPY soc/ ./soc/
+COPY model/ ./model/
+
+RUN mkdir -p /app/soc_data && \
+    addgroup --system appgroup && \
+    adduser --system --ingroup appgroup --no-create-home appuser && \
+    chown -R appuser:appgroup /app && \
+    chmod -R a-w /app/model
+
+USER appuser
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=20s --timeout=5s --start-period=5s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')" || exit 1
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

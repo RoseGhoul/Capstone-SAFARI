@@ -1,0 +1,1410 @@
+{
+  "graph_name": "NPA_FEATURE_DEPENDENCIES",
+  "model_id": "NPA",
+  "model_version": "NPA_REF_LGBM_50_v1",
+  "metadata": {
+    "provenance": "NON_PRIVATE_REFERENCE",
+    "trees": 50,
+    "total_splits": 1198,
+    "active_features_used_in_trees": 35,
+    "unused_features_in_trees": [],
+    "loan_scope": "Cash loans ONLY (NAME_CONTRACT_TYPE == 'Cash loans'; Revolving loans explicitly dropped at npa_fl/common/data.py:361)",
+    "training_missing_values_after_preprocessor": 0,
+    "governance_restriction": "Home Credit reuse authorization unresolved; inference disabled on AgentDS"
+  },
+  "nodes": {
+    "raw_inputs": [
+      {
+        "id": "raw::application_train.EXT_SOURCE_2",
+        "type": "RAW_SOURCE",
+        "name": "application_train.EXT_SOURCE_2"
+      },
+      {
+        "id": "raw::application_train.EXT_SOURCE_3",
+        "type": "RAW_SOURCE",
+        "name": "application_train.EXT_SOURCE_3"
+      },
+      {
+        "id": "raw::application_train.DAYS_BIRTH",
+        "type": "RAW_SOURCE",
+        "name": "application_train.DAYS_BIRTH"
+      },
+      {
+        "id": "raw::application_train.DAYS_EMPLOYED",
+        "type": "RAW_SOURCE",
+        "name": "application_train.DAYS_EMPLOYED"
+      },
+      {
+        "id": "raw::application_train.DAYS_REGISTRATION",
+        "type": "RAW_SOURCE",
+        "name": "application_train.DAYS_REGISTRATION"
+      },
+      {
+        "id": "raw::application_train.DAYS_LAST_PHONE_CHANGE",
+        "type": "RAW_SOURCE",
+        "name": "application_train.DAYS_LAST_PHONE_CHANGE"
+      },
+      {
+        "id": "raw::application_train.AMT_CREDIT",
+        "type": "RAW_SOURCE",
+        "name": "application_train.AMT_CREDIT"
+      },
+      {
+        "id": "raw::application_train.AMT_ANNUITY",
+        "type": "RAW_SOURCE",
+        "name": "application_train.AMT_ANNUITY"
+      },
+      {
+        "id": "raw::application_train.AMT_GOODS_PRICE",
+        "type": "RAW_SOURCE",
+        "name": "application_train.AMT_GOODS_PRICE"
+      },
+      {
+        "id": "raw::application_train.AMT_INCOME_TOTAL",
+        "type": "RAW_SOURCE",
+        "name": "application_train.AMT_INCOME_TOTAL"
+      },
+      {
+        "id": "raw::bureau.SK_ID_CURR",
+        "type": "RAW_SOURCE",
+        "name": "bureau.SK_ID_CURR"
+      },
+      {
+        "id": "raw::bureau.DAYS_CREDIT",
+        "type": "RAW_SOURCE",
+        "name": "bureau.DAYS_CREDIT"
+      },
+      {
+        "id": "raw::bureau.AMT_CREDIT_SUM_DEBT",
+        "type": "RAW_SOURCE",
+        "name": "bureau.AMT_CREDIT_SUM_DEBT"
+      },
+      {
+        "id": "raw::bureau.AMT_CREDIT_SUM",
+        "type": "RAW_SOURCE",
+        "name": "bureau.AMT_CREDIT_SUM"
+      },
+      {
+        "id": "raw::bureau.CREDIT_ACTIVE",
+        "type": "RAW_SOURCE",
+        "name": "bureau.CREDIT_ACTIVE"
+      },
+      {
+        "id": "raw::application_train.ORGANIZATION_TYPE",
+        "type": "RAW_SOURCE",
+        "name": "application_train.ORGANIZATION_TYPE"
+      },
+      {
+        "id": "raw::application_train.NAME_EDUCATION_TYPE",
+        "type": "RAW_SOURCE",
+        "name": "application_train.NAME_EDUCATION_TYPE"
+      },
+      {
+        "id": "raw::application_train.NAME_INCOME_TYPE",
+        "type": "RAW_SOURCE",
+        "name": "application_train.NAME_INCOME_TYPE"
+      },
+      {
+        "id": "raw::application_train.NAME_HOUSING_TYPE",
+        "type": "RAW_SOURCE",
+        "name": "application_train.NAME_HOUSING_TYPE"
+      },
+      {
+        "id": "raw::bureau.SK_ID_BUREAU",
+        "type": "RAW_SOURCE",
+        "name": "bureau.SK_ID_BUREAU"
+      },
+      {
+        "id": "raw::application_train.OCCUPATION_TYPE",
+        "type": "RAW_SOURCE",
+        "name": "application_train.OCCUPATION_TYPE"
+      },
+      {
+        "id": "raw::bureau.CREDIT_TYPE",
+        "type": "RAW_SOURCE",
+        "name": "bureau.CREDIT_TYPE"
+      },
+      {
+        "id": "raw::application_train.AMT_REQ_CREDIT_BUREAU_YEAR",
+        "type": "RAW_SOURCE",
+        "name": "application_train.AMT_REQ_CREDIT_BUREAU_YEAR"
+      },
+      {
+        "id": "raw::application_train.OBS_30_CNT_SOCIAL_CIRCLE",
+        "type": "RAW_SOURCE",
+        "name": "application_train.OBS_30_CNT_SOCIAL_CIRCLE"
+      },
+      {
+        "id": "raw::application_train.OBS_60_CNT_SOCIAL_CIRCLE",
+        "type": "RAW_SOURCE",
+        "name": "application_train.OBS_60_CNT_SOCIAL_CIRCLE"
+      },
+      {
+        "id": "raw::application_train.REGION_RATING_CLIENT_W_CITY",
+        "type": "RAW_SOURCE",
+        "name": "application_train.REGION_RATING_CLIENT_W_CITY"
+      },
+      {
+        "id": "raw::application_train.REGION_RATING_CLIENT",
+        "type": "RAW_SOURCE",
+        "name": "application_train.REGION_RATING_CLIENT"
+      },
+      {
+        "id": "raw::application_train.CODE_GENDER",
+        "type": "RAW_SOURCE",
+        "name": "application_train.CODE_GENDER"
+      }
+    ],
+    "transformations": [
+      {
+        "id": "transform::NPA::EXT_SOURCE_2",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric; missing imputed with ref median 0.565679",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::EXT_SOURCE_3",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric; missing imputed with ref median 0.537070",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::AGE_YEARS",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "abs(DAYS_BIRTH) / 365.0; ref median 43.4315",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::EMPLOYMENT_YEARS",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "DAYS_EMPLOYED.replace(365243, NaN).fillna(med -1675.0) -> abs()/365.0; ref median 4.5890",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::REGISTRATION_YEARS",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "abs(DAYS_REGISTRATION) / 365.0; ref median 12.4356",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::PHONE_CHANGE_YEARS",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "abs(DAYS_LAST_PHONE_CHANGE) / 365.0; ref median 2.1123",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::AMT_CREDIT",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric (Cash loans only; Revolving loans dropped at data.py:361); ref median 544,491",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::AMT_ANNUITY",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric; missing imputed with ref median 26,095.5",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::AMT_GOODS_PRICE",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric; missing imputed with ref median 454,500",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::AMT_INCOME_TOTAL",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric; ref median 153,000",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::LOAN_TO_INCOME_RATIO",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "AMT_CREDIT / AMT_INCOME_TOTAL; ref median 3.5268",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::EMI_TO_INCOME_RATIO",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "AMT_ANNUITY / AMT_INCOME_TOTAL; ref median 0.1721",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::CREDIT_TO_GOODS_RATIO",
+        "type": "TRANSFORMATION",
+        "category": "DERIVED_FEATURE",
+        "formula": "AMT_CREDIT / AMT_GOODS_PRICE; ref median 1.1320",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::BUREAU_LAST_CREDIT_DAYS",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "groupby(SK_ID_CURR)['DAYS_CREDIT'].max(); fillna(0) on no-bureau merge; ref median -239.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::BUREAU_DEBT_TO_CREDIT_RATIO",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "clip(sum(debt),0) / sum(credit).replace(0,NaN).fillna(0); ref median 0.1221",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::BUREAU_TOTAL_CREDIT",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "groupby(SK_ID_CURR)['AMT_CREDIT_SUM'].sum().fillna(0); ref median 733,500",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::BUREAU_TOTAL_DEBT",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "groupby(SK_ID_CURR)['AMT_CREDIT_SUM_DEBT'].sum().clip(0).fillna(0); ref median 90,843.98",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::BUREAU_AVG_CREDIT",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "groupby(SK_ID_CURR)['AMT_CREDIT_SUM'].mean().fillna(0); ref median 159,400.58",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::BUREAU_AVG_DEBT",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "groupby(SK_ID_CURR)['AMT_CREDIT_SUM_DEBT'].mean().fillna(0); ref median 22,617.37",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::BUREAU_ACTIVE_LOANS",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "crosstab(SK_ID_CURR, CREDIT_ACTIVE)['Active'].fillna(0); ref median 1.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::BUREAU_CLOSED_LOANS",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "crosstab(SK_ID_CURR, CREDIT_ACTIVE)['Closed'].fillna(0); ref median 2.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::ORGANIZATION_TYPE",
+        "type": "TRANSFORMATION",
+        "category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "formula": "fillna(mode='Business Entity Type 3'), unseen->mode, LabelEncoder.transform",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": "LabelEncoder (58 classes)"
+      },
+      {
+        "id": "transform::NPA::NAME_EDUCATION_TYPE",
+        "type": "TRANSFORMATION",
+        "category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "formula": "fillna(mode='Secondary / secondary special'), unseen->mode, LabelEncoder.transform",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": "LabelEncoder (5 classes)"
+      },
+      {
+        "id": "transform::NPA::NAME_INCOME_TYPE",
+        "type": "TRANSFORMATION",
+        "category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "formula": "fillna(mode='Working'), unseen->mode, LabelEncoder.transform",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": "LabelEncoder (7 classes)"
+      },
+      {
+        "id": "transform::NPA::NAME_HOUSING_TYPE",
+        "type": "TRANSFORMATION",
+        "category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "formula": "fillna(mode='House / apartment'), unseen->mode, LabelEncoder.transform",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": "LabelEncoder (6 classes)"
+      },
+      {
+        "id": "transform::NPA::BUREAU_TOTAL_LOANS",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "groupby(SK_ID_CURR)['SK_ID_BUREAU'].count().fillna(0); ref median 4.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::OCCUPATION_TYPE",
+        "type": "TRANSFORMATION",
+        "category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "formula": "fillna(mode='Laborers'), unseen->mode, LabelEncoder.transform",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": "LabelEncoder (18 classes)"
+      },
+      {
+        "id": "transform::NPA::BUREAU_CONSUMER_CREDIT_COUNT",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "crosstab(SK_ID_CURR, CREDIT_TYPE)['Consumer credit'].fillna(0); ref median 3.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::AMT_REQ_CREDIT_BUREAU_YEAR",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric; missing imputed with ref median 2.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::OBS_30_CNT_SOCIAL_CIRCLE",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric; missing imputed with ref median 0.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::OBS_60_CNT_SOCIAL_CIRCLE",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric; missing imputed with ref median 0.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::BUREAU_CREDIT_CARD_COUNT",
+        "type": "TRANSFORMATION",
+        "category": "HISTORICAL_AGGREGATION_FEATURE",
+        "formula": "crosstab(SK_ID_CURR, CREDIT_TYPE)['Credit card'].fillna(0); ref median 1.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": true,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::REGION_RATING_CLIENT_W_CITY",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric; ref median 2.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::REGION_RATING_CLIENT",
+        "type": "TRANSFORMATION",
+        "category": "DIRECT_RAW_INPUT",
+        "formula": "Direct numeric; ref median 2.0",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": false,
+        "categorical_encoding": null
+      },
+      {
+        "id": "transform::NPA::CODE_GENDER",
+        "type": "TRANSFORMATION",
+        "category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "formula": "fillna(mode='F'), unseen->mode, LabelEncoder.transform",
+        "source_code_ref": "npa_fl/common/data.py:349-400, serving/npa_adapter.py:594-691",
+        "historical_context_required": false,
+        "fitted_during_training": true,
+        "categorical_encoding": "LabelEncoder (2 classes)"
+      }
+    ],
+    "model_inputs": [
+      {
+        "id": "model_input::NPA::EXT_SOURCE_2",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "EXT_SOURCE_2",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "float [0..1] normalized external bureau score",
+        "mandatory_for_valid_inference": true,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "customers_all.CreditScore (300-850 FICO, incompatible)"
+        ],
+        "post_engineering_classification": {
+          "credit_risk_observation": "SEMANTICALLY_INCOMPATIBLE"
+        }
+      },
+      {
+        "id": "model_input::NPA::EXT_SOURCE_3",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "EXT_SOURCE_3",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "float [0..1] second external bureau score",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::AGE_YEARS",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "AGE_YEARS",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "float (years >= 18)",
+        "mandatory_for_valid_inference": true,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "customers_all.Age"
+        ],
+        "post_engineering_classification": {
+          "credit_risk_observation": "DIRECT"
+        }
+      },
+      {
+        "id": "model_input::NPA::EMPLOYMENT_YEARS",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "EMPLOYMENT_YEARS",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "float (years >= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "NONE (customers_all.Tenure is bank tenure, NOT employment duration)"
+        ],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::REGISTRATION_YEARS",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "REGISTRATION_YEARS",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "float (years >= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::PHONE_CHANGE_YEARS",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "PHONE_CHANGE_YEARS",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "float (years >= 0)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::AMT_CREDIT",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "AMT_CREDIT",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "float (>0, Cash installment loan principal)",
+        "mandatory_for_valid_inference": true,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "accounts_all.Limit (revolving credit-card limit on 485/1000 accounts only)"
+        ],
+        "post_engineering_classification": {
+          "credit_risk_observation": "SEMANTICALLY_INCOMPATIBLE"
+        }
+      },
+      {
+        "id": "model_input::NPA::AMT_ANNUITY",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "AMT_ANNUITY",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "float (>0, periodic loan installment)",
+        "mandatory_for_valid_inference": true,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::AMT_GOODS_PRICE",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "AMT_GOODS_PRICE",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "float (>0, financed goods value)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::AMT_INCOME_TOTAL",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "AMT_INCOME_TOTAL",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "float (>0, annual income; Home Credit currency)",
+        "mandatory_for_valid_inference": true,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "customers_all.AnnualSalary (USD $27,992-$83,896)"
+        ],
+        "post_engineering_classification": {
+          "credit_risk_observation": "DIRECT"
+        }
+      },
+      {
+        "id": "model_input::NPA::LOAN_TO_INCOME_RATIO",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "LOAN_TO_INCOME_RATIO",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "float (ratio)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::EMI_TO_INCOME_RATIO",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "EMI_TO_INCOME_RATIO",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "float (ratio)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::CREDIT_TO_GOODS_RATIO",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "CREDIT_TO_GOODS_RATIO",
+        "node_category": "DERIVED_FEATURE",
+        "expected_type_and_units": "float (ratio)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_LAST_CREDIT_DAYS",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_LAST_CREDIT_DAYS",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float (days <= 0, most recent external bureau credit)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_DEBT_TO_CREDIT_RATIO",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_DEBT_TO_CREDIT_RATIO",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float (multi-lender bureau debt / credit)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "customer_panel.Utilisation (single-bank credit-card utilization only; 58.4% of customers have no card)"
+        ],
+        "post_engineering_classification": {
+          "credit_risk_observation": "SEMANTICALLY_INCOMPATIBLE"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_TOTAL_CREDIT",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_TOTAL_CREDIT",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float (>=0, cross-lender bureau credit sum)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_TOTAL_DEBT",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_TOTAL_DEBT",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float (>=0, cross-lender bureau debt sum)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_AVG_CREDIT",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_AVG_CREDIT",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float (>=0, mean bureau trade-line credit)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_AVG_DEBT",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_AVG_DEBT",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float (mean bureau trade-line debt)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_ACTIVE_LOANS",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_ACTIVE_LOANS",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float/int (>=0, active external bureau loans)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_CLOSED_LOANS",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_CLOSED_LOANS",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float/int (>=0, closed external bureau loans)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::ORGANIZATION_TYPE",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "ORGANIZATION_TYPE",
+        "node_category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "expected_type_and_units": "categorical (58 Home Credit classes -> LabelEncoder int 0..57)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::NAME_EDUCATION_TYPE",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "NAME_EDUCATION_TYPE",
+        "node_category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "expected_type_and_units": "categorical (5 Home Credit classes -> LabelEncoder int 0..4)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::NAME_INCOME_TYPE",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "NAME_INCOME_TYPE",
+        "node_category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "expected_type_and_units": "categorical (7 Home Credit classes -> LabelEncoder int 0..6)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::NAME_HOUSING_TYPE",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "NAME_HOUSING_TYPE",
+        "node_category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "expected_type_and_units": "categorical (6 Home Credit classes -> LabelEncoder int 0..5)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_TOTAL_LOANS",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_TOTAL_LOANS",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float/int (>=0, total bureau records)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::OCCUPATION_TYPE",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "OCCUPATION_TYPE",
+        "node_category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "expected_type_and_units": "categorical (18 Home Credit classes -> LabelEncoder int 0..17)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_CONSUMER_CREDIT_COUNT",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_CONSUMER_CREDIT_COUNT",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float/int (>=0, bureau consumer credit count)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::AMT_REQ_CREDIT_BUREAU_YEAR",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "AMT_REQ_CREDIT_BUREAU_YEAR",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "float/int (>=0, 1-year bureau inquiries)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "customer_panel.HardInquiries (panel-period inquiries 0-3, not 12-month window)"
+        ],
+        "post_engineering_classification": {
+          "credit_risk_observation": "SEMANTICALLY_INCOMPATIBLE"
+        }
+      },
+      {
+        "id": "model_input::NPA::OBS_30_CNT_SOCIAL_CIRCLE",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "OBS_30_CNT_SOCIAL_CIRCLE",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "float/int (>=0, 30-DPD social circle count)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::OBS_60_CNT_SOCIAL_CIRCLE",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "OBS_60_CNT_SOCIAL_CIRCLE",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "float/int (>=0, 60-DPD social circle count)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::BUREAU_CREDIT_CARD_COUNT",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "BUREAU_CREDIT_CARD_COUNT",
+        "node_category": "HISTORICAL_AGGREGATION_FEATURE",
+        "expected_type_and_units": "float/int (>=0, external bureau credit-card count)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "accounts_all(Type=='credit_card') (single-bank internal cards only)"
+        ],
+        "post_engineering_classification": {
+          "credit_risk_observation": "SEMANTICALLY_INCOMPATIBLE"
+        }
+      },
+      {
+        "id": "model_input::NPA::REGION_RATING_CLIENT_W_CITY",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "REGION_RATING_CLIENT_W_CITY",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "int ordinal (1/2/3)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "customers_all.HomeCity (anonymized City001..City200; no ordinal rating)"
+        ],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::REGION_RATING_CLIENT",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "REGION_RATING_CLIENT",
+        "node_category": "DIRECT_RAW_INPUT",
+        "expected_type_and_units": "int ordinal (1/2/3)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [
+          "customers_all.HomeCity (anonymized City001..City200; no ordinal rating)"
+        ],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      },
+      {
+        "id": "model_input::NPA::CODE_GENDER",
+        "type": "MODEL_INPUT_FEATURE",
+        "feature": "CODE_GENDER",
+        "node_category": "FITTED_CATEGORICAL_TRANSFORMATION",
+        "expected_type_and_units": "categorical (2 classes [F, M] -> LabelEncoder int 0..1)",
+        "mandatory_for_valid_inference": false,
+        "uses_future_info": false,
+        "agentds_source_candidates": [],
+        "post_engineering_classification": {
+          "credit_risk_observation": "MISSING"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "raw::application_train.EXT_SOURCE_2",
+      "to": "transform::NPA::EXT_SOURCE_2",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::EXT_SOURCE_2",
+      "to": "model_input::NPA::EXT_SOURCE_2",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.EXT_SOURCE_3",
+      "to": "transform::NPA::EXT_SOURCE_3",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::EXT_SOURCE_3",
+      "to": "model_input::NPA::EXT_SOURCE_3",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.DAYS_BIRTH",
+      "to": "transform::NPA::AGE_YEARS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::AGE_YEARS",
+      "to": "model_input::NPA::AGE_YEARS",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.DAYS_EMPLOYED",
+      "to": "transform::NPA::EMPLOYMENT_YEARS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::EMPLOYMENT_YEARS",
+      "to": "model_input::NPA::EMPLOYMENT_YEARS",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.DAYS_REGISTRATION",
+      "to": "transform::NPA::REGISTRATION_YEARS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::REGISTRATION_YEARS",
+      "to": "model_input::NPA::REGISTRATION_YEARS",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.DAYS_LAST_PHONE_CHANGE",
+      "to": "transform::NPA::PHONE_CHANGE_YEARS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::PHONE_CHANGE_YEARS",
+      "to": "model_input::NPA::PHONE_CHANGE_YEARS",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.AMT_CREDIT",
+      "to": "transform::NPA::AMT_CREDIT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::AMT_CREDIT",
+      "to": "model_input::NPA::AMT_CREDIT",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.AMT_ANNUITY",
+      "to": "transform::NPA::AMT_ANNUITY",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::AMT_ANNUITY",
+      "to": "model_input::NPA::AMT_ANNUITY",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.AMT_GOODS_PRICE",
+      "to": "transform::NPA::AMT_GOODS_PRICE",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::AMT_GOODS_PRICE",
+      "to": "model_input::NPA::AMT_GOODS_PRICE",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.AMT_INCOME_TOTAL",
+      "to": "transform::NPA::AMT_INCOME_TOTAL",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::AMT_INCOME_TOTAL",
+      "to": "model_input::NPA::AMT_INCOME_TOTAL",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.AMT_CREDIT",
+      "to": "transform::NPA::LOAN_TO_INCOME_RATIO",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::application_train.AMT_INCOME_TOTAL",
+      "to": "transform::NPA::LOAN_TO_INCOME_RATIO",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::LOAN_TO_INCOME_RATIO",
+      "to": "model_input::NPA::LOAN_TO_INCOME_RATIO",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.AMT_ANNUITY",
+      "to": "transform::NPA::EMI_TO_INCOME_RATIO",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::application_train.AMT_INCOME_TOTAL",
+      "to": "transform::NPA::EMI_TO_INCOME_RATIO",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::EMI_TO_INCOME_RATIO",
+      "to": "model_input::NPA::EMI_TO_INCOME_RATIO",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.AMT_CREDIT",
+      "to": "transform::NPA::CREDIT_TO_GOODS_RATIO",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::application_train.AMT_GOODS_PRICE",
+      "to": "transform::NPA::CREDIT_TO_GOODS_RATIO",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::CREDIT_TO_GOODS_RATIO",
+      "to": "model_input::NPA::CREDIT_TO_GOODS_RATIO",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.SK_ID_CURR",
+      "to": "transform::NPA::BUREAU_LAST_CREDIT_DAYS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.DAYS_CREDIT",
+      "to": "transform::NPA::BUREAU_LAST_CREDIT_DAYS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_LAST_CREDIT_DAYS",
+      "to": "model_input::NPA::BUREAU_LAST_CREDIT_DAYS",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.AMT_CREDIT_SUM_DEBT",
+      "to": "transform::NPA::BUREAU_DEBT_TO_CREDIT_RATIO",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.AMT_CREDIT_SUM",
+      "to": "transform::NPA::BUREAU_DEBT_TO_CREDIT_RATIO",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_DEBT_TO_CREDIT_RATIO",
+      "to": "model_input::NPA::BUREAU_DEBT_TO_CREDIT_RATIO",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.SK_ID_CURR",
+      "to": "transform::NPA::BUREAU_TOTAL_CREDIT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.AMT_CREDIT_SUM",
+      "to": "transform::NPA::BUREAU_TOTAL_CREDIT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_TOTAL_CREDIT",
+      "to": "model_input::NPA::BUREAU_TOTAL_CREDIT",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.SK_ID_CURR",
+      "to": "transform::NPA::BUREAU_TOTAL_DEBT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.AMT_CREDIT_SUM_DEBT",
+      "to": "transform::NPA::BUREAU_TOTAL_DEBT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_TOTAL_DEBT",
+      "to": "model_input::NPA::BUREAU_TOTAL_DEBT",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.SK_ID_CURR",
+      "to": "transform::NPA::BUREAU_AVG_CREDIT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.AMT_CREDIT_SUM",
+      "to": "transform::NPA::BUREAU_AVG_CREDIT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_AVG_CREDIT",
+      "to": "model_input::NPA::BUREAU_AVG_CREDIT",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.SK_ID_CURR",
+      "to": "transform::NPA::BUREAU_AVG_DEBT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.AMT_CREDIT_SUM_DEBT",
+      "to": "transform::NPA::BUREAU_AVG_DEBT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_AVG_DEBT",
+      "to": "model_input::NPA::BUREAU_AVG_DEBT",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.SK_ID_CURR",
+      "to": "transform::NPA::BUREAU_ACTIVE_LOANS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.CREDIT_ACTIVE",
+      "to": "transform::NPA::BUREAU_ACTIVE_LOANS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_ACTIVE_LOANS",
+      "to": "model_input::NPA::BUREAU_ACTIVE_LOANS",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.SK_ID_CURR",
+      "to": "transform::NPA::BUREAU_CLOSED_LOANS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.CREDIT_ACTIVE",
+      "to": "transform::NPA::BUREAU_CLOSED_LOANS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_CLOSED_LOANS",
+      "to": "model_input::NPA::BUREAU_CLOSED_LOANS",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.ORGANIZATION_TYPE",
+      "to": "transform::NPA::ORGANIZATION_TYPE",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::ORGANIZATION_TYPE",
+      "to": "model_input::NPA::ORGANIZATION_TYPE",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.NAME_EDUCATION_TYPE",
+      "to": "transform::NPA::NAME_EDUCATION_TYPE",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::NAME_EDUCATION_TYPE",
+      "to": "model_input::NPA::NAME_EDUCATION_TYPE",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.NAME_INCOME_TYPE",
+      "to": "transform::NPA::NAME_INCOME_TYPE",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::NAME_INCOME_TYPE",
+      "to": "model_input::NPA::NAME_INCOME_TYPE",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.NAME_HOUSING_TYPE",
+      "to": "transform::NPA::NAME_HOUSING_TYPE",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::NAME_HOUSING_TYPE",
+      "to": "model_input::NPA::NAME_HOUSING_TYPE",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.SK_ID_CURR",
+      "to": "transform::NPA::BUREAU_TOTAL_LOANS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.SK_ID_BUREAU",
+      "to": "transform::NPA::BUREAU_TOTAL_LOANS",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_TOTAL_LOANS",
+      "to": "model_input::NPA::BUREAU_TOTAL_LOANS",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.OCCUPATION_TYPE",
+      "to": "transform::NPA::OCCUPATION_TYPE",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::OCCUPATION_TYPE",
+      "to": "model_input::NPA::OCCUPATION_TYPE",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.SK_ID_CURR",
+      "to": "transform::NPA::BUREAU_CONSUMER_CREDIT_COUNT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.CREDIT_TYPE",
+      "to": "transform::NPA::BUREAU_CONSUMER_CREDIT_COUNT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_CONSUMER_CREDIT_COUNT",
+      "to": "model_input::NPA::BUREAU_CONSUMER_CREDIT_COUNT",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.AMT_REQ_CREDIT_BUREAU_YEAR",
+      "to": "transform::NPA::AMT_REQ_CREDIT_BUREAU_YEAR",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::AMT_REQ_CREDIT_BUREAU_YEAR",
+      "to": "model_input::NPA::AMT_REQ_CREDIT_BUREAU_YEAR",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.OBS_30_CNT_SOCIAL_CIRCLE",
+      "to": "transform::NPA::OBS_30_CNT_SOCIAL_CIRCLE",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::OBS_30_CNT_SOCIAL_CIRCLE",
+      "to": "model_input::NPA::OBS_30_CNT_SOCIAL_CIRCLE",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.OBS_60_CNT_SOCIAL_CIRCLE",
+      "to": "transform::NPA::OBS_60_CNT_SOCIAL_CIRCLE",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::OBS_60_CNT_SOCIAL_CIRCLE",
+      "to": "model_input::NPA::OBS_60_CNT_SOCIAL_CIRCLE",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::bureau.SK_ID_CURR",
+      "to": "transform::NPA::BUREAU_CREDIT_CARD_COUNT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "raw::bureau.CREDIT_TYPE",
+      "to": "transform::NPA::BUREAU_CREDIT_CARD_COUNT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::BUREAU_CREDIT_CARD_COUNT",
+      "to": "model_input::NPA::BUREAU_CREDIT_CARD_COUNT",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.REGION_RATING_CLIENT_W_CITY",
+      "to": "transform::NPA::REGION_RATING_CLIENT_W_CITY",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::REGION_RATING_CLIENT_W_CITY",
+      "to": "model_input::NPA::REGION_RATING_CLIENT_W_CITY",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.REGION_RATING_CLIENT",
+      "to": "transform::NPA::REGION_RATING_CLIENT",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::REGION_RATING_CLIENT",
+      "to": "model_input::NPA::REGION_RATING_CLIENT",
+      "relation": "PRODUCES_MODEL_INPUT"
+    },
+    {
+      "from": "raw::application_train.CODE_GENDER",
+      "to": "transform::NPA::CODE_GENDER",
+      "relation": "FEEDS_TRANSFORMATION"
+    },
+    {
+      "from": "transform::NPA::CODE_GENDER",
+      "to": "model_input::NPA::CODE_GENDER",
+      "relation": "PRODUCES_MODEL_INPUT"
+    }
+  ]
+}
