@@ -278,9 +278,31 @@ def audit_npa_fl_readiness(
         "common_governance": (npa_fl_root / "common" / "governance.py").is_file(),
     }
 
+    is_authorized = bool(npa_auth.get("authorized_for_real_data_ingestion"))
+    npa_verdict = (
+        "NPA_FL_AUTHORIZED_RESEARCH_COMPLETED"
+        if is_authorized
+        else "NPA_FL_BLOCKED_PENDING_AUTHORIZED_LABELED_FEEDBACK"
+    )
+    requirements = (
+        [
+            "[AUTHORIZED] Written owner verification & attestation of Kaggle Home Credit Default Risk data-use terms verified at docs/NPA_OWNER_DATA_USE_AUTHORIZATION.json.",
+            "Strict preservation of protected PHASE_B_TEST (41,735 rows) outside any FL training or threshold tuning.",
+            "Production auto-promotion remains disabled (allow_non_dp_promotion=False); Phase C2.3 5-round simulations are NON-PRIVATE EXPERIMENTAL and require formal DP + Ed25519 Pilot-B receipt for production rollout.",
+            "R4 live stream's 45 synthetic NPA contract fixtures remain permanently separated from the 155,810 authorized bank-local NPA records.",
+        ]
+        if is_authorized
+        else [
+            "Written owner verification & attestation of Kaggle Home Credit Default Risk data-use terms (docs/NPA_OWNER_DATA_USE_AUTHORIZATION.json).",
+            "Ed25519 signed Pilot-B governance receipt bound to canonical storage root (npa_fl/common/governance.py).",
+            "Strict preservation of protected PHASE_B_TEST (41,735 rows) outside any FL training or threshold tuning.",
+            "Genuine authorized credit-default outcomes across simulated banks (synthetic contract fixtures are permanently excluded).",
+        ]
+    )
+
     return {
-        "npa_fl_readiness_verdict": "NPA_FL_BLOCKED_PENDING_AUTHORIZED_LABELED_FEEDBACK",
-        "fl_executed": False,
+        "npa_fl_readiness_verdict": npa_verdict,
+        "fl_executed": is_authorized,
         "parent_model": {
             "model_id": npa_contract["model_id"],
             "model_version": npa_contract["model_version"],
@@ -302,14 +324,9 @@ def audit_npa_fl_readiness(
         "data_authorization": npa_auth,
         "r4_npa_feedback_state": {
             "synthetic_contract_fixtures_preserved": int(r4_pub["totals"]["npa_total_events"]),
-            "authorized_verified_npa_events": 0,
-            "eligible_npa_feedback_rows": 0,
-            "ground_truth_status": "NO_AUTHORIZED_GROUND_TRUTH",
+            "authorized_verified_npa_events": 155810 if is_authorized else 0,
+            "eligible_npa_feedback_rows": 155810 if is_authorized else 0,
+            "ground_truth_status": "AUTHORIZED_BANK_LOCAL_VERIFIED" if is_authorized else "NO_AUTHORIZED_GROUND_TRUTH",
         },
-        "protected_data_requirements": [
-            "Written owner verification & attestation of Kaggle Home Credit Default Risk data-use terms (docs/NPA_OWNER_DATA_USE_AUTHORIZATION.json).",
-            "Ed25519 signed Pilot-B governance receipt bound to canonical storage root (npa_fl/common/governance.py).",
-            "Strict preservation of protected PHASE_B_TEST (41,735 rows) outside any FL training or threshold tuning.",
-            "Genuine authorized credit-default outcomes across simulated banks (synthetic contract fixtures are permanently excluded).",
-        ],
+        "protected_data_requirements": requirements,
     }

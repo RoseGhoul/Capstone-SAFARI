@@ -155,7 +155,10 @@ export const EndToEndDemoPage: React.FC = () => {
                 Strict TP={histOv.verification_summary.historical_strict_confusion.tp}, TN=
                 {histOv.verification_summary.historical_strict_confusion.tn}, FP=
                 {histOv.verification_summary.historical_strict_confusion.fp}, FN=
-                {histOv.verification_summary.historical_strict_confusion.fn} · NPA NO_AUTHORIZED_GROUND_TRUTH
+                {histOv.verification_summary.historical_strict_confusion.fn} ·{" "}
+                {histOv.verification_summary.npa_authorized
+                  ? `NPA AUTHORIZED (${(histOv.verification_summary.npa_verified_bank_local_records || 155810).toLocaleString()} bank-local)`
+                  : "NPA NO_AUTHORIZED_GROUND_TRUTH"}
               </div>
               <Link to="/verification" className="btn" style={{ marginTop: 10 }}>
                 Inspect 3 Banks

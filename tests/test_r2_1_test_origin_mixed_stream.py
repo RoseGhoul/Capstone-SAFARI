@@ -211,21 +211,28 @@ class TestR21TestOriginMixedStream(unittest.TestCase):
                 bad_cfg, persist=False
             )
 
-    # Check 5 & 6: Home Credit NPA authorization guard enforced fail-closed
+    # Check 5 & 6: Home Credit NPA authorization guard enforced fail-closed when attestation absent, authorized when verified
     def test_05_06_npa_authorization_guard_fail_closed(self) -> None:
-        auth = get_npa_dataset_authorization_status()
-        self.assertFalse(auth["authorized_for_real_data_ingestion"])
-        self.assertEqual(auth["status"], "BLOCKED_PENDING_OWNER_AUTHORIZATION")
+        from unittest.mock import patch
 
-        npa_adapter = NPAStreamAdapter()
-        with self.assertRaises(NPADatasetAuthorizationError):
-            npa_adapter.load_authorized_real_npa_events(count=5, seed=42)
+        live_auth = get_npa_dataset_authorization_status()
+        self.assertTrue(live_auth["authorized_for_real_data_ingestion"])
+        self.assertEqual(live_auth["status"], "AUTHORIZED")
 
-        bad_cfg = StreamConfig(include_npa_real_records=True, app_count=6, npa_contract_fixture_count=3)
-        with self.assertRaises(PermissionError):
-            MixedEventStreamService(stream_dir=self.tmp_stream_dir / "npa_fail", config=bad_cfg).build_stream(
-                bad_cfg, persist=False
-            )
+        with patch("serving.stream.contracts.NPA_ATTESTATION_PATH", self.tmp_stream_dir / "missing_npa_auth.json"):
+            auth = get_npa_dataset_authorization_status()
+            self.assertFalse(auth["authorized_for_real_data_ingestion"])
+            self.assertEqual(auth["status"], "BLOCKED_PENDING_OWNER_AUTHORIZATION")
+
+            npa_adapter = NPAStreamAdapter()
+            with self.assertRaises(NPADatasetAuthorizationError):
+                npa_adapter.load_authorized_real_npa_events(count=5, seed=42)
+
+            bad_cfg = StreamConfig(include_npa_real_records=True, app_count=6, npa_contract_fixture_count=3)
+            with self.assertRaises(PermissionError):
+                MixedEventStreamService(stream_dir=self.tmp_stream_dir / "npa_fail", config=bad_cfg).build_stream(
+                    bad_cfg, persist=False
+                )
 
     # Check 7, 8, 9: Three-bank mixed distribution, non-IID integrity, zero cross-bank duplication
     def test_07_08_09_three_bank_mixed_non_iid_and_zero_duplication(self) -> None:

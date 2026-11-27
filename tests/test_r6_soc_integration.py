@@ -159,9 +159,18 @@ class TestR6SocIntegrationAndIntegrity(unittest.TestCase):
         self.assertEqual(pb["client_2"]["npa_synthetic_fixtures"], 12)
         self.assertEqual(pb["client_3"]["npa_synthetic_fixtures"], 24)
         for b in BANK_IDS:
-            self.assertEqual(pb[b]["npa_ground_truth_status"], "NO_AUTHORIZED_GROUND_TRUTH")
-            self.assertEqual(pb[b]["npa_eligible_feedback"], 0)
+            self.assertEqual(pb[b]["npa_ground_truth_status"], "AUTHORIZED_BANK_LOCAL_VERIFIED")
+            self.assertEqual(pb[b]["npa_eligible_feedback"], pb[b]["npa_c2_3_sim_applicants"])
             self.assertEqual(pb[b]["hybrid_local_residual_trees"], 2)
+            self.assertGreater(pb[b]["npa_c2_3_sim_applicants"], 0)
+
+        npa_sim_pub = pub["npa_c2_3_simulation_summary"]
+        self.assertTrue(npa_sim_pub["available"])
+        self.assertTrue(npa_sim_pub["authorized"])
+        self.assertTrue(npa_sim_pub["isolated_from_r4_live"])
+        self.assertEqual(npa_sim_pub["total_applicants"], 155810)
+        self.assertEqual(npa_sim_pub["rounds_completed"], 5)
+        self.assertFalse(npa_sim_pub["protected_pilot_b_executed"])
 
         pub_keys: Set[str] = set()
         _collect_keys(pub, pub_keys)
@@ -177,7 +186,7 @@ class TestR6SocIntegrationAndIntegrity(unittest.TestCase):
         )
         self.assertEqual(bad_tok.status_code, 403)
 
-        # Authorized token returns exact R4 confusion matrix + 3 genuine strict FNs
+        # Authorized token returns exact R4 confusion matrix + 3 genuine strict FNs + authorized NPA bank-local audit
         auth = self.hdr_client.request(
             "GET",
             "/api/v1/recovery/verification/privileged-results",
@@ -190,6 +199,8 @@ class TestR6SocIntegrationAndIntegrity(unittest.TestCase):
         self.assertEqual(body["strict_false_negatives_count"], 3)
         fn_ids = {f["event_id"] for f in body["strict_false_negatives"]}
         self.assertEqual(fn_ids, {"EVT_0002_BABEE011", "EVT_0185_02682537", "EVT_0014_A1B0E4EB"})
+        self.assertTrue(body["npa_verified_audit"]["available"])
+        self.assertEqual(body["npa_verified_audit"]["models"]["NPA_REF_LGBM_50"]["total_verified_applicants"], 155810)
 
     def test_10_to_17_fedgbdt_hybrid_showcase_governance_and_npa_block(self) -> None:
         fl_resp = self.client.request("GET", "/api/v1/recovery/fl/showcase")
@@ -244,10 +255,45 @@ class TestR6SocIntegrationAndIntegrity(unittest.TestCase):
         self.assertFalse(summary["blind_holdout_claim"])
         self.assertEqual(summary["evaluation_designation"], "PREVIOUSLY_EXPOSED_RETROSPECTIVE_FINAL_EVALUATION")
 
-        # NPA FL strictly blocked
+        # NPA owner data-use authorization is active, completed C2.3 rounds + per-bank analysis exposed, non-DP production promotion still blocked
         npa = fl["npa_fl_readiness"]
-        self.assertEqual(npa["npa_fl_readiness_verdict"], "NPA_FL_BLOCKED_PENDING_AUTHORIZED_LABELED_FEEDBACK")
-        self.assertFalse(npa["fl_executed"])
+        self.assertEqual(npa["data_authorization"]["status"], "AUTHORIZED")
+        self.assertEqual(npa["npa_fl_readiness_verdict"], "NPA_FL_AUTHORIZED_RESEARCH_COMPLETED")
+        self.assertTrue(npa["fl_executed"])
+
+        npa_rounds = fl["npa_fl_rounds"]
+        self.assertTrue(npa_rounds["available"])
+        self.assertTrue(npa_rounds["authorized"])
+        self.assertEqual(npa_rounds["privacy_classification"], "NON_PRIVATE_EXPERIMENTAL_SIMULATION")
+        self.assertFalse(npa_rounds["protected_pilot_b_executed"])
+        self.assertFalse(npa_rounds["protected_test_accessed"])
+        self.assertEqual(npa_rounds["total_bank_local_samples"], 155810)
+        self.assertIn("NPA_REF_LGBM_50", npa_rounds["models"])
+        self.assertIn("NPA_REF_LGBM_100", npa_rounds["models"])
+        m50 = npa_rounds["models"]["NPA_REF_LGBM_50"]
+        m100 = npa_rounds["models"]["NPA_REF_LGBM_100"]
+        self.assertEqual(m50["rounds_completed"], 5)
+        self.assertEqual(m50["rounds_accepted"], 5)
+        self.assertEqual(len(m50["rounds"]), 6)
+        self.assertEqual(m50["total_clipped_leaves"], 0)
+        self.assertAlmostEqual(m50["summary_deltas"]["final_roc_auc"], 0.741323, places=5)
+        self.assertAlmostEqual(m100["summary_deltas"]["final_roc_auc"], 0.744247, places=5)
+        self.assertEqual(set(m50["per_bank_validation"].keys()), set(BANK_IDS))
+        self.assertEqual(set(m100["per_bank_validation"].keys()), set(BANK_IDS))
+        self.assertEqual(len(npa_rounds["pilot_a_synthetic_dp"]["runs"]), 4)
+        self.assertTrue(gov["npa_governance"]["authorized"])
+        self.assertTrue(gov["npa_governance"]["npa_evaluation_summary"]["available"])
+
+        # APP historical multi-round FedGBDT-Hybrid progression & NPA 4-stage governance separation
+        app_hist = fl["app_historical_multi_round"]
+        self.assertTrue(app_hist["available"])
+        self.assertEqual(app_hist["rounds_completed"], 6)
+        self.assertEqual(app_hist["rounds"][-1]["num_trees"], 40)
+
+        npa_gov = gov["npa_governance"]
+        self.assertEqual(len(npa_gov["npa_four_stage_separation"]), 4)
+        self.assertTrue(npa_gov["historical_c2_3_simulation"]["available"])
+        self.assertEqual(len(npa_gov["historical_c2_3_simulation"]["pilot_a_runs"]), 4)
 
     def test_18_to_20_research_alerts_idempotency_and_soc_separation(self) -> None:
         r1 = self.client.request("GET", "/api/v1/recovery/alerts/research", params={"page": 1, "page_size": 100}).json()

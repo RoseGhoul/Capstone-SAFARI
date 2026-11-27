@@ -305,10 +305,11 @@ class TestRestoredFedGBDTHybrid(unittest.TestCase):
         )
         self.assertTrue(structural_ok["structural_validity"])
 
-        # NPA FL remains blocked
+        # NPA FL reflects verified owner data-use authorization (research completed, production non-DP still blocked)
         npa = audit_npa_fl_readiness(r4_service=get_r4_verification_service())
-        self.assertEqual(npa["npa_fl_readiness_verdict"], "NPA_FL_BLOCKED_PENDING_AUTHORIZED_LABELED_FEEDBACK")
-        self.assertFalse(npa["fl_executed"])
+        self.assertEqual(npa["data_authorization"]["status"], "AUTHORIZED")
+        self.assertEqual(npa["npa_fl_readiness_verdict"], "NPA_FL_AUTHORIZED_RESEARCH_COMPLETED")
+        self.assertTrue(npa["fl_executed"])
 
         # Production registry untouched and still serves APP_B_v1
         prod_reg = json.loads((REPO_ROOT / "models" / "app" / "registry_index.json").read_text(encoding="utf-8"))

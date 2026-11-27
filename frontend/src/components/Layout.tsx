@@ -44,7 +44,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/alerts": "Alert Center",
   "/investigations": "Investigations",
   "/verification": "Three-Bank Delayed Verification (R4)",
-  "/federated-learning": "Federated Learning Showcase (Original APP & R5)",
+  "/federated-learning": "Federated Learning Showcase (APP & NPA)",
   "/governance": "Evaluation & Governance",
   "/demo-walkthrough": "End-to-End SAFARI Demonstration",
   "/models": "Model Monitoring",

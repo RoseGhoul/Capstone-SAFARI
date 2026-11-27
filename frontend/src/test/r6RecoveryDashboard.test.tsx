@@ -297,6 +297,12 @@ function setupR6Mocks() {
         hybrid_fl_total_verified_rows: 5453,
         hybrid_local_residual_trees: 2,
         hybrid_local_update_executed: true,
+        npa_c2_3_sim_applicants: 33270,
+        npa_c2_3_sim_defaults: 2440,
+        npa_c2_3_sim_default_rate: 0.073339,
+        npa_c2_3_sim_sample_share: 0.213529,
+        npa_c2_3_sim_hess_share: 0.209725,
+        npa_c2_3_sim_rounds_completed: 5,
         bank_isolation_note: "Isolated SQLite.",
       },
       client_2: {
@@ -312,6 +318,12 @@ function setupR6Mocks() {
         hybrid_fl_total_verified_rows: 7077,
         hybrid_local_residual_trees: 2,
         hybrid_local_update_executed: true,
+        npa_c2_3_sim_applicants: 38847,
+        npa_c2_3_sim_defaults: 2927,
+        npa_c2_3_sim_default_rate: 0.075347,
+        npa_c2_3_sim_sample_share: 0.249323,
+        npa_c2_3_sim_hess_share: 0.237673,
+        npa_c2_3_sim_rounds_completed: 5,
         bank_isolation_note: "Isolated SQLite.",
       },
       client_3: {
@@ -327,10 +339,28 @@ function setupR6Mocks() {
         hybrid_fl_total_verified_rows: 4877,
         hybrid_local_residual_trees: 2,
         hybrid_local_update_executed: true,
+        npa_c2_3_sim_applicants: 83693,
+        npa_c2_3_sim_defaults: 7637,
+        npa_c2_3_sim_default_rate: 0.09125,
+        npa_c2_3_sim_sample_share: 0.537148,
+        npa_c2_3_sim_hess_share: 0.552603,
+        npa_c2_3_sim_rounds_completed: 5,
         bank_isolation_note: "Isolated SQLite.",
       },
     },
     npa_policy_notice: "NO_AUTHORIZED_GROUND_TRUTH",
+    npa_c2_3_simulation_summary: {
+      available: true,
+      privacy_classification: "NON_PRIVATE_EXPERIMENTAL_SIMULATION",
+      isolated_from_r4_live: true,
+      total_applicants: 155810,
+      total_defaults: 13004,
+      rounds_completed: 5,
+      validation_monitor_samples: 41735,
+      protected_test_accessed: false,
+      protected_pilot_b_executed: false,
+      note: "Isolated historical Phase C2.3 NPA simulation.",
+    },
     app_events_total: 1,
     page: 1,
     page_size: 20,
@@ -529,6 +559,18 @@ function setupR6Mocks() {
       },
     },
     hybrid_evaluation_summary: MOCK_HYBRID_SUMMARY,
+    app_historical_multi_round: {
+      available: true,
+      rounds_completed: 6,
+      training_method: "FedGBDT-Hybrid (Hessian Leaf Refit + Weighted Residual Trees)",
+      rounds: [
+        { round_id: 0, model_version: "APP_B_v1", stage_note: "Round 0 (Centralized Baseline)", status: "DEPLOYED_BASELINE", num_trees: 4, val_roc_auc: 0.996663, val_pr_auc: 0.85668, val_recall_01_fpr: 0.93, val_precision_01_fpr: 0.9113, val_fpr_01: 0.001165, test_cal_recall_01_fpr: 0.93, test_cal_fpr_01: 0.001165, selected_shared_leaf_step: null, selected_residual_tree_scale: null, communication_bytes: 0, model_size_bytes: 0, aggregation_time_sec: 0 },
+        { round_id: 6, model_version: "APP_FL_v6", stage_note: "Round 6 (+6 residual trees)", status: "VALIDATED", num_trees: 40, val_roc_auc: 0.998337, val_pr_auc: 0.95472, val_recall_01_fpr: 0.991364, val_precision_01_fpr: 0.987952, val_fpr_01: 0.000316, test_cal_recall_01_fpr: 0.991245, test_cal_fpr_01: 0.000852, selected_shared_leaf_step: 0.1, selected_residual_tree_scale: 0.1, communication_bytes: 224168, model_size_bytes: 82284, aggregation_time_sec: 6.05 },
+      ],
+      three_bank_clients: {
+        client_1: { bank_id: "client_1", train_samples: 44188, train_positives: 1782, confirmed_feedback_rows: 121, post_val_roc_auc: 0.9951, post_val_pr_auc: 0.8319, payload_bytes: 74933, trees_after: 36 },
+      },
+    },
     npa_fl_readiness: {
       npa_fl_readiness_verdict: "NPA_FL_BLOCKED_PENDING_AUTHORIZED_LABELED_FEEDBACK",
       fl_executed: false,
@@ -536,6 +578,114 @@ function setupR6Mocks() {
       infrastructure_inventory: { all_core_modules_present: true },
       data_authorization: { status: "BLOCKED_PENDING_OWNER_AUTHORIZATION", reason: "Owner authorization unconfirmed." },
       r4_npa_feedback_state: { synthetic_contract_fixtures_preserved: 45 },
+    },
+    npa_fl_rounds: {
+      available: true,
+      phase_reference: "Phase C2.3 + Phase C2.4B-1",
+      algorithm: "Fixed-Topology Sufficient-Statistics Newton Leaf Refinement (NPASufficientStatsStrategy)",
+      privacy_classification: "NON_PRIVATE_EXPERIMENTAL_SIMULATION",
+      dp_enabled_in_c2_3: false,
+      protected_pilot_b_executed: false,
+      protected_test_accessed: false,
+      deployed_in_production: false,
+      total_bank_local_samples: 155810,
+      total_bank_local_positives: 13004,
+      provenance_disclosure: "NON-PRIVATE EXPERIMENTAL Phase C2.3 Flower simulation; protected Pilot-B blocked.",
+      default_model: "NPA_REF_LGBM_50",
+      models: {
+        NPA_REF_LGBM_50: {
+          model_name: "NPA_REF_LGBM_50",
+          stage_label: "Phase C2.3 Stage D (5-Round 50-Tree Reference)",
+          notice: "NON-PRIVATE EXPERIMENTAL",
+          num_trees: 50,
+          total_leaves: 1248,
+          base_eta: 0.5,
+          effective_step_size: 0.01,
+          l2_reg: 10.0,
+          max_abs_leaf_delta_cap: 0.05,
+          scale_pos_weight: 10.9815,
+          dp_enabled: false,
+          topology_fingerprint: "0cd323e7",
+          reference_model_sha256: "c3fd45c4",
+          final_model_version: "09295433",
+          rounds_completed: 5,
+          rounds_accepted: 5,
+          total_clipped_leaves: 0,
+          total_runtime_sec: 10.91,
+          validation_monitor_samples: 41735,
+          validation_monitor_positives: 3483,
+          summary_deltas: {
+            baseline_roc_auc: 0.738877,
+            final_roc_auc: 0.741323,
+            roc_auc_delta: 0.002446,
+            baseline_pr_auc: 0.224853,
+            final_pr_auc: 0.227353,
+            pr_auc_delta: 0.0025,
+            baseline_weighted_log_loss: 0.60893,
+            final_weighted_log_loss: 0.600099,
+            weighted_log_loss_delta: -0.008831,
+          },
+          flower_runtime: {},
+          three_bank_clients: {
+            client_1: { bank_id: "client_1", num_samples: 33270, num_positives: 2440, default_rate: 0.073339, sample_share: 0.213529, hess_curvature_share: 0.209725, grad_l1_share: 0.272113, client_compute_sec_last_round: 0.933, outbound_proto_bytes: 145089, inbound_proto_bytes: 32110 },
+            client_2: { bank_id: "client_2", num_samples: 38847, num_positives: 2927, default_rate: 0.075347, sample_share: 0.249323, hess_curvature_share: 0.237673, grad_l1_share: 0.271021, client_compute_sec_last_round: 1.0, outbound_proto_bytes: 145089, inbound_proto_bytes: 32109 },
+            client_3: { bank_id: "client_3", num_samples: 83693, num_positives: 7637, default_rate: 0.09125, sample_share: 0.537148, hess_curvature_share: 0.552603, grad_l1_share: 0.456866, client_compute_sec_last_round: 1.348, outbound_proto_bytes: 145090, inbound_proto_bytes: 32110 },
+          },
+          rounds: [
+            { round_id: 0, stage_note: "Round 0 (Reference Baseline)", status: "BASELINE", accepted: true, model_changed: false, model_version: "cd0575be", roc_auc: 0.738877, pr_auc: 0.224853, weighted_log_loss: 0.60893, weighted_loss_delta: 0, max_abs_leaf_delta: 0, num_clipped_leaves: 0, max_abs_margin_shift: 0, mean_abs_margin_shift: 0, recall_at_01_fpr: 0.072064, recall_at_05_fpr: 0.226529, recall_at_10_fpr: 0.357738, precision_at_05_fpr: 0.292006, round_runtime_sec: 0, outbound_proto_bytes: 0, inbound_proto_bytes: 0 },
+            { round_id: 5, stage_note: "Round 5 (Stage D Final)", status: "ACCEPTED", accepted: true, model_changed: true, model_version: "09295433", roc_auc: 0.741323, pr_auc: 0.227353, weighted_log_loss: 0.600099, weighted_loss_delta: -0.000391, max_abs_leaf_delta: 0.004, num_clipped_leaves: 0, max_abs_margin_shift: 0.05, mean_abs_margin_shift: 0.02, recall_at_01_fpr: 0.073, recall_at_05_fpr: 0.23, recall_at_10_fpr: 0.36, precision_at_05_fpr: 0.295, round_runtime_sec: 1.86, outbound_proto_bytes: 435268, inbound_proto_bytes: 96329 },
+          ],
+        },
+        NPA_REF_LGBM_100: {
+          model_name: "NPA_REF_LGBM_100",
+          stage_label: "Phase C2.3 Stage D (5-Round 100-Tree Reference)",
+          notice: "NON-PRIVATE EXPERIMENTAL",
+          num_trees: 100,
+          total_leaves: 2421,
+          base_eta: 0.5,
+          effective_step_size: 0.005,
+          l2_reg: 10.0,
+          max_abs_leaf_delta_cap: 0.05,
+          scale_pos_weight: 10.9815,
+          dp_enabled: false,
+          topology_fingerprint: "9920e4a7",
+          reference_model_sha256: "1b697ba8",
+          final_model_version: "66f83ae6",
+          rounds_completed: 5,
+          rounds_accepted: 5,
+          total_clipped_leaves: 0,
+          total_runtime_sec: 19.32,
+          validation_monitor_samples: 41735,
+          validation_monitor_positives: 3483,
+          summary_deltas: {
+            baseline_roc_auc: 0.742101,
+            final_roc_auc: 0.744247,
+            roc_auc_delta: 0.002146,
+            baseline_pr_auc: 0.231688,
+            final_pr_auc: 0.233796,
+            pr_auc_delta: 0.002108,
+            baseline_weighted_log_loss: 0.601369,
+            final_weighted_log_loss: 0.597242,
+            weighted_log_loss_delta: -0.004127,
+          },
+          flower_runtime: {},
+          three_bank_clients: {
+            client_1: { bank_id: "client_1", num_samples: 33270, num_positives: 2440, default_rate: 0.073339, sample_share: 0.213529, hess_curvature_share: 0.210504, grad_l1_share: 0.262467, client_compute_sec_last_round: 1.96, outbound_proto_bytes: 277270, inbound_proto_bytes: 60773 },
+          },
+          rounds: [
+            { round_id: 0, stage_note: "Round 0 (Reference Baseline)", status: "BASELINE", accepted: true, model_changed: false, model_version: "64d2ad3a", roc_auc: 0.742101, pr_auc: 0.231688, weighted_log_loss: 0.601369, weighted_loss_delta: 0, max_abs_leaf_delta: 0, num_clipped_leaves: 0, max_abs_margin_shift: 0, mean_abs_margin_shift: 0, recall_at_01_fpr: 0.076658, recall_at_05_fpr: 0.234281, recall_at_10_fpr: 0.363193, precision_at_05_fpr: 0.299011, round_runtime_sec: 0, outbound_proto_bytes: 0, inbound_proto_bytes: 0 },
+            { round_id: 5, stage_note: "Round 5 (Stage D Final)", status: "ACCEPTED", accepted: true, model_changed: true, model_version: "66f83ae6", roc_auc: 0.744247, pr_auc: 0.233796, weighted_log_loss: 0.597242, weighted_loss_delta: -0.000323, max_abs_leaf_delta: 0.003, num_clipped_leaves: 0, max_abs_margin_shift: 0.04, mean_abs_margin_shift: 0.015, recall_at_01_fpr: 0.078, recall_at_05_fpr: 0.238, recall_at_10_fpr: 0.366, precision_at_05_fpr: 0.302, round_runtime_sec: 3.46, outbound_proto_bytes: 831811, inbound_proto_bytes: 182319 },
+          ],
+        },
+      },
+      pilot_a_synthetic_dp: {
+        available: true,
+        scope: "SYNTHETIC_ONLY",
+        protected_cohort_data_accessed: false,
+        runs: [
+          { run_id: "pilot_a_dp_add_eps_4", label: "Pilot-A Applicant-Level DP (ε = 4.0)", notice: "APPLICANT-LEVEL DP", dp_enabled: true, target_epsilon_add_remove: 4.0, certified_epsilon_add_remove: 4.0, certified_epsilon_replacement: 8.5727, sigma_grad: 123.02, sigma_hess: 100.5, rounds_completed: 3, rounds_accepted: 3, val_samples: 2000, baseline_roc_auc: 0.735914, final_roc_auc: 0.742174, roc_auc_delta: 0.00626, baseline_pr_auc: 0.393868, final_pr_auc: 0.402516, pr_auc_delta: 0.008648, baseline_log_loss: 0.578023, final_log_loss: 0.548813, log_loss_delta: -0.02921, final_model_version: "53d58e37" },
+        ],
+      },
     },
   });
 
@@ -561,6 +711,21 @@ function setupR6Mocks() {
       reference_model: "NPA_REF_LGBM_50",
       data_authorization: { status: "BLOCKED_PENDING_OWNER_AUTHORIZATION" },
       protected_data_requirements: ["Owner data-use attestation required."],
+      npa_four_stage_separation: [
+        { stage_id: "NPA_MODEL_INTEGRITY", title: "1. NPA Reference Model & Fixed-Topology Integrity", status: "PASSED", detail: "Verified." },
+        { stage_id: "NPA_PROTECTED_PILOT_B_AUTH", title: "4. Protected Pilot-B & Production Promotion Authorization", status: "NPA_FL_BLOCKED_PENDING_AUTHORIZED_LABELED_FEEDBACK", detail: "Not executed." },
+      ],
+      historical_c2_3_simulation: {
+        available: true,
+        privacy_classification: "NON_PRIVATE_EXPERIMENTAL_SIMULATION",
+        rounds_completed_per_model: 5,
+        validation_monitor_samples: 41735,
+        lgbm50_summary: { baseline_roc_auc: 0.738877, final_roc_auc: 0.741323, roc_auc_delta: 0.002446, baseline_pr_auc: 0.224853, final_pr_auc: 0.227353, pr_auc_delta: 0.0025, baseline_weighted_log_loss: 0.60893, final_weighted_log_loss: 0.600099, weighted_log_loss_delta: -0.008831 },
+        lgbm100_summary: { baseline_roc_auc: 0.742101, final_roc_auc: 0.744247, roc_auc_delta: 0.002146, baseline_pr_auc: 0.231688, final_pr_auc: 0.233796, pr_auc_delta: 0.002108, baseline_weighted_log_loss: 0.601369, final_weighted_log_loss: 0.597242, weighted_log_loss_delta: -0.004127 },
+        pilot_a_synthetic_dp_runs: 4,
+        pilot_a_runs: [],
+        protected_pilot_b_executed: false,
+      },
     },
   });
 
@@ -654,7 +819,8 @@ describe("SAFARI Restored FedGBDT-Hybrid & Original APP/NPA SOC Dashboard", () =
       </MemoryRouter>
     );
     expect(await screen.findByTestId("three-bank-cards")).toBeInTheDocument();
-    expect(screen.getByText(/5453 rows/i)).toBeInTheDocument();
+    expect(screen.getByTestId("npa-c23-three-bank-partition-section")).toBeInTheDocument();
+    expect(screen.getByText(/5,453 rows/i)).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("load-authorized-audit-btn"));
     expect(await screen.findByTestId("strict-fn-table")).toBeInTheDocument();
     expect(screen.getByText("EVT_0002_BABEE011")).toBeInTheDocument();
@@ -671,9 +837,16 @@ describe("SAFARI Restored FedGBDT-Hybrid & Original APP/NPA SOC Dashboard", () =
     expect(screen.getAllByText(/0\.0750%/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/97\.94%/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/NPA_FL_BLOCKED_PENDING_AUTHORIZED_LABELED_FEEDBACK/).length).toBeGreaterThan(0);
+    expect(screen.getByTestId("npa-fl-rounds-section")).toBeInTheDocument();
+    expect(screen.getByTestId("npa-rounds-table")).toBeInTheDocument();
+    expect(screen.getAllByText(/0\.741323/).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByTestId("npa-model-btn-NPA_REF_LGBM_100"));
+    expect(screen.getAllByText(/0\.744247/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/APP_FL_R5_v1/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId("eval-mode-fixed"));
     expect(screen.getAllByText(/89\.92%/).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByTestId("app-track-btn-historical"));
+    expect(screen.getByTestId("app-historical-rounds-table")).toBeInTheDocument();
     fl.unmount();
 
     const gov = render(
@@ -682,6 +855,8 @@ describe("SAFARI Restored FedGBDT-Hybrid & Original APP/NPA SOC Dashboard", () =
       </MemoryRouter>
     );
     expect(await screen.findByTestId("four-stage-governance")).toBeInTheDocument();
+    expect(screen.getByTestId("npa-four-stage-governance")).toBeInTheDocument();
+    expect(screen.getByTestId("npa-governance-eval-table")).toBeInTheDocument();
     expect(screen.getAllByText(/NON_DP_RESEARCH_CANDIDATE_PROMOTION_BLOCKED/).length).toBeGreaterThan(0);
     expect(screen.queryByRole("button", { name: /promote/i })).not.toBeInTheDocument();
     gov.unmount();

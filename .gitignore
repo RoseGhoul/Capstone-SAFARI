@@ -25,6 +25,7 @@ serving/research_data/
 
 # Temporary scratch and experiment scripts
 scratch/
+safari_unified_option1/
 
 # Local SOC synthetic demo SQLite database and runtime simulation stores
 serving/soc_data/

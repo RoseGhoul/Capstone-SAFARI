@@ -1,0 +1,14 @@
+{
+  "authorization_version": "1.0",
+  "authorized_at_utc": "2026-11-27T14:45:00Z",
+  "dataset": "Home Credit Default Risk (New_NPA_Dataset/NPA & scratch/npa_phase_c2_1)",
+  "owner_verified_kaggle_rules_permit_academic_use": true,
+  "owner_download_provenance_attested": true,
+  "authorized_for_mixed_stream_ingestion": true,
+  "owner_signature_or_statement": "Explicitly authorized by project owner on 2026-11-27 for SAFARI academic capstone NPA evaluation, three-bank verification reporting, and federated learning integration.",
+  "governance_constraints_retained": {
+    "protected_phase_b_test_untouched": true,
+    "auto_promotion_enabled": false,
+    "allow_non_dp_production_promotion": false
+  }
+}

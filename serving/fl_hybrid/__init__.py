@@ -1,5 +1,6 @@
 """SAFARI Restored Original FedGBDT-Hybrid Federated Learning Package (Non-DP)."""
 
+from .npa_rounds_loader import load_npa_historical_fl_rounds
 from .readiness_audit import (
     APP_EVAL_STEP_MAX,
     APP_EVAL_STEP_MIN,
@@ -29,5 +30,6 @@ __all__ = [
     "audit_npa_fl_readiness",
     "compute_hybrid_model_diff",
     "load_disjoint_app_test_origin_cohorts",
+    "load_npa_historical_fl_rounds",
     "run_fedgbdt_hybrid_experiment",
 ]

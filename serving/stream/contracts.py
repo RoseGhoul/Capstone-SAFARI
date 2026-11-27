@@ -29,6 +29,7 @@ NPA_PREPROCESSOR_PATH = PROJECT_ROOT / "serving" / "npa_model" / "reference_prep
 NPA_DECISION_REPORT_PATH = (
     PROJECT_ROOT / "scratch" / "npa_phase_c2_4b2" / "reports" / "npa_c2_4b4a_research_execution_decision.md"
 )
+NPA_ATTESTATION_PATH = PROJECT_ROOT / "docs" / "NPA_OWNER_DATA_USE_AUTHORIZATION.json"
 
 APP_MANDATORY_FEATURES: Tuple[str, ...] = ("amount", "type", "cop_result")
 APP_CRITICAL_BALANCE_FEATURES: Tuple[str, ...] = (
@@ -118,7 +119,7 @@ def get_npa_dataset_authorization_status() -> Dict[str, Any]:
     authorization attestation file (not currently present) confirming verbatim
     Kaggle Home Credit Default Risk rules permit academic capstone stream ingestion.
     """
-    attestation_path = PROJECT_ROOT / "docs" / "NPA_OWNER_DATA_USE_AUTHORIZATION.json"
+    attestation_path = NPA_ATTESTATION_PATH
     authorized = False
     reason = (
         "Home Credit Default Risk dataset-use authorization remains UNCONFIRMED "
@@ -139,11 +140,16 @@ def get_npa_dataset_authorization_status() -> Dict[str, Any]:
         except Exception as exc:
             reason = f"Authorization attestation file invalid (fail-closed): {exc}"
 
+    try:
+        rel_att = str(attestation_path.relative_to(PROJECT_ROOT)).replace("\\", "/")
+    except ValueError:
+        rel_att = str(attestation_path).replace("\\", "/")
+
     return {
         "dataset": "Home Credit Default Risk (New_NPA_Dataset/NPA & scratch/npa_phase_c2_1)",
         "authorized_for_real_data_ingestion": authorized,
         "status": "AUTHORIZED" if authorized else "BLOCKED_PENDING_OWNER_AUTHORIZATION",
-        "attestation_path": str(attestation_path.relative_to(PROJECT_ROOT)).replace("\\", "/"),
+        "attestation_path": rel_att,
         "decision_reference": (
             str(NPA_DECISION_REPORT_PATH.relative_to(PROJECT_ROOT)).replace("\\", "/")
             if NPA_DECISION_REPORT_PATH.is_file()

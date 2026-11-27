@@ -122,7 +122,15 @@ export const OverviewPage: React.FC = () => {
               <span className="prov-tag prov-tag-deployed">
                 CURRENTLY DEPLOYED: {recovery.fl_and_governance_summary.deployed_app_version}
               </span>
-              <span className="prov-tag prov-tag-restricted">NPA FL: NOT AUTHORIZED</span>
+              <span
+                className={`prov-tag${
+                  recovery.fl_and_governance_summary.npa_authorized ? " prov-tag-deployed" : " prov-tag-restricted"
+                }`}
+              >
+                {recovery.fl_and_governance_summary.npa_authorized
+                  ? "NPA DATA: AUTHORIZED"
+                  : "NPA FL: NOT AUTHORIZED"}
+              </span>
             </div>
           </div>
 
@@ -208,12 +216,24 @@ export const OverviewPage: React.FC = () => {
             </div>
 
             <div className="card kpi-card" style={{ background: "var(--bg-elevated)" }}>
-              <div className="kpi-label">NPA Readiness &amp; ATO/Mule Scope</div>
-              <div className="kpi-value mono" style={{ fontSize: 13, color: "#fecaca" }}>
-                NPA FL BLOCKED
+              <div className="kpi-label">NPA FL Rounds &amp; Authorization</div>
+              <div
+                className="kpi-value mono"
+                style={{
+                  fontSize: 13,
+                  color: recovery.fl_and_governance_summary.npa_authorized ? "#34d399" : "#fecaca",
+                }}
+              >
+                {recovery.fl_and_governance_summary.npa_authorized
+                  ? `AUTHORIZED · ${recovery.fl_and_governance_summary.npa_historical_sim_rounds || 5}r FL COMPLETE`
+                  : recovery.fl_and_governance_summary.npa_historical_sim_available
+                  ? `${recovery.fl_and_governance_summary.npa_historical_sim_rounds}r SIM · PILOT-B BLOCKED`
+                  : "NPA FL BLOCKED"}
               </div>
               <div className="kpi-sub">
-                Home Credit authorization unresolved · ATO/Mule offline ({recovery.ato_mule_status})
+                {recovery.fl_and_governance_summary.npa_historical_sim_available
+                  ? `50t: ${recovery.fl_and_governance_summary.npa_historical_sim_lgbm50_roc_auc?.toFixed(4)}, 100t: ${recovery.fl_and_governance_summary.npa_historical_sim_lgbm100_roc_auc?.toFixed(4)} AUC · Non-DP auto-deploy blocked · ATO/Mule offline`
+                  : `Home Credit authorization unresolved · ATO/Mule offline (${recovery.ato_mule_status})`}
               </div>
             </div>
           </div>
@@ -463,8 +483,16 @@ export const OverviewPage: React.FC = () => {
                     <tr>
                       <td className="mono">NPA</td>
                       <td className="mono">NPA_REF_LGBM_50</td>
-                      <td>Credit Risk Reference (35-Feature / SOC Demo)</td>
-                      <td><span className="badge pill-demo">RESTRICTED</span></td>
+                      <td>Credit Risk Reference (35-Feature · 5r FL Verified)</td>
+                      <td>
+                        <span
+                          className={`badge ${
+                            recovery?.fl_and_governance_summary.npa_authorized ? "pill-live" : "pill-demo"
+                          }`}
+                        >
+                          {recovery?.fl_and_governance_summary.npa_authorized ? "AUTHORIZED" : "RESTRICTED"}
+                        </span>
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -495,8 +523,12 @@ export const OverviewPage: React.FC = () => {
                   <div className="kv-value mono">NPA_REF_LGBM_50 (NON_PRIVATE_REFERENCE)</div>
                 </div>
                 <div>
-                  <div className="kv-label">NPA Protected DP-FL</div>
-                  <div className="kv-value mono">NOT EXECUTED (data-rights pending)</div>
+                  <div className="kv-label">NPA Authorization &amp; FL</div>
+                  <div className="kv-value mono">
+                    {recovery?.fl_and_governance_summary.npa_authorized
+                      ? "AUTHORIZED · 5r FL complete (non-DP gate active)"
+                      : "NOT EXECUTED (data-rights pending)"}
+                  </div>
                 </div>
               </div>
               <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>

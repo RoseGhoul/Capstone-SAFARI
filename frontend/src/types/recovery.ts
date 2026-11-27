@@ -70,6 +70,9 @@ export interface RecoveryOverviewResponse {
     app_pending_verification: number;
     app_verification_due: number;
     npa_no_authorized_ground_truth: number;
+    npa_authorized?: boolean;
+    npa_authorization_status?: string;
+    npa_verified_bank_local_records?: number;
     historical_strict_confusion: { tp: number; tn: number; fp: number; fn: number };
     per_bank: Record<
       string,
@@ -91,6 +94,12 @@ export interface RecoveryOverviewResponse {
     hybrid_training_verified_rows: number;
     hybrid_governed_decision: string;
     npa_fl_verdict: string;
+    npa_authorized?: boolean;
+    npa_authorization_status?: string;
+    npa_historical_sim_available?: boolean;
+    npa_historical_sim_rounds?: number;
+    npa_historical_sim_lgbm50_roc_auc?: number | null;
+    npa_historical_sim_lgbm100_roc_auc?: number | null;
     historical_app_registry_count: number;
   };
   soc_operational_summary: {
@@ -215,10 +224,34 @@ export interface RecoveryVerificationPublicResponse {
       hybrid_fl_total_verified_rows: number;
       hybrid_local_residual_trees: number;
       hybrid_local_update_executed: boolean;
+      npa_c2_3_sim_applicants?: number;
+      npa_c2_3_sim_defaults?: number;
+      npa_c2_3_sim_default_rate?: number | null;
+      npa_c2_3_sim_sample_share?: number | null;
+      npa_c2_3_sim_hess_share?: number | null;
+      npa_c2_3_sim_rounds_completed?: number;
+      npa_c2_3_outbound_kb?: number;
+      npa_c2_3_inbound_kb?: number;
       bank_isolation_note: string;
     }
   >;
+  npa_authorized?: boolean;
+  npa_authorization_status?: string;
   npa_policy_notice: string;
+  npa_c2_3_simulation_summary?: {
+    available: boolean;
+    authorized?: boolean;
+    authorization_status?: string;
+    privacy_classification?: string;
+    isolated_from_r4_live: boolean;
+    total_applicants: number;
+    total_defaults?: number;
+    rounds_completed: number;
+    validation_monitor_samples: number;
+    protected_test_accessed: boolean;
+    protected_pilot_b_executed: boolean;
+    note: string;
+  };
   app_events_total: number;
   page: number;
   page_size: number;
@@ -291,6 +324,82 @@ export interface RecoveryVerificationAuditResponse {
   strict_false_negatives: PrivilegedVerifiedItem[];
   verified_records: PrivilegedVerifiedItem[];
   npa_ground_truth_status: string;
+  npa_authorized?: boolean;
+  npa_verified_audit?: {
+    available: boolean;
+    authorization_status: string;
+    default_model: string | null;
+    models: Record<
+      string,
+      {
+        model_name: string;
+        operating_point: string;
+        total_verified_applicants: number;
+        confirmed_defaults: number;
+        default_rate: number;
+        overall_pre_fl_confusion: { TP: number; TN: number; FP: number; FN: number };
+        overall_post_fl_confusion: { TP: number; TN: number; FP: number; FN: number };
+        per_bank_local_verification: Record<string, NpaPerBankLocalVerification>;
+      }
+    >;
+  };
+}
+
+export interface NpaOperatingPointMetric {
+  threshold: number;
+  recall: number;
+  precision: number;
+  fpr: number;
+  f1: number;
+  tp: number;
+  fp: number;
+  tn: number;
+  fn: number;
+}
+
+export interface NpaValidationOverallEntry {
+  sample_count: number;
+  positives: number;
+  negatives: number;
+  prevalence: number;
+  roc_auc: number;
+  pr_auc: number;
+  at_05_fpr: NpaOperatingPointMetric;
+  at_01_fpr: NpaOperatingPointMetric;
+}
+
+export interface NpaPerBankValidationEntry {
+  sample_count: number;
+  positives: number;
+  prevalence: number;
+  parent_roc_auc: number;
+  candidate_roc_auc: number;
+  parent_pr_auc: number;
+  candidate_pr_auc: number;
+  parent_recall_05_fpr: number;
+  candidate_recall_05_fpr_cal: number;
+  candidate_recall_05_fpr_fixed: number;
+  parent_fpr_05: number;
+  candidate_fpr_05_cal: number;
+  candidate_fpr_05_fixed: number;
+  parent_recall_01_fpr: number;
+  candidate_recall_01_fpr_cal: number;
+  parent_fpr_01: number;
+  candidate_fpr_01_cal: number;
+  parent_confusion_05: { tp: number; fp: number; tn: number; fn: number };
+  candidate_confusion_05_cal: { tp: number; fp: number; tn: number; fn: number };
+}
+
+export interface NpaPerBankLocalVerification {
+  bank_id: string;
+  total_verified_applicants: number;
+  confirmed_defaults: number;
+  non_defaults: number;
+  default_rate: number;
+  pre_fl_round0_at_05_fpr: NpaOperatingPointMetric;
+  post_fl_round5_at_05_fpr: NpaOperatingPointMetric;
+  pre_fl_roc_auc: number;
+  post_fl_roc_auc: number;
 }
 
 export interface RegistryLineageVersion {
@@ -306,6 +415,182 @@ export interface RegistryLineageVersion {
   created_at: string | null;
   val_pr_auc: number | null;
   val_roc_auc: number | null;
+}
+
+export interface NpaFLRoundPoint {
+  round_id: number;
+  stage_note: string;
+  status: string;
+  accepted: boolean;
+  model_changed: boolean;
+  model_version: string;
+  roc_auc: number;
+  pr_auc: number;
+  weighted_log_loss: number;
+  weighted_loss_delta: number;
+  max_abs_leaf_delta: number;
+  num_clipped_leaves: number;
+  max_abs_margin_shift: number;
+  mean_abs_margin_shift: number;
+  recall_at_01_fpr: number;
+  recall_at_05_fpr: number;
+  recall_at_10_fpr: number;
+  precision_at_05_fpr: number;
+  round_runtime_sec: number;
+  outbound_proto_bytes: number;
+  inbound_proto_bytes: number;
+}
+
+export interface NpaFLBankContribution {
+  bank_id: string;
+  num_samples: number;
+  num_positives: number;
+  default_rate: number | null;
+  sample_share: number;
+  hess_curvature_share: number;
+  grad_l1_share: number;
+  client_compute_sec_last_round: number;
+  outbound_proto_bytes: number;
+  inbound_proto_bytes: number;
+}
+
+export interface NpaFLModelSeries {
+  model_name: string;
+  stage_label: string;
+  notice: string;
+  num_trees: number;
+  total_leaves: number;
+  base_eta: number;
+  effective_step_size: number;
+  l2_reg: number;
+  max_abs_leaf_delta_cap: number;
+  scale_pos_weight: number;
+  dp_enabled: boolean;
+  topology_fingerprint: string;
+  reference_model_sha256: string;
+  final_model_version: string;
+  rounds_completed: number;
+  rounds_accepted: number;
+  total_clipped_leaves: number;
+  total_runtime_sec: number;
+  validation_monitor_samples: number;
+  validation_monitor_positives: number;
+  summary_deltas: {
+    baseline_roc_auc: number;
+    final_roc_auc: number;
+    roc_auc_delta: number;
+    baseline_pr_auc: number;
+    final_pr_auc: number;
+    pr_auc_delta: number;
+    baseline_weighted_log_loss: number;
+    final_weighted_log_loss: number;
+    weighted_log_loss_delta: number;
+  };
+  flower_runtime: Record<string, unknown>;
+  three_bank_clients: Record<string, NpaFLBankContribution>;
+  rounds: NpaFLRoundPoint[];
+  thresholds?: {
+    parent_05_fpr: number;
+    candidate_05_fpr: number;
+    parent_01_fpr: number;
+    candidate_01_fpr: number;
+  };
+  validation_overall?: {
+    parent: NpaValidationOverallEntry;
+    candidate_calibrated: NpaValidationOverallEntry;
+    candidate_fixed: NpaValidationOverallEntry;
+  };
+  per_bank_validation?: Record<string, NpaPerBankValidationEntry>;
+  per_bank_local_verification?: Record<string, NpaPerBankLocalVerification>;
+}
+
+export interface NpaPilotADPRun {
+  run_id: string;
+  label: string;
+  notice: string;
+  dp_enabled: boolean;
+  target_epsilon_add_remove: number | null;
+  certified_epsilon_add_remove: number | null;
+  certified_epsilon_replacement: number | null;
+  sigma_grad: number | null;
+  sigma_hess: number | null;
+  rounds_completed: number;
+  rounds_accepted: number;
+  val_samples: number;
+  baseline_roc_auc: number;
+  final_roc_auc: number;
+  roc_auc_delta: number;
+  baseline_pr_auc: number;
+  final_pr_auc: number;
+  pr_auc_delta: number;
+  baseline_log_loss: number;
+  final_log_loss: number;
+  log_loss_delta: number;
+  final_model_version: string;
+}
+
+export interface NpaHistoricalFLRounds {
+  available: boolean;
+  data_authorization_status?: string;
+  authorized?: boolean;
+  phase_reference: string;
+  algorithm: string;
+  privacy_classification: string;
+  dp_enabled_in_c2_3: boolean;
+  protected_pilot_b_executed: boolean;
+  protected_test_accessed: boolean;
+  deployed_in_production: boolean;
+  total_bank_local_samples: number;
+  total_bank_local_positives: number;
+  provenance_disclosure: string;
+  default_model: string | null;
+  models: Record<string, NpaFLModelSeries>;
+  pilot_a_synthetic_dp: {
+    available: boolean;
+    scope: string;
+    protected_cohort_data_accessed: boolean;
+    runs: NpaPilotADPRun[];
+  };
+}
+
+export interface AppHistoricalMultiRoundPoint {
+  round_id: number;
+  model_version: string;
+  stage_note: string;
+  status: string;
+  num_trees: number;
+  val_roc_auc: number;
+  val_pr_auc: number;
+  val_recall_01_fpr: number;
+  val_precision_01_fpr: number;
+  val_fpr_01: number;
+  test_cal_recall_01_fpr: number | null;
+  test_cal_fpr_01: number | null;
+  selected_shared_leaf_step: number | null;
+  selected_residual_tree_scale: number | null;
+  communication_bytes: number;
+  model_size_bytes: number;
+  aggregation_time_sec: number;
+}
+
+export interface AppHistoricalMultiRound {
+  available: boolean;
+  rounds_completed: number;
+  training_method: string;
+  rounds: AppHistoricalMultiRoundPoint[];
+  three_bank_clients: Record<
+    string,
+    {
+      bank_id: string;
+      train_samples: number;
+      train_positives: number;
+      confirmed_feedback_rows: number;
+      post_val_roc_auc: number;
+      post_val_pr_auc: number;
+      payload_bytes: number;
+      trees_after: number;
+    }
+  >;
 }
 
 export interface RecoveryFLShowcaseResponse {
@@ -334,7 +619,9 @@ export interface RecoveryFLShowcaseResponse {
     governance_decision?: Record<string, unknown>;
   };
   hybrid_evaluation_summary: HybridEvaluationSummary;
+  app_historical_multi_round?: AppHistoricalMultiRound;
   npa_fl_readiness: Record<string, unknown>;
+  npa_fl_rounds?: NpaHistoricalFLRounds;
 }
 
 export interface RecoveryGovernanceResponse {
@@ -358,9 +645,61 @@ export interface RecoveryGovernanceResponse {
   baseline_model: RegistryLineageVersion | null;
   npa_governance: {
     verdict: string;
+    authorized?: boolean;
+    npa_governed_decision?: string;
+    npa_governed_rationale?: string;
     reference_model: string;
     data_authorization: Record<string, unknown>;
     protected_data_requirements: string[];
+    npa_four_stage_separation?: Array<{
+      stage_id: string;
+      title: string;
+      status: string;
+      detail: string;
+    }>;
+    npa_evaluation_summary?: {
+      available: boolean;
+      model_name?: string;
+      algorithm?: string;
+      privacy_classification?: string;
+      dp_enabled?: boolean;
+      num_trees?: number;
+      total_leaves?: number;
+      rounds_completed?: number;
+      validation_sample_count?: number;
+      validation_positives?: number;
+      validation_negatives?: number;
+      validation_prevalence?: number;
+      nominal_target_fpr?: number;
+      parent_measured_fpr?: number;
+      candidate_calibrated_measured_fpr?: number;
+      candidate_fixed_measured_fpr?: number;
+      parent_confusion?: { tp: number; fp: number; tn: number; fn: number };
+      candidate_calibrated_confusion?: { tp: number; fp: number; tn: number; fn: number };
+      candidate_fixed_confusion?: { tp: number; fp: number; tn: number; fn: number };
+      roc_auc_delta?: number;
+      pr_auc_delta?: number;
+      calibrated_recall_delta?: number;
+      fixed_recall_delta?: number;
+      parent_threshold_05_fpr?: number;
+      candidate_threshold_05_fpr?: number;
+      evaluation_designation?: string;
+      blind_holdout_claim?: boolean;
+      fpr_and_threshold_explanation?: string;
+      validation_scope_explanation?: string;
+    };
+    npa_evaluation_summary_100?: Record<string, unknown>;
+    historical_c2_3_simulation?: {
+      available: boolean;
+      privacy_classification?: string;
+      rounds_completed_per_model?: number;
+      validation_monitor_samples?: number;
+      lgbm50_summary?: NpaFLModelSeries["summary_deltas"] | null;
+      lgbm100_summary?: NpaFLModelSeries["summary_deltas"] | null;
+      pilot_a_synthetic_dp_runs?: number;
+      pilot_a_runs?: NpaPilotADPRun[];
+      protected_pilot_b_executed?: boolean;
+    };
   };
 }
 

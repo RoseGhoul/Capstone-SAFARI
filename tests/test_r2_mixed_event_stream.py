@@ -372,31 +372,38 @@ class TestR2MixedEventStream(unittest.TestCase):
             self.assertEqual(ev.data_provenance.permitted_future_use, ["HISTORICAL_BENCHMARK_DEMO_ONLY_NO_NEW_FL"])
             self.assertIn("retrospective benchmark", ev.data_provenance.prior_exposure_note.lower())
 
-    # Check 13: Home Credit NPA dataset restrictions enforced fail-closed
+    # Check 13: Home Credit NPA dataset restrictions enforced fail-closed when attestation absent, authorized when verified
     def test_13_npa_dataset_restrictions_enforced_fail_closed(self) -> None:
-        auth = get_npa_dataset_authorization_status()
-        self.assertFalse(auth["authorized_for_real_data_ingestion"])
-        self.assertEqual(auth["status"], "BLOCKED_PENDING_OWNER_AUTHORIZATION")
+        from unittest.mock import patch
 
-        npa_adapter = NPAStreamAdapter()
-        with self.assertRaises(NPADatasetAuthorizationError):
-            npa_adapter.load_authorized_real_npa_events(count=5)
+        live_auth = get_npa_dataset_authorization_status()
+        self.assertTrue(live_auth["authorized_for_real_data_ingestion"])
+        self.assertEqual(live_auth["status"], "AUTHORIZED")
 
-        sample_npa_feats = npa_adapter.build_permitted_contract_fixtures(count=1)[0]["features"]
-        with self.assertRaises(NPADatasetAuthorizationError):
-            npa_adapter.build_authorized_event_from_record(
-                record_features=sample_npa_feats,
-                source_record_id="TEST_SK_100001",
-                simulated_bank_id="client_1",
-                partition_role=PartitionRole.RESERVED_FEEDBACK_ELIGIBLE,
-                original_split_name="test",
-            )
+        with patch("serving.stream.contracts.NPA_ATTESTATION_PATH", Path(self._tmp.name) / "missing_npa_auth.json"):
+            auth = get_npa_dataset_authorization_status()
+            self.assertFalse(auth["authorized_for_real_data_ingestion"])
+            self.assertEqual(auth["status"], "BLOCKED_PENDING_OWNER_AUTHORIZATION")
 
-        with self.assertRaises(PermissionError):
-            self.service.build_stream(
-                self.cfg.model_copy(update={"include_npa_real_records": True}),
-                persist=False,
-            )
+            npa_adapter = NPAStreamAdapter()
+            with self.assertRaises(NPADatasetAuthorizationError):
+                npa_adapter.load_authorized_real_npa_events(count=5)
+
+            sample_npa_feats = npa_adapter.build_permitted_contract_fixtures(count=1)[0]["features"]
+            with self.assertRaises(NPADatasetAuthorizationError):
+                npa_adapter.build_authorized_event_from_record(
+                    record_features=sample_npa_feats,
+                    source_record_id="TEST_SK_100001",
+                    simulated_bank_id="client_1",
+                    partition_role=PartitionRole.RESERVED_FEEDBACK_ELIGIBLE,
+                    original_split_name="test",
+                )
+
+            with self.assertRaises(PermissionError):
+                self.service.build_stream(
+                    self.cfg.model_copy(update={"include_npa_real_records": True}),
+                    persist=False,
+                )
 
     # Check 14: AgentDS / SynSEPA remain retired (HTTP 404)
     def test_14_agentds_and_synsepa_remain_retired(self) -> None:
@@ -412,7 +419,7 @@ class TestR2MixedEventStream(unittest.TestCase):
     def test_15_stream_api_endpoints_and_filtering(self) -> None:
         r_cfg = self.client.get("/api/v1/stream/config")
         self.assertEqual(r_cfg.status_code, 200)
-        self.assertTrue(r_cfg.json()["npa_real_ingestion_blocked"])
+        self.assertFalse(r_cfg.json()["npa_real_ingestion_blocked"])
 
         r_sum = self.client.get("/api/v1/stream/summary")
         self.assertEqual(r_sum.status_code, 200)
